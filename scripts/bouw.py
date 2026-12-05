@@ -68,15 +68,15 @@ def foot():
     {cols}
     <div><h4>Matchcheck</h4><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a><a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a><a href="/privacy/">Privacy</a></div>
   </div>
-  <div class="legal">© 2026 Matchcheck · Alkmaar · KvK 42213411 · btw NL005590264B45</div>
+  <div class="legal">© 2026 Matchcheck · Uit Nederland · KvK 42213411</div>
 </div></footer>
 </body>
 </html>
 """
 
 ORG = {"@type": "Organization", "@id": BASE + "/#org", "name": "Matchcheck", "url": BASE + "/", "email": "partners@matchcheck.nl",
-       "address": {"@type": "PostalAddress", "addressLocality": "Alkmaar", "addressCountry": "NL"},
-       "vatID": "NL005590264B45", "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": "42213411"},
+       "address": {"@type": "PostalAddress", "addressCountry": "NL"},
+       "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": "42213411"},
        "sameAs": [u for v in SITES.values() for _, u, _ in v[4]]}
 
 def faq_html(items):
@@ -143,7 +143,7 @@ home = head("Matchcheck | Vergelijk en kies wat bij je past", "Matchcheck helpt 
 </section>
 
 <section class="duo">
-  <div class="say"><h2>Over Matchcheck</h2><p>Een Nederlands bedrijf uit Alkmaar. We zetten prijzen, subsidies en functies op een rij, zodat jij met vertrouwen kiest. De uitslag van een keuzehulp hangt alleen af van jouw antwoorden.</p><a class="btn" href="/over-matchcheck/">Lees meer</a></div>
+  <div class="say"><h2>Over Matchcheck</h2><p>Een Nederlands bedrijf. We zetten prijzen, subsidies en functies op een rij, zodat jij met vertrouwen kiest. De uitslag van een keuzehulp hangt alleen af van jouw antwoorden.</p><a class="btn" href="/over-matchcheck/">Lees meer</a></div>
   <div class="pic big" aria-hidden="true">🤝</div>
 </section>
 
@@ -218,7 +218,7 @@ write("/adverteren-en-samenwerken/", adv)
 
 # ---------- over ----------
 over_schema = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "AboutPage", "name": "Over Matchcheck", "url": BASE + "/over-matchcheck/", "about": {"@id": BASE + "/#org"}}]}
-over = head("Over Matchcheck | Onafhankelijk vergelijken uit Alkmaar", "Matchcheck is een Nederlands bedrijf uit Alkmaar achter tien vergelijkingssites. Lees hoe we werken, hoe we geld verdienen en hoe je ons bereikt.", "/over-matchcheck/", over_schema) + f"""
+over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchcheck is een Nederlands bedrijf achter tien vergelijkingssites. Lees hoe we werken, hoe we geld verdienen en hoe je ons bereikt.", "/over-matchcheck/", over_schema) + f"""
 <div class="page-hero"><div class="wrap narrow">
   <span class="eyebrow">Over ons</span>
   <h1>Over Matchcheck</h1>
@@ -227,7 +227,7 @@ over = head("Over Matchcheck | Onafhankelijk vergelijken uit Alkmaar", "Matchche
 </div></div>
 <section><div class="wrap narrow prose">
   <h2>Wie zijn we?</h2>
-  <p>Matchcheck is een Nederlands bedrijf uit Alkmaar. We bouwen en onderhouden tien sites die mensen helpen kiezen: van een warmtepomp of thuisbatterij tot een boekhoudprogramma, kassasysteem of simracingrig. Daarnaast maken we met AI Tool Match AI-tools op maat voor het mkb.</p>
+  <p>Matchcheck is een Nederlands bedrijf. We bouwen en onderhouden tien sites die mensen helpen kiezen: van een warmtepomp of thuisbatterij tot een boekhoudprogramma, kassasysteem of simracingrig. Daarnaast maken we met AI Tool Match AI-tools op maat voor het mkb.</p>
   <h2>Waarom we dit doen</h2>
   <p>Wie een warmtepomp, een kassasysteem of een boekhoudpakket zoekt, verdrinkt in aanbiedingen, kortingen en verkooppraatjes. Wij zetten de feiten op een rij: wat kost het, wat levert het op, welke subsidie krijg je en wat past bij jouw huis of bedrijf. Zo kies je met vertrouwen.</p>
   <h2>Hoe we geld verdienen</h2>
@@ -242,9 +242,8 @@ over = head("Over Matchcheck | Onafhankelijk vergelijken uit Alkmaar", "Matchche
   <h2>Bedrijfsgegevens</h2>
   <dl class="facts">
     <dt>Bedrijf</dt><dd>Matchcheck</dd>
-    <dt>Vestiging</dt><dd>Alkmaar, Nederland</dd>
+    <dt>Vestiging</dt><dd>Nederland</dd>
     <dt>KvK</dt><dd>42213411</dd>
-    <dt>Btw-id</dt><dd>NL005590264B45</dd>
     <dt>Samenwerken</dt><dd><a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a></dd>
   </dl>
   <p style="margin-top:16px">Een vraag over een specifieke site? Mail dan naar het info@-adres van die site, bijvoorbeeld info@warmtepompenmatch.nl.</p>
@@ -264,7 +263,7 @@ priv = head("Privacy | Matchcheck", "Privacyverklaring van matchcheck.nl: we pla
   <h2>Onze andere sites</h2>
   <p>Elke site van Matchcheck heeft een eigen privacyverklaring. Die vind je onderaan de betreffende site.</p>
   <h2>Contact</h2>
-  <p>Vragen over privacy? Mail naar <a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a>. Matchcheck, Alkmaar, KvK 42213411.</p>
+  <p>Vragen over privacy? Mail naar <a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a>. Matchcheck, KvK 42213411.</p>
 </div></section>
 """ + foot()
 write("/privacy/", priv)
@@ -375,9 +374,9 @@ footer{{padding:40px 24px;border-top:1px solid #222;color:#999;font-size:14px;di
 </section>
 <section class="two">
   <div id="bedrijven"><h2 class="rev">Adverteer waar mensen kiezen.</h2><p>Gesponsorde artikelen, een plek als Official Partner en offerteaanvragen uit jouw regio. Eén aanspreekpunt voor tien sites.</p><a class="btn" href="/adverteren-en-samenwerken/">Bekijk de mogelijkheden</a></div>
-  <div id="over"><h2 class="rev">Onafhankelijk, uit Alkmaar.</h2><p>De uitslag van een keuzehulp hangt alleen af van jouw antwoorden. Partners herken je aan het label Official Partner.</p><a class="btn" href="/over-matchcheck/">Over Matchcheck</a></div>
+  <div id="over"><h2 class="rev">Onafhankelijk, uit Nederland.</h2><p>De uitslag van een keuzehulp hangt alleen af van jouw antwoorden. Partners herken je aan het label Official Partner.</p><a class="btn" href="/over-matchcheck/">Over Matchcheck</a></div>
 </section>
-<footer><span>© 2026 Matchcheck · Alkmaar · KvK 42213411 · btw NL005590264B45</span><a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a></footer>
+<footer><span>© 2026 Matchcheck · Uit Nederland · KvK 42213411</span><a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a></footer>
 <script>
 (function(){{
 var w=document.querySelector('.hwrap'),t=w.querySelector('.track'),b=w.querySelector('.bar i'),dist=0;
@@ -409,7 +408,7 @@ PHEAD = lambda t, css: f"""<!doctype html>
 {css}
 </style></head><body>"""
 PFOOT = """<script>var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.2});document.querySelectorAll('.rev').forEach(function(e){io.observe(e)});</script></body></html>"""
-LEGAL = "© 2026 Matchcheck · Alkmaar · KvK 42213411 · btw NL005590264B45"
+LEGAL = "© 2026 Matchcheck · Uit Nederland · KvK 42213411"
 
 # --- proef 2: geïllustreerd, pastel ---
 def cube(x, y, w, h, top, left, right, extra=""):
@@ -478,7 +477,7 @@ footer{text-align:center;padding:36px 20px;font-size:14px}
 <nav class="vn"><a href="#sites">sites</a><a href="#bedrijven">adverteren</a><a href="#bedrijven">over ons</a></nav></div>{ILLU}</header>
 <section id="sites"><h2 class="rev">Tien sites, één dorp vol keuzehulp.</h2><p>Kies een onderwerp en ga direct naar de site die je verder helpt.</p><div class="grid">{rounds}</div></section>
 <section id="bedrijven"><div class="duo"><div class="rev"><h2>Adverteren</h2><p>Gesponsorde artikelen, een plek als Official Partner en offerteaanvragen uit jouw regio.</p><a class="bt" href="/adverteren-en-samenwerken/">Bekijk de mogelijkheden</a></div>
-<div class="rev"><h2>Over Matchcheck</h2><p>Onafhankelijk, uit Alkmaar. De uitslag van een keuzehulp hangt alleen af van jouw antwoorden.</p><a class="bt" href="/over-matchcheck/">Lees meer</a></div></div></section>
+<div class="rev"><h2>Over Matchcheck</h2><p>Onafhankelijk, uit Nederland. De uitslag van een keuzehulp hangt alleen af van jouw antwoorden.</p><a class="bt" href="/over-matchcheck/">Lees meer</a></div></div></section>
 <footer>{LEGAL}</footer>""" + PFOOT
 write("/proef-2/", p2)
 
@@ -518,7 +517,7 @@ footer{padding:30px 16px;color:#888;font-size:14px;text-align:center}
 <h2 class="big" id="kies"><em class="tag">Waarom</em><span class="rev">Kies</span><span class="rev">wat écht</span><span class="rev">bij je</span><span class="rev">past</span></h2>
 <div class="list" id="sites">{rows}</div>
 <div class="cta" id="cta"><a href="/adverteren-en-samenwerken/"><strong>Adverteer<br>met ons</strong>Gesponsorde artikelen, Official Partner en offerteaanvragen. →</a>
-<a href="/over-matchcheck/"><strong>Over<br>Matchcheck</strong>Onafhankelijk, uit Alkmaar. De uitslag blijft altijd eerlijk. →</a></div>
+<a href="/over-matchcheck/"><strong>Over<br>Matchcheck</strong>Onafhankelijk, uit Nederland. De uitslag blijft altijd eerlijk. →</a></div>
 <footer>{LEGAL}</footer>""" + PFOOT
 write("/proef-3/", p3)
 
@@ -555,6 +554,42 @@ footer{padding:30px 20px;text-align:center;font-size:14px;color:#666}
 <section id="sites"><h2 class="rev">Matchcheck is het <b>onafhankelijke bedrijf</b> achter tien keuzesites.</h2>
 <p>Geen verkooppraatje en geen standaardadvies. Wij zetten prijzen, subsidies en functies op een rij, zodat jij met vertrouwen kiest.</p><div class="hg">{hexes}</div></section>
 <section class="dark" id="meer"><div><div class="rev"><h2>Adverteren en <b>samenwerken</b></h2><p>Gesponsorde artikelen, een plek als Official Partner en offerteaanvragen uit jouw regio.</p><a class="k" href="/adverteren-en-samenwerken/">Bekijk de mogelijkheden</a></div>
-<div class="rev"><h2>Over <b>Matchcheck</b></h2><p>Een Nederlands bedrijf uit Alkmaar. De uitslag van een keuzehulp hangt alleen af van jouw antwoorden.</p><a class="k" href="/over-matchcheck/">Lees meer</a></div></div></section>
+<div class="rev"><h2>Over <b>Matchcheck</b></h2><p>Een Nederlands bedrijf. De uitslag van een keuzehulp hangt alleen af van jouw antwoorden.</p><a class="k" href="/over-matchcheck/">Lees meer</a></div></div></section>
 <footer>{LEGAL}</footer>""" + PFOOT
 write("/proef-4/", p4)
+
+
+# ---------- huisstijl: kleurrichtingen op zwart (noindex) ----------
+DIRS = [("A", "Matchgroen", "#3dff8b", "#e6ff2b", "Fris en herkenbaar: groen staat voor een goede match en het vinkje."),
+        ("B", "Elektrisch blauw", "#3d6bff", "#5ef0ff", "Zakelijk en technisch: past bij software, energie en vertrouwen."),
+        ("C", "Warm oranje", "#ff6a2b", "#ffd23f", "Energiek en Nederlands: valt op en voelt toegankelijk."),
+        ("D", "Paars en roze", "#a26bff", "#ff5fa2", "Eigenzinnig en modern: onderscheidt zich van alle vergelijkers.")]
+cards = "".join(f"""<section class="d" style="--a:{a};--b:{b}"><div class="lab"><b>{k}</b> {n}</div>
+<div class="wmk"><span></span>MATCH<br>CHECK</div>
+<p>{t}</p>
+<div class="sw"><i style="background:#111"></i><i style="background:#fff"></i><i style="background:{a}"></i><i style="background:{b}"></i><code>#111111 · #FFFFFF · {a.upper()} · {b.upper()}</code></div>
+<div class="ex"><a class="pl">↓</a><a class="bt">Vind jouw match</a><span class="tg">Wonen en energie</span></div>
+<div class="rw"><em>01 / 10</em><strong>WarmtepompenMatch</strong><b>→</b></div></section>""" for k, n, a, b, t in DIRS)
+hs = PHEAD("huisstijl", """
+body{background:#111;color:#fff;font:400 16px/1.5 Inter,system-ui,sans-serif;padding:70px 20px 60px}
+.tl{position:fixed;top:14px;left:16px;font-weight:800;font-size:15px;color:#fff}
+h1{font:800 clamp(30px,5vw,56px)/1 Inter;letter-spacing:-.04em;max-width:1300px;margin:0 auto 8px}
+.in{max-width:1300px;margin:0 auto 34px;color:#bbb}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;max-width:1300px;margin:0 auto}
+.d{border:1px solid #333;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.lab{font-weight:800}.lab b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--a);color:#111;margin-right:8px}
+.wmk{position:relative;z-index:0;font:800 62px/.84 Inter;letter-spacing:-.06em;padding:10px 0 10px 6px}
+.wmk span{position:absolute;left:-6px;top:0;width:56%;height:54%;background:var(--a);border-radius:12px;transform:rotate(-3deg);z-index:-1;animation:mv 6s ease-in-out infinite alternate}
+@keyframes mv{to{transform:rotate(4deg) translate(60%,80%);background:var(--b)}}
+.d p{color:#ccc;font-size:15px}
+.sw{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sw i{width:34px;height:34px;border-radius:8px;border:1px solid #444}.sw code{font-size:11.5px;color:#999;width:100%}
+.ex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pl{display:inline-grid;place-items:center;width:24px;height:42px;border-radius:12px;background:var(--b);color:#111;font-weight:800}
+.bt{background:var(--a);color:#111;font-weight:800;border-radius:999px;padding:10px 20px}
+.tg{border:1px solid #fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800}
+.rw{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--a);color:#111;border-radius:10px;padding:12px 14px}
+.rw em{font-style:normal;font-size:11px;letter-spacing:.06em;white-space:nowrap}.rw strong{font:800 17px Inter;letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis}
+""") + f"""<div class="tl">Matchcheck</div><h1>Huisstijl: kies de kleur</h1>
+<p class="in">Vast in elke richting: zwarte achtergrond, witte letters, lettertype Inter Extra Bold. Alleen de twee accentkleuren verschillen.</p>
+<div class="g">{cards}</div></body></html>"""
+write("/huisstijl/", hs)
