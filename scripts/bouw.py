@@ -44,7 +44,7 @@ def head(title, desc, path, schema):
 <meta property="og:url" content="{BASE}{path}">
 <meta property="og:locale" content="nl_NL">
 <meta name="theme-color" content="#111111">
-<meta name="google-site-verification" content="oKaIuVFGYCDGy6tOWLq2SslWQOawxiagnHZHnkjXnl4">
+<meta name="google-site-verification" content="Ke1qGjMIo3IqeNnE6J3DkcpNM5awTZpAYpSrffReOcY">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});gtag('set','ads_data_redaction',true);</script>
 <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v=13">
