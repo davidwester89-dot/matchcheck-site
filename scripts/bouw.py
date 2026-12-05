@@ -28,7 +28,7 @@ SITES = {
    ("Goodfellas Simracing", "https://www.goodfellassimracing.nl/", "Nederlandse iRacing-community met setups, raceverslagen en handige tools.")]),
 }
 
-NAV = [("/#themas", "Onze sites"), ("/adverteren-en-samenwerken/", "Adverteren"), ("/over-matchcheck/", "Over ons")]
+NAV = [("/#themas", "sites"), ("/adverteren-en-samenwerken/", "adverteren"), ("/over-matchcheck/", "over ons")]
 
 def head(title, desc, path, schema):
     return f"""<!doctype html>
@@ -46,7 +46,7 @@ def head(title, desc, path, schema):
 <meta property="og:locale" content="nl_NL">
 <meta name="theme-color" content="#0f1b2d">
 <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=1">
+<link rel="stylesheet" href="/style.css?v=3">
 <link rel="icon" href="{FAVICON}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
@@ -54,7 +54,7 @@ def head(title, desc, path, schema):
 <a class="skip" href="#main">Naar de inhoud</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">{LOGO}Matchcheck</a>
-  <nav>{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}<a class="btn sm" href="/#themas">Vind jouw match</a></nav>
+  <nav>{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}</nav>
 </div></header>
 <main id="main">
 """
@@ -99,55 +99,64 @@ HOME_FAQ = [
  ("Ik ben een bedrijf. Kan ik adverteren of samenwerken?", "Ja. Je kunt een gesponsord artikel plaatsen, Official Partner worden of offerteaanvragen ontvangen. Mail naar partners@matchcheck.nl of lees de pagina Adverteren en samenwerken."),
  ("Kan ik een offerte aanvragen via Matchcheck?", "Dat doe je op de site van het onderwerp. Op WarmtepompenMatch, VerduurzaamMatch en ThuisaccuMatch vraag je gratis offertes aan bij installateurs bij jou in de buurt."),
 ]
+COL = {"wonen": "#f58a1f", "ondernemen": "#2f7df6", "ai": "#7a4be0", "simracing": "#e5383b"}
 tiles = ""
 for key, (name, ic, col, intro, sites) in SITES.items():
-    cards = "".join(f'<a class="site" href="{u}"><strong>{n}</strong><span>{d}</span><em>Naar {n} →</em></a>' for n, u, d in sites)
-    tiles += f'<article class="theme" data-thema="{key}" id="thema-{key}"><div class="th"><div class="ic" style="background:{col}" aria-hidden="true">{ic}</div><h3>{name}</h3></div><p>{intro}</p><div class="sites">{cards}</div></article>'
-finder = '<div class="finder" role="group" aria-label="Kies een onderwerp"><button type="button" aria-pressed="true" data-f="alle">Alles</button>' + "".join(
-    f'<button type="button" aria-pressed="false" data-f="{k}">{v[0]}</button>' for k, v in SITES.items()) + '</div>'
+    cards = "".join(f'<a class="tile" style="background:{COL[key]}" href="{u}"><strong>{n}</strong><span>{d}</span><em>Bekijk →</em></a>' for n, u, d in sites)
+    tiles += f'<h3 class="th" id="thema-{key}"><span aria-hidden="true">{ic}</span> {name}</h3><div class="tiles n{len(sites)}">{cards}</div>'
+SLIDES = [
+ "Wij helpen je de <b>juiste keuze</b> maken: eerlijk vergeleken, in een paar minuten",
+ "Warmtepomp, thuisbatterij of isolatie? Zie wat het kost, wat het oplevert en welke subsidie je krijgt",
+ "Boekhoudprogramma, webshop, kassa of AI-tool: software die past bij jouw bedrijf",
+ "Bedrijf of merk? Adverteer bij mensen die op het punt staan te kiezen",
+]
+slides = "".join(f'<p class="slide{" on" if i == 0 else ""}">{t}</p>' for i, t in enumerate(SLIDES))
+dots = "".join(f'<button type="button" aria-label="Dia {i+1}"{" class=on" if i == 0 else ""}></button>' for i in range(len(SLIDES)))
 home_schema = {"@context": "https://schema.org", "@graph": [ORG,
    {"@type": "WebSite", "name": "Matchcheck", "url": BASE + "/", "inLanguage": "nl-NL", "publisher": {"@id": BASE + "/#org"}},
    faq_schema(HOME_FAQ)]}
 home = head("Matchcheck | Vergelijk en kies wat bij je past", "Matchcheck helpt je de juiste keuze maken: van warmtepomp en thuisbatterij tot boekhoudprogramma, kassasysteem en AI-tool. Tien gratis sites onder één dak.", "/", home_schema) + f"""
-<div class="hero"><div class="wrap">
-  <span class="eyebrow">Tien sites, één doel</span>
-  <h1>Wij helpen je de <span>juiste keuze</span> maken.</h1>
-  <p class="lead">Warmtepomp, thuisbatterij, boekhoudprogramma of simrig: bij Matchcheck vergelijk je eerlijk en zie je in een paar minuten wat bij jouw situatie past.</p>
-  <div class="ctas"><a class="btn" href="#themas">Vind jouw match →</a><a class="btn ghost" href="/adverteren-en-samenwerken/">Voor bedrijven</a></div>
-  <ul class="trust"><li>Gratis te gebruiken</li><li>Eerlijke uitslag van elke keuzehulp</li><li>Nederlands bedrijf uit Alkmaar</li></ul>
-</div></div>
+<div class="wrap">
+<h1 class="sr">Matchcheck: vergelijk en kies wat bij je past</h1>
+<div class="slider" aria-roledescription="carousel">
+  <button type="button" class="arr prev" aria-label="Vorige">◀</button>
+  {slides}
+  <button type="button" class="arr next" aria-label="Volgende">▶</button>
+  <div class="dots">{dots}</div>
+</div>
 
-<section id="themas"><div class="wrap">
-  <div class="head"><span class="eyebrow">Onze sites</span><h2>Waar zoek je hulp bij?</h2><p>Kies een onderwerp en ga direct naar de site die je verder helpt.</p></div>
-  {finder}
-  <div class="themes">{tiles}</div>
-</div></section>
+<section id="themas">
+  <h2>Vind jouw match</h2>
+  {tiles}
+</section>
 
-<section class="alt"><div class="wrap">
-  <div class="head"><span class="eyebrow">Zo werken we</span><h2>Vergelijken zonder verkooppraatje</h2><p>Een grote aankoop of een nieuw pakket kies je niet elke week. Daarom zetten we de feiten voor je op een rij.</p></div>
-  <div class="grid3">
-    <div class="card"><div class="num">1</div><h3>Jouw situatie eerst</h3><p>Onze keuzehulpen stellen een paar korte vragen over je huis, je bedrijf of je budget. Daarna zie je welke opties echt passen, en welke niet.</p></div>
-    <div class="card"><div class="num">2</div><h3>Feiten op een rij</h3><p>Prijzen, subsidies, functies en terugverdientijd zetten we naast elkaar. We houden ze actueel, zoals de ISDE-subsidie van 2027 en het einde van salderen.</p></div>
-    <div class="card"><div class="num">3</div><h3>Direct de volgende stap</h3><p>Weet je wat je wilt? Dan ga je direct naar de juiste productpagina of vraag je gratis offertes aan bij een vakman bij jou in de buurt.</p></div>
-  </div>
-</div></section>
+<section class="duo">
+  <div class="say"><p>Tien sites die je helpen kiezen. Gratis, eerlijk en zonder verkooppraatje.</p><a class="btn" href="#themas">Vind jouw match</a></div>
+  <div class="pic" aria-hidden="true">{LOGO}</div>
+</section>
 
-<section><div class="wrap split">
-  <div><span class="eyebrow">Voor bedrijven</span><h2>Bereik mensen die op het punt staan te kiezen</h2>
-  <p>Onze bezoekers zoeken geen inspiratie, ze zoeken een oplossing. Ze vergelijken warmtepompen, thuisaccu's, boekhoudsoftware of simracingmateriaal en willen binnenkort kopen of een offerte aanvragen.</p>
-  <p>Als fabrikant, installateur of softwareleverancier sta je daar precies op het goede moment. Met een gesponsord artikel, een plek als Official Partner of offerteaanvragen uit jouw regio.</p></div>
-  <div class="box"><h3>Samenwerken met Matchcheck</h3><ul><li>Gesponsorde artikelen op de juiste themasite</li><li>Official Partner in vergelijkingen</li><li>Offerteaanvragen van warme leads</li><li>Eén aanspreekpunt voor alle sites</li></ul><a class="btn" href="/adverteren-en-samenwerken/">Bekijk de mogelijkheden →</a></div>
-</div></section>
+<p class="band">Samenwerken? Mail <a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a></p>
 
-<section class="alt"><div class="wrap narrow">
-  <div class="head"><span class="eyebrow">Veelgestelde vragen</span><h2>Vragen over Matchcheck</h2></div>
+<section class="duo dark">
+  <div class="pic big" aria-hidden="true">📣</div>
+  <div class="say"><h2>Adverteren en samenwerken</h2><p>Bereik mensen op het moment dat ze een warmtepomp, boekhoudprogramma of simrig kiezen. Met een gesponsord artikel, een plek als Official Partner of offerteaanvragen uit jouw regio.</p><a class="btn" href="/adverteren-en-samenwerken/">Bekijk de mogelijkheden</a></div>
+</section>
+
+<section class="duo">
+  <div class="say"><h2>Over Matchcheck</h2><p>Een Nederlands bedrijf uit Alkmaar. We zetten prijzen, subsidies en functies op een rij, zodat jij met vertrouwen kiest. De uitslag van een keuzehulp hangt alleen af van jouw antwoorden.</p><a class="btn" href="/over-matchcheck/">Lees meer</a></div>
+  <div class="pic big" aria-hidden="true">🤝</div>
+</section>
+
+<section>
+  <h2>Veelgestelde vragen</h2>
   {faq_html(HOME_FAQ)}
-</div></section>
+</section>
+</div>
 <script>
-document.querySelectorAll('.finder button').forEach(b=>b.addEventListener('click',()=>{{
-  const f=b.dataset.f;document.querySelectorAll('.finder button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('.theme').forEach(t=>t.hidden=!(f==='alle'||t.dataset.thema===f));
-}}));
+(function(){{var s=[].slice.call(document.querySelectorAll('.slide')),d=[].slice.call(document.querySelectorAll('.dots button')),i=0,t;
+function go(n){{i=(n+s.length)%s.length;s.forEach(function(e,k){{e.classList.toggle('on',k===i)}});d.forEach(function(e,k){{e.classList.toggle('on',k===i)}});clearInterval(t);t=setInterval(function(){{go(i+1)}},6000)}}
+document.querySelector('.prev').onclick=function(){{go(i-1)}};document.querySelector('.next').onclick=function(){{go(i+1)}};
+d.forEach(function(e,k){{e.onclick=function(){{go(k)}}}});go(0)}})();
 </script>
 """ + foot()
 write("/", home)
@@ -181,7 +190,7 @@ adv = head("Adverteren en samenwerken | Matchcheck", "Adverteer op de sites van 
     <div class="card"><div class="num">4</div><h3>Affiliate</h3><p>Je betaalt per verkoop of aanvraag via je eigen affiliateprogramma. We werken met Daisycon, Awin, TradeTracker, Impact en directe programma's.</p></div>
   </div>
 </div></section>
-<section class="alt"><div class="wrap narrow prose">
+<section><div class="wrap narrow prose">
   <h2>Waarom adverteren op een vergelijkingssite?</h2>
   <p>Wie een vergelijkingssite bezoekt, heeft al besloten dat er iets moet gebeuren. De cv-ketel is aan vervanging toe, de salderingsregeling stopt of de oude boekhouding kost te veel tijd. Die bezoeker zoekt nog maar één ding: welke oplossing past.</p>
   <p>Daarom werkt adverteren op onze sites anders dan een banner op een nieuwssite. Je bereikt een kleine maar zeer gerichte groep, die klaar is om een offerte aan te vragen of te kopen.</p>
