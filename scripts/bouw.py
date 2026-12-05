@@ -26,7 +26,7 @@ SITES = {
    ("SimracingMatch", "https://simracingmatch.com/", "Wheelbases, pedalen en rigs vergeleken (Engelstalig, voor heel Europa).")]),
 }
 
-CONTACT_LIVE = False  # True zodra de Worker matchcheck.nl accepteert
+CONTACT_LIVE = True
 NAV = [("/#sites", "Sites"), ("/adverteren-en-samenwerken/", "Adverteren"), ("/over-matchcheck/", "Over ons")] + ([("/contact/", "Contact")] if CONTACT_LIVE else [])
 
 def head(title, desc, path, schema):

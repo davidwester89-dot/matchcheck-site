@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Matchcheck</title>
+<meta name="description" content="Een vraag over Matchcheck of een van onze sites? Stuur een bericht via het contactformulier. Je krijgt binnen twee werkdagen antwoord.">
+<link rel="canonical" href="https://matchcheck.nl/contact/">
+<meta property="og:title" content="Contact | Matchcheck">
+<meta property="og:description" content="Een vraag over Matchcheck of een van onze sites? Stuur een bericht via het contactformulier. Je krijgt binnen twee werkdagen antwoord.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matchcheck.nl/contact/">
+<meta property="og:locale" content="nl_NL">
+<meta name="theme-color" content="#111111">
+<link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' aria-hidden='true'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Crect x='4' y='6' width='19' height='15' rx='4' fill='%23ff6a2b' transform='rotate(-6 13 13)'/%3E%3Cpath d='M9 17l5 5 10-12' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://matchcheck.nl/#org", "name": "Matchcheck", "url": "https://matchcheck.nl/", "email": "partners@matchcheck.nl", "address": {"@type": "PostalAddress", "addressCountry": "NL"}, "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": "42213411"}, "sameAs": ["https://warmtepompenmatch.nl/", "https://thuisaccumatch.nl/", "https://verduurzaammatch.nl/", "https://boekhoudmatch.nl/", "https://shopmatch.nl/", "https://kassamatch.nl/", "https://toolmatch.nl/", "https://aitoolmatch.nl/", "https://simracingmatch.com/"]}, {"@type": "ContactPage", "name": "Contact Matchcheck", "url": "https://matchcheck.nl/contact/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+<nav class="nav" aria-label="Hoofdmenu"><a class="mc" href="/">Matchcheck</a><a href="/#sites">Sites</a><a href="/adverteren-en-samenwerken/">Adverteren</a><a href="/over-matchcheck/">Over ons</a><a href="/contact/">Contact</a></nav>
+<main id="main">
+
+<div class="page-hero"><div class="wrap narrow"><h1>Contact</h1><p class="lead">Stel je vraag. Je krijgt binnen twee werkdagen antwoord.</p></div></div>
+<section><div class="wrap narrow">
+  <form class="form" id="cform" novalidate>
+    <div class="f2">
+      <div class="f"><label for="naam">Naam *</label><input id="naam" name="naam" required autocomplete="name" maxlength="120"></div>
+      <div class="f"><label for="email">E-mail *</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="160"></div>
+      <div class="f"><label for="bedrijf">Bedrijf</label><input id="bedrijf" name="bedrijf" autocomplete="organization" maxlength="160"></div>
+      <div class="f"><label for="branche">Waar gaat het over?</label><select id="branche" name="branche"><option>Algemene vraag</option><option>Adverteren of samenwerken</option><option>WarmtepompenMatch</option><option>ThuisaccuMatch</option><option>VerduurzaamMatch</option><option>BoekhoudMatch</option><option>ShopMatch</option><option>KassaMatch</option><option>ToolMatch</option><option>AI Tool Match</option><option>SimracingMatch</option><option>Iets anders</option></select></div>
+    </div>
+    <div class="f"><label for="taak">Je bericht *</label><textarea id="taak" name="taak" required rows="6" maxlength="3000"></textarea></div>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <div class="f chk"><input id="ok" type="checkbox" required><label for="ok">Akkoord met de <a href="/privacy/">privacyverklaring</a></label></div>
+    <button class="btn" type="submit">Verstuur bericht →</button>
+    <p class="msg" id="cmsg" role="status"></p>
+  </form>
+</div></section>
+<script>
+(function(){var f=document.getElementById('cform'),m=document.getElementById('cmsg');
+f.addEventListener('submit',function(e){e.preventDefault();
+if(!f.checkValidity()){m.className='msg err';m.textContent='Vul je naam, e-mailadres en bericht in en vink de privacyverklaring aan.';return}
+var d=Object.fromEntries(new FormData(f)),b=f.querySelector('button');b.disabled=true;m.className='msg';m.textContent='Versturen…';
+fetch('https://klikteller.matchteller.workers.dev/aanvraag',{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.className='msg ok';m.textContent='Dank je! Je bericht is verstuurd. Je hoort binnen twee werkdagen van ons.'})
+.catch(function(){m.className='msg err';m.textContent='Versturen lukte niet. Probeer het later nog eens.'})
+.then(function(){b.disabled=false})})})();
+</script>
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4>Wonen en energie</h4><a href="https://warmtepompenmatch.nl/">WarmtepompenMatch</a><a href="https://thuisaccumatch.nl/">ThuisaccuMatch</a><a href="https://verduurzaammatch.nl/">VerduurzaamMatch</a></div><div><h4>Ondernemen</h4><a href="https://boekhoudmatch.nl/">BoekhoudMatch</a><a href="https://shopmatch.nl/">ShopMatch</a><a href="https://kassamatch.nl/">KassaMatch</a><a href="https://toolmatch.nl/">ToolMatch</a></div><div><h4>AI op maat</h4><a href="https://aitoolmatch.nl/">AI Tool Match</a></div><div><h4>Simracing</h4><a href="https://simracingmatch.com/">SimracingMatch</a></div>
+    <div><h4>Matchcheck</h4><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+  </div>
+  <div class="legal">© 2026 Matchcheck · Uit Nederland · KvK 42213411</div>
+</div></footer>
+<script>var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.15});document.querySelectorAll('.rev').forEach(function(e){io.observe(e)});</script>
+</body>
+</html>
