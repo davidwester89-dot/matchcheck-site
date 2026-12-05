@@ -44,8 +44,10 @@ def head(title, desc, path, schema):
 <meta property="og:url" content="{BASE}{path}">
 <meta property="og:locale" content="nl_NL">
 <meta name="theme-color" content="#111111">
+<meta name="google-site-verification" content="oKaIuVFGYCDGy6tOWLq2SslWQOawxiagnHZHnkjXnl4">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});gtag('set','ads_data_redaction',true);</script>
 <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=12">
+<link rel="stylesheet" href="/style.css?v=13">
 <link rel="icon" href="{FAVICON}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
@@ -61,10 +63,21 @@ def foot():
 <footer><div class="wrap">
   <div class="cols">
     {cols}
-    <div><h4>Matchcheck</h4><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a>{'<a href="/contact/">Contact</a>' if CONTACT_LIVE else ''}<a href="/privacy/">Privacy</a></div>
+    <div><h4>Matchcheck</h4><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a>{'<a href="/contact/">Contact</a>' if CONTACT_LIVE else ''}<a href="/privacy/">Privacy</a><a href="#cookies" data-consent-open>Cookie-instellingen</a></div>
   </div>
   <div class="legal">© 2026 Matchcheck · Uit Nederland · KvK 42213411</div>
 </div></footer>
+<section id="consent" class="consent" hidden aria-labelledby="consent-title">
+  <p><strong id="consent-title">Cookies</strong> Mogen we bezoeken meten met Google Analytics? Zonder toestemming plaatsen we geen statistiekcookies. <a href="/privacy/#cookies">Privacy en cookies</a></p>
+  <div class="consent-btns"><button type="button" data-c="no">Alleen essentieel</button><button type="button" data-c="yes">Accepteren</button></div>
+</section>
+<script>(function(){{var GA="G-C5C35J420S",K="mc-consent",ban=document.getElementById("consent"),keuze=null,geladen=false;
+try{{var c=JSON.parse(localStorage.getItem(K));if(c&&Date.now()-c.t<365*864e5)keuze=c.k}}catch(e){{}}
+function laad(){{if(geladen)return;geladen=true;gtag("consent","update",{{analytics_storage:"granted"}});var sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.appendChild(sc);gtag("js",new Date());gtag("config",GA,{{anonymize_ip:true}})}}
+function kies(ja){{keuze=ja?"ja":"nee";try{{localStorage.setItem(K,JSON.stringify({{k:keuze,t:Date.now()}}))}}catch(e){{}}if(ja)laad();else if(geladen)gtag("consent","update",{{analytics_storage:"denied"}});ban.hidden=true}}
+if(keuze==="ja")laad();else if(!keuze)ban.hidden=false;
+ban.addEventListener("click",function(e){{var b=e.target.closest("button[data-c]");if(b)kies(b.dataset.c==="yes")}});
+document.querySelectorAll("[data-consent-open]").forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();ban.hidden=false}})}})}})();</script>
 <script>var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting)e.target.classList.add('in')}})}},{{threshold:.15}});document.querySelectorAll('.rev').forEach(function(e){{io.observe(e)}});</script>
 </body>
 </html>
@@ -252,11 +265,13 @@ PRIVFORM = """  <h2>Als je het contactformulier invult</h2>
   <p>We bewaren je naam, e-mailadres en bericht om je vraag te beantwoorden, en verwijderen ze uiterlijk een jaar na ons laatste contact. Je kunt altijd vragen om inzage of verwijdering.</p>
 """
 # ---------- privacy ----------
-priv = head("Privacy | Matchcheck", "Privacyverklaring van matchcheck.nl: we plaatsen geen trackingcookies en gebruiken je gegevens alleen om je vraag te beantwoorden.", "/privacy/", {"@context": "https://schema.org", "@graph": [ORG]}) + """
-<div class="page-hero"><div class="wrap narrow"><h1>Privacy</h1><p class="lead">Kort en duidelijk: deze site volgt je niet.</p></div></div>
+priv = head("Privacy | Matchcheck", "Privacyverklaring van matchcheck.nl: statistiekcookies alleen na jouw toestemming, en we gebruiken je gegevens alleen om je vraag te beantwoorden.", "/privacy/", {"@context": "https://schema.org", "@graph": [ORG]}) + """
+<div class="page-hero"><div class="wrap narrow"><h1>Privacy</h1><p class="lead">Kort en duidelijk: we meten alleen als jij dat goed vindt.</p></div></div>
 <section><div class="wrap narrow prose">
   <h2>Welke gegevens verzamelen we?</h2>
-  <p>Op matchcheck.nl plaatsen we geen trackingcookies en gebruiken we geen analysesoftware. Onze hostingpartij bewaart, zoals elke webserver, tijdelijk technische logbestanden voor beveiliging.</p>
+  <p>Onze hostingpartij bewaart, zoals elke webserver, tijdelijk technische logbestanden voor beveiliging. Verder verzamelen we alleen wat hieronder staat.</p>
+  <h2 id="cookies">Cookies en statistieken</h2>
+  <p>Alleen als je op "Accepteren" klikt, meten we bezoeken met Google Analytics 4 (cookies _ga en _ga_*, maximaal 2 jaar). Zonder toestemming plaatsen we geen statistiekcookies. Je keuze bewaren we 1 jaar in je browser. Je kunt die altijd wijzigen via "Cookie-instellingen" onderaan de site. Advertentiecookies gebruiken we niet.</p>
 PRIVFORM  <h2>Als je ons mailt</h2>
   <p>Mail je naar partners@matchcheck.nl, dan gebruiken we je gegevens alleen om je vraag te beantwoorden en een eventuele samenwerking af te handelen. We delen ze niet met anderen.</p>
   <h2>Onze andere sites</h2>
