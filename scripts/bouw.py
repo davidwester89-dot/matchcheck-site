@@ -44,7 +44,7 @@ def head(title, desc, path, schema):
 <meta property="og:locale" content="nl_NL">
 <meta name="theme-color" content="#111111">
 <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=10">
+<link rel="stylesheet" href="/style.css?v=11">
 <link rel="icon" href="{FAVICON}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
@@ -94,6 +94,11 @@ HOME_FAQ = [
  ("Ik ben een bedrijf. Kan ik adverteren of samenwerken?", "Ja. Je kunt een gesponsord artikel plaatsen, Official Partner worden of offerteaanvragen ontvangen. Mail naar partners@matchcheck.nl of lees de pagina Adverteren en samenwerken."),
  ("Kan ik een offerte aanvragen via Matchcheck?", "Dat doe je op de site van het onderwerp. Op WarmtepompenMatch, VerduurzaamMatch en ThuisaccuMatch vraag je gratis offertes aan bij installateurs bij jou in de buurt."),
 ]
+PARTNERS = [("dewarmte","DeWarmte"),("slimster","Slimster"),("leadinfo","Leadinfo"),("apex","Apex Sim Racing"),("razer","Razer"),("eboekhouden","e-Boekhouden.nl"),("jortt","Jortt"),("wix","Wix"),("mypos","myPOS"),("anker","Anker SOLIX"),("pxn","PXN"),("simlab","Sim-Lab"),("homewizard","HomeWizard"),("jouwweb","JouwWeb")]
+def pband(items, cls=""):
+    one = "".join(f'<span class="pl"><img src="/partners/{k}.webp" width="64" height="64" alt="" loading="lazy">{n}</span>' for k, n in items)
+    return f'<div class="pband {cls}"><div class="ptrack">{one}<span aria-hidden="true" class="pdup">{one}</span></div></div>'
+PARTNER_HTML = f'<section class="partners"><h2 class="big sm"><em class="tag">Onze partners</em><span class="rev">Merken die</span><span class="rev">met ons matchen</span></h2>{pband(PARTNERS[:7])}{pband(PARTNERS[7:], "rv")}</section>'
 def letters(w): return "".join(f'<i style="--d:{i}">{c}</i>' for i, c in enumerate(w))
 ALLS = [(sn, u, d, v[0]) for v in SITES.values() for sn, u, d in v[4]]
 rows = "".join(f'<a class="row rev" href="{u}"><span>{i+1:02d} / {len(ALLS):02d}</span><div><strong>{sn}</strong><p>{d}</p></div><em>{th}</em><b>→</b></a>' for i, (sn, u, d, th) in enumerate(ALLS))
@@ -111,6 +116,7 @@ home = head("Matchcheck | Vergelijk en kies wat bij je past", "Matchcheck helpt 
 </div></section>
 <h2 class="big sm" id="sites"><em class="tag">Onze sites</em><span class="rev">Vind jouw</span><span class="rev">match</span></h2>
 <div class="list">{rows}</div>
+{PARTNER_HTML}
 <div class="cta"><a href="/adverteren-en-samenwerken/"><strong>Adverteer<br>met ons</strong>Gesponsorde artikelen, Official Partner en offerteaanvragen. →</a>
 <a href="/over-matchcheck/"><strong>Over<br>Matchcheck</strong>Onafhankelijk, uit Nederland. De uitslag blijft altijd eerlijk. →</a></div>
 <section class="wrap narrow"><h2 class="h">Veelgestelde vragen</h2>{faq_html(HOME_FAQ)}</section>
