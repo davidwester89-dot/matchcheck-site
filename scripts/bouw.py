@@ -46,7 +46,7 @@ def head(title, desc, path, schema):
 <meta property="og:locale" content="nl_NL">
 <meta name="theme-color" content="#0f1b2d">
 <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 <link rel="icon" href="{FAVICON}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>

@@ -107,5 +107,5 @@ footer a{color:#aab6c6;text-decoration:none;display:block;padding:3px 0;overflow
 footer a:hover{color:#fff}
 footer .brand{color:#fff;font-size:18px;gap:8px;margin-bottom:8px}
 footer .legal{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;font-size:14px}
-.tiles:not(.n1):not(.n2):not(.n4) .tile strong{font-size:14.5px}
+.tiles:not(.n1):not(.n2):not(.n4) .tile strong{font-size:13px;letter-spacing:0}
 @media(max-width:560px){.tiles .tile strong{font-size:19px!important}}
