@@ -26,7 +26,8 @@ SITES = {
    ("SimracingMatch", "https://simracingmatch.com/", "Wheelbases, pedalen en rigs vergeleken (Engelstalig, voor heel Europa).")]),
 }
 
-NAV = [("/#sites", "Sites"), ("/adverteren-en-samenwerken/", "Adverteren"), ("/over-matchcheck/", "Over ons")]
+CONTACT_LIVE = False  # True zodra de Worker matchcheck.nl accepteert
+NAV = [("/#sites", "Sites"), ("/adverteren-en-samenwerken/", "Adverteren"), ("/over-matchcheck/", "Over ons")] + ([("/contact/", "Contact")] if CONTACT_LIVE else [])
 
 def head(title, desc, path, schema):
     return f"""<!doctype html>
@@ -44,7 +45,7 @@ def head(title, desc, path, schema):
 <meta property="og:locale" content="nl_NL">
 <meta name="theme-color" content="#111111">
 <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=11">
+<link rel="stylesheet" href="/style.css?v=12">
 <link rel="icon" href="{FAVICON}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
@@ -60,7 +61,7 @@ def foot():
 <footer><div class="wrap">
   <div class="cols">
     {cols}
-    <div><h4>Matchcheck</h4><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a><a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a><a href="/privacy/">Privacy</a></div>
+    <div><h4>Matchcheck</h4><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a>{'<a href="/contact/">Contact</a>' if CONTACT_LIVE else ''}<a href="/privacy/">Privacy</a></div>
   </div>
   <div class="legal">© 2026 Matchcheck · Uit Nederland · KvK 42213411</div>
 </div></footer>
@@ -208,19 +209,55 @@ over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchc
     <dt>KvK</dt><dd>42213411</dd>
     <dt>Samenwerken</dt><dd><a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a></dd>
   </dl>
-  <p style="margin-top:16px">Een vraag over een specifieke site? Mail dan naar het info@-adres van die site, bijvoorbeeld info@warmtepompenmatch.nl.</p>
+  CONTACTZIN
   <div class="cta-band"><h2>Samenwerken met Matchcheck?</h2><a class="btn" href="/adverteren-en-samenwerken/">Bekijk de mogelijkheden →</a></div>
 </div></section>
 """ + foot()
+over = over.replace("  CONTACTZIN\n", '  <p style="margin-top:16px">Een vraag? <a href="/contact/">Stuur ons een bericht via het contactformulier</a>.</p>\n' if CONTACT_LIVE else "")
 write("/over-matchcheck/", over)
 
+# ---------- contact ----------
+OPTS = "<option>Algemene vraag</option><option>Adverteren of samenwerken</option>" + "".join(f"<option>{sn}</option>" for v in SITES.values() for sn,_,_ in v[4]) + "<option>Iets anders</option>"
+con = head("Contact | Matchcheck", "Een vraag over Matchcheck of een van onze sites? Stuur een bericht via het contactformulier. Je krijgt binnen twee werkdagen antwoord.", "/contact/", {"@context": "https://schema.org", "@graph": [ORG, {"@type": "ContactPage", "name": "Contact Matchcheck", "url": BASE + "/contact/"}]}) + f"""
+<div class="page-hero"><div class="wrap narrow"><h1>Contact</h1><p class="lead">Stel je vraag. Je krijgt binnen twee werkdagen antwoord.</p></div></div>
+<section><div class="wrap narrow">
+  <form class="form" id="cform" novalidate>
+    <div class="f2">
+      <div class="f"><label for="naam">Naam *</label><input id="naam" name="naam" required autocomplete="name" maxlength="120"></div>
+      <div class="f"><label for="email">E-mail *</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="160"></div>
+      <div class="f"><label for="bedrijf">Bedrijf</label><input id="bedrijf" name="bedrijf" autocomplete="organization" maxlength="160"></div>
+      <div class="f"><label for="branche">Waar gaat het over?</label><select id="branche" name="branche">{OPTS}</select></div>
+    </div>
+    <div class="f"><label for="taak">Je bericht *</label><textarea id="taak" name="taak" required rows="6" maxlength="3000"></textarea></div>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <div class="f chk"><input id="ok" type="checkbox" required><label for="ok">Akkoord met de <a href="/privacy/">privacyverklaring</a></label></div>
+    <button class="btn" type="submit">Verstuur bericht →</button>
+    <p class="msg" id="cmsg" role="status"></p>
+  </form>
+</div></section>
+<script>
+(function(){{var f=document.getElementById('cform'),m=document.getElementById('cmsg');
+f.addEventListener('submit',function(e){{e.preventDefault();
+if(!f.checkValidity()){{m.className='msg err';m.textContent='Vul je naam, e-mailadres en bericht in en vink de privacyverklaring aan.';return}}
+var d=Object.fromEntries(new FormData(f)),b=f.querySelector('button');b.disabled=true;m.className='msg';m.textContent='Versturen…';
+fetch('https://klikteller.matchteller.workers.dev/aanvraag',{{method:'POST',credentials:'omit',headers:{{'Content-Type':'text/plain'}},body:JSON.stringify(d)}})
+.then(function(r){{if(!r.ok)throw 0;f.reset();m.className='msg ok';m.textContent='Dank je! Je bericht is verstuurd. Je hoort binnen twee werkdagen van ons.'}})
+.catch(function(){{m.className='msg err';m.textContent='Versturen lukte niet. Probeer het later nog eens.'}})
+.then(function(){{b.disabled=false}})}})}})();
+</script>
+""" + foot()
+if CONTACT_LIVE: write("/contact/", con)
+
+PRIVFORM = """  <h2>Als je het contactformulier invult</h2>
+  <p>We bewaren je naam, e-mailadres en bericht om je vraag te beantwoorden, en verwijderen ze uiterlijk een jaar na ons laatste contact. Je kunt altijd vragen om inzage of verwijdering.</p>
+"""
 # ---------- privacy ----------
-priv = head("Privacy | Matchcheck", "Privacyverklaring van matchcheck.nl: we plaatsen geen trackingcookies en verzamelen geen persoonsgegevens op deze site.", "/privacy/", {"@context": "https://schema.org", "@graph": [ORG]}) + """
+priv = head("Privacy | Matchcheck", "Privacyverklaring van matchcheck.nl: we plaatsen geen trackingcookies en gebruiken je gegevens alleen om je vraag te beantwoorden.", "/privacy/", {"@context": "https://schema.org", "@graph": [ORG]}) + """
 <div class="page-hero"><div class="wrap narrow"><h1>Privacy</h1><p class="lead">Kort en duidelijk: deze site volgt je niet.</p></div></div>
 <section><div class="wrap narrow prose">
   <h2>Welke gegevens verzamelen we?</h2>
   <p>Op matchcheck.nl plaatsen we geen trackingcookies en gebruiken we geen analysesoftware. Onze hostingpartij bewaart, zoals elke webserver, tijdelijk technische logbestanden voor beveiliging.</p>
-  <h2>Als je ons mailt</h2>
+PRIVFORM  <h2>Als je ons mailt</h2>
   <p>Mail je naar partners@matchcheck.nl, dan gebruiken we je gegevens alleen om je vraag te beantwoorden en een eventuele samenwerking af te handelen. We delen ze niet met anderen.</p>
   <h2>Onze andere sites</h2>
   <p>Elke site van Matchcheck heeft een eigen privacyverklaring. Die vind je onderaan de betreffende site.</p>
@@ -228,6 +265,7 @@ priv = head("Privacy | Matchcheck", "Privacyverklaring van matchcheck.nl: we pla
   <p>Vragen over privacy? Mail naar <a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a>. Matchcheck, KvK 42213411.</p>
 </div></section>
 """ + foot()
+priv = priv.replace("PRIVFORM", PRIVFORM if CONTACT_LIVE else "")
 write("/privacy/", priv)
 
 # ---------- 404 ----------
@@ -238,7 +276,7 @@ with open(os.path.join(ROOT, "404.html"), "w") as f:
     f.write(nf)
 
 # ---------- sitemap / robots ----------
-urls = ["/", "/adverteren-en-samenwerken/", "/over-matchcheck/", "/privacy/"]
+urls = ["/", "/adverteren-en-samenwerken/", "/over-matchcheck/"] + (["/contact/"] if CONTACT_LIVE else []) + ["/privacy/"]
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")

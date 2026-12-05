@@ -104,3 +104,15 @@ footer .legal{border-top:1px solid var(--line);padding-top:18px;font-size:14px}
 .pl:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #fff}.pl:nth-child(even):hover{color:var(--b);-webkit-text-stroke:0}
 @keyframes pmove{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ptrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center;row-gap:18px}.pdup{display:none}.pband{transform:none}}
+
+.form{border:1px solid #333;border-radius:26px;padding:clamp(20px,4vw,40px);margin-bottom:90px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.f{margin-bottom:18px}.f label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.f input:not([type=checkbox]),.f select,.f textarea{width:100%;background:#1b1b1b;color:#fff;border:1px solid #444;border-radius:14px;padding:13px 14px;font:400 16px Inter,sans-serif}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--a);outline-offset:1px;border-color:var(--a)}
+.f textarea{resize:vertical;min-height:140px}
+.f.chk{display:flex;gap:10px;align-items:center}.f.chk input{width:20px;height:20px;accent-color:var(--a)}.f.chk label{margin:0;font-weight:400;font-size:15px}.f.chk a{color:var(--b)}
+.form .btn{border:0;cursor:pointer;font:800 16px Inter,sans-serif;margin-top:6px}.form .btn:disabled{opacity:.5}
+.hp{position:absolute;left:-9999px}
+.msg{margin-top:16px;min-height:1.4em;font-weight:600}.msg.ok{color:#5be07a}.msg.err{color:#ff8a8a}
+@media(max-width:640px){.f2{grid-template-columns:1fr}}
