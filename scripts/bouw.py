@@ -71,6 +71,14 @@ def foot():
   <p><strong id="consent-title">Cookies</strong> Mogen we bezoeken meten met Google Analytics? Zonder toestemming plaatsen we geen statistiekcookies. <a href="/privacy/#cookies">Privacy en cookies</a></p>
   <div class="consent-btns"><button type="button" data-c="no">Alleen essentieel</button><button type="button" data-c="yes">Accepteren</button></div>
 </section>
+<script>(function(){{var K="kt_bron",bron=null,op=null;try{{op=sessionStorage.getItem(K)}}catch(e){{}}
+try{{var u=new URLSearchParams(location.search).get("utm_source");if(u)bron="utm-"+u.toLowerCase().replace(/[^a-z0-9.-]/g,"").slice(0,30);else if(!document.referrer)bron=op?null:"direct";else{{var h=new URL(document.referrer).hostname.replace(/^www\\./,"");if(h!==location.hostname.replace(/^www\\./,"")){{bron=h.replace(/[^a-z0-9.-]/g,"").slice(0,40);if(/(^|\\.)google\\./.test(h))bron="google";else if(/(^|\\.)bing\\.com$/.test(h))bron="bing"}}}}}}catch(e){{}}
+if(bron){{try{{sessionStorage.setItem(K,bron)}}catch(e){{}}}}else bron=op||"intern";
+window.ktKlik=function(l,t,k){{try{{var w=innerWidth||1200,g=matchMedia("(pointer: coarse)").matches,d=w<768?"mobiel":(g&&w<1280?"tablet":"desktop");fetch("https://klikteller.matchteller.workers.dev/",{{method:"POST",keepalive:true,credentials:"omit",mode:"no-cors",headers:{{"Content-Type":"text/plain"}},body:JSON.stringify({{s:"mc",p:location.pathname,l:l,t:t,b:bron,d:d,k:k||""}})}}).catch(function(){{}})}}catch(e){{}}}};
+document.addEventListener("click",function(e){{var a=e.target.closest("a[href]");if(!a)return;var pos=a.closest(".list")?"siteslijst":a.closest("footer")?"footer":a.closest(".nav")?"menu":a.closest(".cta,.cta-band")?"cta":"tekst";
+if(a.protocol==="mailto:"){{ktKlik("mail-partners","mailto",pos);return}}
+if(!/^https?:$/.test(a.protocol))return;var h=a.hostname.replace(/^www\\./,"");if(h===location.hostname.replace(/^www\\./,""))return;
+ktKlik(h.split(".")[0],h+a.pathname,pos)}})}})();</script>
 <script>(function(){{var GA="G-C5C35J420S",K="mc-consent",ban=document.getElementById("consent"),keuze=null,geladen=false;
 try{{var c=JSON.parse(localStorage.getItem(K));if(c&&Date.now()-c.t<365*864e5)keuze=c.k}}catch(e){{}}
 function laad(){{if(geladen)return;geladen=true;gtag("consent","update",{{analytics_storage:"granted"}});var sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.appendChild(sc);gtag("js",new Date());gtag("config",GA,{{anonymize_ip:true}})}}
@@ -254,7 +262,7 @@ f.addEventListener('submit',function(e){{e.preventDefault();
 if(!f.checkValidity()){{m.className='msg err';m.textContent='Vul je naam, e-mailadres en bericht in en vink de privacyverklaring aan.';return}}
 var d=Object.fromEntries(new FormData(f)),b=f.querySelector('button');b.disabled=true;m.className='msg';m.textContent='Versturen…';
 fetch('https://klikteller.matchteller.workers.dev/aanvraag',{{method:'POST',credentials:'omit',headers:{{'Content-Type':'text/plain'}},body:JSON.stringify(d)}})
-.then(function(r){{if(!r.ok)throw 0;f.reset();m.className='msg ok';m.textContent='Dank je! Je bericht is verstuurd. Je hoort binnen twee werkdagen van ons.'}})
+.then(function(r){{if(!r.ok)throw 0;if(window.ktKlik)ktKlik('contact-verstuurd','matchcheck.nl/contact',d.branche||'');f.reset();m.className='msg ok';m.textContent='Dank je! Je bericht is verstuurd. Je hoort binnen twee werkdagen van ons.'}})
 .catch(function(){{m.className='msg err';m.textContent='Versturen lukte niet. Probeer het later nog eens.'}})
 .then(function(){{b.disabled=false}})}})}})();
 </script>
@@ -272,6 +280,7 @@ priv = head("Privacy | Matchcheck", "Privacyverklaring van matchcheck.nl: statis
   <p>Onze hostingpartij bewaart, zoals elke webserver, tijdelijk technische logbestanden voor beveiliging. Verder verzamelen we alleen wat hieronder staat.</p>
   <h2 id="cookies">Cookies en statistieken</h2>
   <p>Alleen als je op "Accepteren" klikt, meten we bezoeken met Google Analytics 4 (cookies _ga en _ga_*, maximaal 2 jaar). Zonder toestemming plaatsen we geen statistiekcookies. Je keuze bewaren we 1 jaar in je browser. Je kunt die altijd wijzigen via "Cookie-instellingen" onderaan de site. Advertentiecookies gebruiken we niet.</p>
+  <p>Daarnaast tellen we anoniem welke links worden aangeklikt (pagina, link, type apparaat, land en de site waar je vandaan kwam). Daarbij slaan we geen IP-adres, cookies of andere gegevens op die naar jou leiden.</p>
 PRIVFORM  <h2>Als je ons mailt</h2>
   <p>Mail je naar partners@matchcheck.nl, dan gebruiken we je gegevens alleen om je vraag te beantwoorden en een eventuele samenwerking af te handelen. We delen ze niet met anderen.</p>
   <h2>Onze andere sites</h2>
