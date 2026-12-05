@@ -284,3 +284,110 @@ with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
 with open(os.path.join(ROOT, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 print("klaar")
+
+# ---------- proefversie (flashy, niet in sitemap, noindex) ----------
+PCOL = {"wonen": "#00e06a", "ondernemen": "#ffffff", "ai": "#00e06a", "simracing": "#ffffff"}
+panels = ""
+n = 0
+for key, (name, ic, col, intro, sites) in SITES.items():
+    for sn, u, d in sites:
+        n += 1
+        panels += f'<a class="pan" href="{u}"><span class="nr">{n:02d}</span><span class="pill">{name}</span><strong>{sn}</strong><p>{d}</p><em>Bekijk de site →</em></a>'
+marq = " · ".join(sn for v in SITES.values() for sn, _, _ in v[4])
+proef = f"""<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Matchcheck | proefversie</title>
+<link rel="icon" href="{FAVICON}">
+<style>
+@font-face{{font-family:Inter;src:url(/fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}}
+@font-face{{font-family:Inter;src:url(/fonts/inter-800.woff2) format("woff2");font-weight:800;font-display:swap}}
+:root{{--blue:#1400ff;--green:#00e06a}}
+*{{box-sizing:border-box;margin:0;padding:0}}
+html{{scroll-behavior:smooth}}
+body{{background:#000;color:#fff;font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}}
+a{{color:inherit}}
+h1,h2,strong{{font-weight:800;letter-spacing:-.035em;line-height:1.02}}
+.logo{{position:fixed;top:22px;left:24px;z-index:20;border:3px solid #fff;padding:10px 14px;font-weight:800;font-size:19px;line-height:1.05;text-decoration:none;text-align:right}}
+.logo b{{display:block;font-size:24px}}
+.menu{{position:fixed;top:30px;right:24px;z-index:20;display:flex;gap:20px;font-weight:800}}
+.menu a{{text-decoration:none}}
+.hero{{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 24px 60px;overflow:hidden;isolation:isolate}}
+.hero:before,.hero:after{{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px)}}
+.hero:before{{width:70vmax;height:70vmax;left:-20vmax;top:-25vmax;background:var(--blue);animation:drift 14s ease-in-out infinite alternate}}
+.hero:after{{width:55vmax;height:55vmax;right:-18vmax;bottom:-25vmax;background:var(--green);opacity:.55;animation:drift 18s ease-in-out infinite alternate-reverse}}
+@keyframes drift{{to{{transform:translate(12vmax,10vmax) scale(1.2)}}}}
+.hero h1{{font-size:clamp(46px,10.5vw,150px);max-width:12ch}}
+.hero h1 span{{display:block;overflow:hidden}}
+.hero h1 i{{display:block;font-style:normal;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}}
+.hero h1 span:nth-child(2) i{{animation-delay:.12s}}.hero h1 span:nth-child(3) i{{animation-delay:.24s;color:var(--green)}}
+@keyframes up{{to{{transform:none}}}}
+.hero p{{margin:26px 0 30px;max-width:520px;font-size:19px}}
+.btn{{display:inline-block;background:#fff;color:var(--blue);font-weight:800;text-decoration:none;border-radius:999px;padding:16px 30px;border:3px solid var(--blue);transition:transform .2s,background .2s,color .2s}}
+.btn:hover{{transform:scale(1.06);background:var(--green);color:#000}}
+.marq{{overflow:hidden;white-space:nowrap;border-block:1px solid #222;padding:18px 0;font-weight:800;font-size:clamp(22px,4vw,44px);color:transparent;-webkit-text-stroke:1px #fff}}
+.marq div{{display:inline-block;animation:mq 30s linear infinite}}
+@keyframes mq{{to{{transform:translateX(-50%)}}}}
+.state{{min-height:80vh;display:grid;place-items:center;text-align:center;padding:60px 24px}}
+.state h2{{font-size:clamp(30px,5.6vw,72px);max-width:18ch}}
+.state h2 b{{color:var(--green)}}
+.rev{{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}}.rev.in{{opacity:1;transform:none}}
+.hwrap{{background:var(--blue);position:relative}}
+.sticky{{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}}
+.sticky>h2{{padding:0 24px;font-size:clamp(28px,4.4vw,56px);color:var(--green);margin-bottom:28px}}
+.sticky>h2 span{{display:inline-block;background:#fff;color:var(--blue);border-radius:999px;padding:0 .35em;transform:rotate(-4deg)}}
+.track{{display:flex;gap:22px;padding:0 24px;will-change:transform}}
+.pan{{flex:0 0 min(78vw,400px);min-height:330px;border:2px solid #fff;border-radius:28px;padding:26px;text-decoration:none;display:flex;flex-direction:column;gap:12px;transition:background .25s,color .25s,transform .25s}}
+.pan:hover{{background:#fff;color:var(--blue);transform:translateY(-8px)}}
+.pan .nr{{font-weight:800;font-size:54px;line-height:1;color:var(--green)}}
+.pan:hover .nr{{color:var(--blue)}}
+.pill{{align-self:flex-start;border:1.5px solid currentColor;border-radius:999px;padding:3px 12px;font-size:13px}}
+.pan strong{{font-size:30px}}
+.pan p{{font-size:15.5px;opacity:.9}}
+.pan em{{font-style:normal;font-weight:800;margin-top:auto}}
+.bar{{position:absolute;left:24px;right:24px;bottom:28px;height:4px;background:rgba(255,255,255,.25);border-radius:4px}}
+.bar i{{display:block;height:100%;width:0;background:var(--green);border-radius:4px}}
+.two{{display:grid;grid-template-columns:1fr 1fr}}
+.two>div{{padding:90px 24px;min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:20px;align-items:flex-start}}
+.two>div:first-child{{background:var(--green);color:#000}}
+.two h2{{font-size:clamp(30px,4.6vw,60px)}}
+.two p{{max-width:44ch}}
+.two .btn{{border-color:#000;color:#000}}
+.two>div:last-child .btn{{border-color:#fff}}
+@media(max-width:760px){{.two{{grid-template-columns:1fr}}.two>div{{min-height:0;padding:64px 24px}}.menu{{gap:14px;font-size:15px}}}}
+footer{{padding:40px 24px;border-top:1px solid #222;color:#999;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important}}.hero h1 i{{transform:none}}.rev{{opacity:1;transform:none}}}}
+</style></head><body>
+<a class="logo" href="/proef/">match<b>check</b></a>
+<nav class="menu"><a href="#sites">sites</a><a href="#bedrijven">adverteren</a><a href="#over">over ons</a></nav>
+<header class="hero">
+  <h1><span><i>Kies wat</i></span><span><i>écht bij</i></span><span><i>je past.</i></span></h1>
+  <p>Tien sites die eerlijk vergelijken. Van warmtepomp en thuisbatterij tot boekhoudprogramma, AI-tool en simrig.</p>
+  <div><a class="btn" href="#sites">Vind jouw match</a></div>
+</header>
+<div class="marq" aria-hidden="true"><div>{marq} · {marq} · </div></div>
+<section class="state"><h2 class="rev">Een grote keuze verdient <b>eerlijke</b> cijfers. Geen verkooppraatje.</h2></section>
+<section class="hwrap" id="sites">
+  <div class="sticky">
+    <h2>Klaar voor jouw <span>match</span>?</h2>
+    <div class="track">{panels}</div>
+    <div class="bar"><i></i></div>
+  </div>
+</section>
+<section class="two">
+  <div id="bedrijven"><h2 class="rev">Adverteer waar mensen kiezen.</h2><p>Gesponsorde artikelen, een plek als Official Partner en offerteaanvragen uit jouw regio. Eén aanspreekpunt voor tien sites.</p><a class="btn" href="/adverteren-en-samenwerken/">Bekijk de mogelijkheden</a></div>
+  <div id="over"><h2 class="rev">Onafhankelijk, uit Alkmaar.</h2><p>De uitslag van een keuzehulp hangt alleen af van jouw antwoorden. Partners herken je aan het label Official Partner.</p><a class="btn" href="/over-matchcheck/">Over Matchcheck</a></div>
+</section>
+<footer><span>© 2026 Matchcheck · Alkmaar · KvK 42213411 · btw NL005590264B45</span><a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a></footer>
+<script>
+(function(){{
+var w=document.querySelector('.hwrap'),t=w.querySelector('.track'),b=w.querySelector('.bar i'),dist=0;
+function size(){{dist=Math.max(0,t.scrollWidth-innerWidth);w.style.height=(innerHeight+dist)+'px';move()}}
+function move(){{var r=w.getBoundingClientRect(),p=dist?Math.min(1,Math.max(0,-r.top/dist)):0;t.style.transform='translate3d('+(-p*dist)+'px,0,0)';b.style.width=(p*100)+'%'}}
+addEventListener('scroll',move,{{passive:true}});addEventListener('resize',size);size();
+var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting)e.target.classList.add('in')}})}},{{threshold:.3}});
+document.querySelectorAll('.rev').forEach(function(e){{io.observe(e)}});
+}})();
+</script>
+</body></html>
+"""
+write("/proef/", proef)
