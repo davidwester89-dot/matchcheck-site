@@ -117,9 +117,12 @@ HOME_FAQ = [
  ("Kan ik een offerte aanvragen via Matchcheck?", "Dat doe je op de site van het onderwerp. Op WarmtepompenMatch, VerduurzaamMatch en ThuisaccuMatch vraag je gratis offertes aan bij installateurs bij jou in de buurt."),
 ]
 PARTNERS = [("dewarmte","DeWarmte"),("slimster","Slimster"),("leadinfo","Leadinfo"),("apex","Apex Sim Racing"),("razer","Razer"),("eboekhouden","e-Boekhouden.nl"),("jortt","Jortt"),("wix","Wix"),("mypos","myPOS"),("anker","Anker SOLIX"),("pxn","PXN"),("simlab","Sim-Lab"),("homewizard","HomeWizard"),("jouwweb","JouwWeb")]
+# Audit 6-12: partnerlogo's klikbaar, naar de pagina op onze eigen site waar die partner staat (geen affiliatelink).
+PARTNER_URL = {"dewarmte":"https://warmtepompenmatch.nl/blog/dewarmte-warmtepomp-geluid/","slimster":"https://verduurzaammatch.nl/","leadinfo":"https://toolmatch.nl/websitebezoekers-herkennen/","apex":"https://simracingmatch.com/","razer":"https://simracingmatch.com/","eboekhouden":"https://boekhoudmatch.nl/e-boekhouden/","jortt":"https://boekhoudmatch.nl/jortt/","wix":"https://shopmatch.nl/platformen/wix/","mypos":"https://kassamatch.nl/aanbieders/mypos/","anker":"https://thuisaccumatch.nl/merken/anker-solix/","pxn":"https://simracingmatch.com/","simlab":"https://simracingmatch.com/blog/sim-lab-p1x-pro-vs-ultimate/","homewizard":"https://thuisaccumatch.nl/merken/homewizard/","jouwweb":"https://shopmatch.nl/platformen/jouwweb/"}
 def pband(items, cls=""):
-    one = "".join(f'<span class="pl"><img src="/partners/{k}.webp" width="64" height="64" alt="" loading="lazy">{n}</span>' for k, n in items)
-    return f'<div class="pband {cls}"><div class="ptrack">{one}<span aria-hidden="true" class="pdup">{one}</span></div></div>'
+    one = "".join(f'<a class="pl" href="{PARTNER_URL[k]}"><img src="/partners/{k}.webp" width="64" height="64" alt="" loading="lazy">{n}</a>' for k, n in items)
+    dup = one.replace('<a class="pl"', '<a class="pl" tabindex="-1"')
+    return f'<div class="pband {cls}"><div class="ptrack">{one}<span aria-hidden="true" class="pdup">{dup}</span></div></div>'
 PARTNER_HTML = f'<section class="partners"><h2 class="big sm"><em class="tag">Onze partners</em><span class="rev">Merken die</span><span class="rev">met ons matchen</span></h2>{pband(PARTNERS[:7])}{pband(PARTNERS[7:], "rv")}</section>'
 def letters(w): return "".join(f'<i style="--d:{i}">{c}</i>' for i, c in enumerate(w))
 ALLS = [(sn, u, d, v[0]) for v in SITES.values() for sn, u, d in v[4]]
