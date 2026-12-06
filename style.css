@@ -98,7 +98,7 @@ footer .legal{border-top:1px solid var(--line);padding-top:18px;font-size:14px}
 .pband.rv .ptrack{animation-direction:reverse;animation-duration:46s}
 .pband:hover .ptrack{animation-play-state:paused}
 .pdup{display:flex}
-.pl{display:flex;align-items:center;gap:18px;padding:0 34px;font:800 clamp(30px,5vw,64px)/1 Inter,sans-serif;letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap;color:#fff;transition:color .2s}
+.pl{text-decoration:none;display:flex;align-items:center;gap:18px;padding:0 34px;font:800 clamp(30px,5vw,64px)/1 Inter,sans-serif;letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap;color:#fff;transition:color .2s}
 .pl img{width:clamp(44px,5vw,64px);height:auto;border-radius:14px;background:#fff;padding:6px;filter:grayscale(1) contrast(1.15);transition:filter .2s,transform .2s}
 .pl:hover{color:var(--a)}.pl:hover img{filter:none;transform:rotate(-8deg) scale(1.12)}
 .pl:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #fff}.pl:nth-child(even):hover{color:var(--b);-webkit-text-stroke:0}
