@@ -150,7 +150,8 @@ write("/", home)
 
 # ---------- adverteren ----------
 ADV_FAQ = [
- ("Wat kost adverteren bij Matchcheck?", "Dat hangt af van de vorm en de site. Een gesponsord artikel is een vast bedrag per jaar, leads en affiliate werken op basis van resultaat. Mail ons en je krijgt binnen twee werkdagen een voorstel op maat."),
+ ("Wat kost adverteren bij Matchcheck?", "Een gesponsord artikel kost € 295 en staat 12 maanden online. Official Partner kost € 295 per jaar per site. Bedragen zijn exclusief btw. Offerteaanvragen en affiliate werken op basis van resultaat."),
+ ("Hoe betaal ik?", "Na je bestelling krijg je binnen een werkdag een factuur met betaallink. Zodra de betaling binnen is, gaan we aan de slag. Een EU-bedrijf met een geldig btw-nummer betaalt met btw verlegd."),
  ("Op welke sites kan ik adverteren?", "Op WarmtepompenMatch, ThuisaccuMatch, VerduurzaamMatch, BoekhoudMatch, ShopMatch, KassaMatch, ToolMatch en SimracingMatch. We kijken samen welke site het best bij jouw product past."),
  ("Wordt een gesponsord artikel als advertentie aangeduid?", "Ja. Een gesponsord artikel is herkenbaar als samenwerking. Dat is eerlijk naar lezers en het houdt het vertrouwen hoog, en daar profiteer jij als adverteerder ook van."),
  ("Kan ik betalen voor een hogere score?", "Nee. Official Partners staan bovenaan in productoverzichten met een herkenbaar label, maar de uitslag van een keuzehulp blijft altijd eerlijk en hangt alleen af van de antwoorden van de bezoeker."),
@@ -166,8 +167,38 @@ adv = head("Adverteren en samenwerken | Matchcheck", "Adverteer op de sites van 
   <span class="tag">Voor bedrijven</span>
   <h1>Adverteren en samenwerken</h1>
   <p class="lead">Bereik mensen op het moment dat ze een warmtepomp, thuisbatterij, boekhoudprogramma of simrig kiezen. Eén aanspreekpunt voor negen sites.</p>
-  <a class="btn" href="{mail}">Mail partners@matchcheck.nl →</a>
+  <a class="btn" href="#bestellen">Bekijk prijzen en bestel →</a>
 </div></div>
+<section id="bestellen"><div class="wrap narrow">
+  <div class="head"><h2>Vaste prijzen</h2><p>Geen verrassingen. Bestel hieronder, je krijgt dezelfde werkdag of de volgende werkdag een factuur met betaallink.</p></div>
+  <div class="grid3">
+    <div class="card"><h3>Gesponsord artikel</h3><p><strong style="font-size:32px;color:var(--a)">€ 295</strong> excl. btw</p><p>Een artikel over jouw product op de site die past. Wij redigeren je tekst in goed Nederlands. 12 maanden online, met 1 link naar je productpagina en het label gesponsord. Live binnen 5 werkdagen na tekst en betaling.</p></div>
+    <div class="card"><h3>Official Partner</h3><p><strong style="font-size:32px;color:var(--a)">€ 295</strong> per jaar excl. btw</p><p>Bovenaan in de productoverzichten van één site, met het label Official Partner, je logo op de knop en een directe link naar je productpagina. De uitslag van de keuzehulp blijft eerlijk.</p></div>
+  </div>
+  <form class="form" id="pform" novalidate style="margin-top:30px">
+    <div class="f2">
+      <div class="f"><label for="p-naam">Naam *</label><input id="p-naam" name="naam" required autocomplete="name" maxlength="120"></div>
+      <div class="f"><label for="p-email">E-mail *</label><input id="p-email" name="email" type="email" required autocomplete="email" maxlength="160"></div>
+      <div class="f"><label for="p-bedrijf">Bedrijf *</label><input id="p-bedrijf" name="bedrijf" required autocomplete="organization" maxlength="160"></div>
+      <div class="f"><label for="p-pakket">Wat wil je bestellen?</label><select id="p-pakket" name="branche"><option>Bestelling: gesponsord artikel (€ 295)</option><option>Bestelling: Official Partner (€ 295 per jaar)</option><option>Bestelling: allebei (€ 590)</option></select></div>
+    </div>
+    <div class="f"><label for="p-taak">Op welke site, en welk product of welke link? *</label><textarea id="p-taak" name="taak" required rows="4" maxlength="3000" placeholder="Bijvoorbeeld: ShopMatch, onze webshopsoftware, link naar onze prijspagina. Zet hier ook je adres en btw-nummer voor de factuur."></textarea></div>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <div class="f chk"><input id="p-ok" type="checkbox" required><label for="p-ok">Akkoord met de <a href="/privacy/">privacyverklaring</a></label></div>
+    <button class="btn" type="submit">Bestel en ontvang factuur →</button>
+    <p class="msg" id="pmsg" role="status"></p>
+  </form>
+</div></section>
+<script>
+(function(){{var f=document.getElementById('pform'),m=document.getElementById('pmsg');
+f.addEventListener('submit',function(e){{e.preventDefault();
+if(!f.checkValidity()){{m.className='msg err';m.textContent='Vul naam, e-mail, bedrijf en site in en vink de privacyverklaring aan.';return}}
+var d=Object.fromEntries(new FormData(f)),b=f.querySelector('button');b.disabled=true;m.className='msg';m.textContent='Versturen…';
+fetch('https://klikteller.matchteller.workers.dev/aanvraag',{{method:'POST',credentials:'omit',headers:{{'Content-Type':'text/plain'}},body:JSON.stringify(d)}})
+.then(function(r){{if(!r.ok)throw 0;if(window.ktKlik)ktKlik('plaatsing-besteld','matchcheck.nl/adverteren',d.branche||'');f.reset();m.className='msg ok';m.textContent='Dank je! Je bestelling is binnen. Je krijgt uiterlijk de volgende werkdag een factuur met betaallink.'}})
+.catch(function(){{m.className='msg err';m.textContent='Versturen lukte niet. Mail ons via partners@matchcheck.nl.'}})
+.then(function(){{b.disabled=false}})}})}})();
+</script>
 <section><div class="wrap">
   <div class="head"><h2>Vier manieren om samen te werken</h2><p>Kies wat bij je doel past, of combineer ze.</p></div>
   <div class="grid3">
@@ -191,14 +222,14 @@ adv = head("Adverteren en samenwerken | Matchcheck", "Adverteer op de sites van 
   </ul>
   <h2>Hoe gaat het in zijn werk?</h2>
   <ul>
-    <li>Je mailt naar partners@matchcheck.nl met je product en je doel.</li>
-    <li>Binnen twee werkdagen krijg je een voorstel met de site, de vorm en de prijs.</li>
-    <li>Na akkoord maken wij de inhoud. Jij keurt hem goed voordat hij live gaat.</li>
-    <li>Je ontvangt een factuur van Matchcheck en de samenwerking gaat van start.</li>
+    <li>Je bestelt via het formulier hierboven, of mailt naar partners@matchcheck.nl als je iets op maat wilt.</li>
+    <li>Je krijgt uiterlijk de volgende werkdag een factuur met betaallink.</li>
+    <li>Wij maken de plaatsing of redigeren je artikel. Jij keurt het goed voordat het live gaat.</li>
+    <li>Na betaling staat het binnen 5 werkdagen online.</li>
   </ul>
   <h2>Veelgestelde vragen</h2>
   {faq_html(ADV_FAQ)}
-  <div class="cta-band"><h2>Klaar om in beeld te komen?</h2><a class="btn" href="{mail}">Mail ons →</a></div>
+  <div class="cta-band"><h2>Klaar om in beeld te komen?</h2><a class="btn" href="#bestellen">Bestel direct →</a></div>
 </div></section>
 """ + foot()
 write("/adverteren-en-samenwerken/", adv)
