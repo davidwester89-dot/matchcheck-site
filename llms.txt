@@ -1,0 +1,20 @@
+# Matchcheck
+
+> Matchcheck helpt je de juiste keuze maken: van warmtepomp en thuisbatterij tot boekhoudprogramma, kassasysteem en AI-tool. Negen gratis sites onder één dak.
+
+Website: https://matchcheck.nl/
+
+## Sites van Matchcheck
+- [AI Tool Match](https://aitoolmatch.nl/): AI-tool of AI-chatbot laten maken voor je bedrijf: offertes, klantvragen, woningteksten en administratie. Vaste prijs vanaf €895, eerst een gratis demo.
+- [WarmtepompenMatch](https://warmtepompenmatch.nl/): Hybride of all-electric? Doe de keuzehulp, vergelijk 8 merken op een vaste checklist en zie wat een warmtepomp kost met de ISDE-subsidie van 2026.
+- [VerduurzaamMatch](https://verduurzaammatch.nl/): Huis verduurzamen in 2026: welke stap eerst, wat het kost en welke subsidie of lening je krijgt. Doe de gratis match en zie besparing en terugverdientijd.
+- [ThuisaccuMatch](https://thuisaccumatch.nl/): Past een thuisbatterij (thuisaccu) bij jou? Doe de keuzehulp, vergelijk 7 merken op een vaste checklist en reken uit wat hij oplevert als salderen stopt.
+- [BoekhoudMatch](https://boekhoudmatch.nl/): Welk boekhoudprogramma past bij jouw zzp-bedrijf? 8 vragen, 43 pakketten van 11 aanbieders, met prijs, limiet en bron. Gratis, zonder account.
+- [KassaMatch](https://kassamatch.nl/): Vergelijk SumUp, myPOS, Zettle, Mollie, CCV, Lightspeed, Shopify POS, unTill en MplusKASSA op kosten per maand. Doe de match en zie je top 3.
+- [ShopMatch](https://shopmatch.nl/): Vergelijk Shopify, Wix, JouwWeb, Lightspeed, Hostinger, Mijndomein en WooCommerce op prijs, iDEAL, kassa en B2B. Doe de match en zie je top 3.
+- [ToolMatch](https://toolmatch.nl/): Welke (AI-)tools heb je als ondernemer echt nodig? ToolMatch helpt je kiezen op wat je doet, wat het per maand kost en waar je gegevens staan.
+- [SimracingMatch](https://simracingmatch.com/): Match a sim racing wheel, pedals and rig to your budget, platform and space. Manufacturer data only. Partner links disclosed — they never change the match.
+
+## Over Matchcheck
+- [Over Matchcheck](https://matchcheck.nl/over-matchcheck/): Matchcheck is een Nederlands bedrijf achter negen vergelijkingssites. Lees hoe we werken, hoe we geld verdienen en hoe je ons bereikt.
+- [Adverteren en samenwerken](https://matchcheck.nl/adverteren-en-samenwerken/): Adverteer op de sites van Matchcheck: gesponsorde artikelen, Official Partner-plaatsing en offerteaanvragen. Bereik kopers op het moment dat ze kiezen.
