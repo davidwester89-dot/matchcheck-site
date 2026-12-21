@@ -29,7 +29,7 @@ SITES = {
 CONTACT_LIVE = True
 NAV = [("/#sites", "Sites"), ("/adverteren-en-samenwerken/", "Adverteren"), ("/over-matchcheck/", "Over ons")] + ([("/contact/", "Contact")] if CONTACT_LIVE else [])
 
-def head(title, desc, path, schema):
+def head(title, desc, path, schema, ogtype="website"):
     return f"""<!doctype html>
 <html lang="nl">
 <head>
@@ -40,14 +40,15 @@ def head(title, desc, path, schema):
 <link rel="canonical" href="{BASE}{path}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{ogtype}">
+<meta property="og:image" content="{BASE}/og.png">
 <meta property="og:url" content="{BASE}{path}">
 <meta property="og:locale" content="nl_NL">
 <meta name="theme-color" content="#111111">
 <meta name="google-site-verification" content="Ke1qGjMIo3IqeNnE6J3DkcpNM5awTZpAYpSrffReOcY">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});gtag('set','ads_data_redaction',true);</script>
 <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=13">
+<link rel="stylesheet" href="/style.css?v=14">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
@@ -63,7 +64,7 @@ def foot():
 <footer><div class="wrap">
   <div class="cols">
     {cols}
-    <div><h4>Matchcheck</h4><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a>{'<a href="/contact/">Contact</a>' if CONTACT_LIVE else ''}<a href="/privacy/">Privacy</a><a href="#cookies" data-consent-open>Cookie-instellingen</a></div>
+    <div><h4>Matchcheck</h4><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a><a href="/blog/">Blog</a>{'<a href="/contact/">Contact</a>' if CONTACT_LIVE else ''}<a href="/privacy/">Privacy</a><a href="#cookies" data-consent-open>Cookie-instellingen</a></div>
   </div>
   <div class="legal">© 2026 Matchcheck · Uit Nederland · KvK 42213411</div>
 </div></footer>
@@ -150,6 +151,8 @@ write("/", home)
 
 # ---------- adverteren ----------
 ADV_FAQ = [
+ ("Wat is een advertorial?", "Een advertorial is een betaald artikel dat eruitziet als een gewoon redactioneel artikel, maar herkenbaar is als reclame. Het woord komt van advertisement en editorial. Bij Matchcheck heet dat een gesponsord artikel."),
+ ("Wat kost een advertorial plaatsen?", "Een advertorial (gesponsord artikel) op een van onze sites kost € 295 excl. btw. Het staat 12 maanden online, met 1 link naar je productpagina en het label gesponsord."),
  ("Wat kost adverteren bij Matchcheck?", "Een gesponsord artikel kost € 295 en staat 12 maanden online. Official Partner kost € 295 per jaar per site. Bedragen zijn exclusief btw. Offerteaanvragen en affiliate werken op basis van resultaat."),
  ("Hoe betaal ik?", "Na je bestelling krijg je binnen een werkdag een factuur met betaallink. Zodra de betaling binnen is, gaan we aan de slag. Een EU-bedrijf met een geldig btw-nummer betaalt met btw verlegd."),
  ("Op welke sites kan ik adverteren?", "Op WarmtepompenMatch, ThuisaccuMatch, VerduurzaamMatch, BoekhoudMatch, ShopMatch, KassaMatch, ToolMatch en SimracingMatch. We kijken samen welke site het best bij jouw product past."),
@@ -162,17 +165,17 @@ adv_schema = {"@context": "https://schema.org", "@graph": [ORG,
    {"@type": "Service", "name": "Adverteren en samenwerken op de Matchcheck-sites", "provider": {"@id": BASE + "/#org"}, "areaServed": "NL",
     "serviceType": "Online adverteren, gesponsorde artikelen en leadgeneratie"}, faq_schema(ADV_FAQ)]}
 mail = "mailto:partners@matchcheck.nl?subject=Samenwerken%20met%20Matchcheck"
-adv = head("Adverteren en samenwerken | Matchcheck", "Adverteer op de sites van Matchcheck: gesponsorde artikelen, Official Partner-plaatsing en offerteaanvragen. Bereik kopers op het moment dat ze kiezen.", "/adverteren-en-samenwerken/", adv_schema) + f"""
+adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaatsen op negen vergelijkingssites: € 295 per gesponsord artikel, 12 maanden online. Of word Official Partner. Bereik kopers die al kiezen.", "/adverteren-en-samenwerken/", adv_schema) + f"""
 <div class="page-hero"><div class="wrap narrow">
   <span class="tag">Voor bedrijven</span>
-  <h1>Adverteren en samenwerken</h1>
-  <p class="lead">Bereik mensen op het moment dat ze een warmtepomp, thuisbatterij, boekhoudprogramma of simrig kiezen. Eén aanspreekpunt voor negen sites.</p>
+  <h1>Advertorial plaatsen en adverteren</h1>
+  <p class="lead">Plaats een advertorial of word Official Partner, en bereik mensen op het moment dat ze een warmtepomp, thuisbatterij, boekhoudprogramma of simrig kiezen. Eén aanspreekpunt voor negen sites.</p>
   <a class="btn" href="#bestellen">Bekijk prijzen en bestel →</a>
 </div></div>
 <section id="bestellen"><div class="wrap narrow">
   <div class="head"><h2>Vaste prijzen</h2><p>Geen verrassingen. Bestel hieronder, je krijgt dezelfde werkdag of de volgende werkdag een factuur met betaallink.</p></div>
   <div class="grid3">
-    <div class="card"><h3>Gesponsord artikel</h3><p><strong style="font-size:32px;color:var(--a)">€ 295</strong> excl. btw</p><p>Een artikel over jouw product op de site die past. Wij redigeren je tekst in goed Nederlands. 12 maanden online, met 1 link naar je productpagina en het label gesponsord. Live binnen 5 werkdagen na tekst en betaling.</p></div>
+    <div class="card"><h3>Advertorial (gesponsord artikel)</h3><p><strong style="font-size:32px;color:var(--a)">€ 295</strong> excl. btw</p><p>Een artikel over jouw product op de site die past. Wij redigeren je tekst in goed Nederlands. 12 maanden online, met 1 link naar je productpagina en het label gesponsord. Live binnen 5 werkdagen na tekst en betaling.</p></div>
     <div class="card"><h3>Official Partner</h3><p><strong style="font-size:32px;color:var(--a)">€ 295</strong> per jaar excl. btw</p><p>Bovenaan in de productoverzichten van één site, met het label Official Partner, je logo op de knop en een directe link naar je productpagina. De uitslag van de keuzehulp blijft eerlijk.</p></div>
   </div>
   <form class="form" id="pform" novalidate style="margin-top:30px">
@@ -212,6 +215,8 @@ fetch('https://klikteller.matchteller.workers.dev/aanvraag',{{method:'POST',cred
   <h2>Waarom adverteren op een vergelijkingssite?</h2>
   <p>Wie een vergelijkingssite bezoekt, heeft al besloten dat er iets moet gebeuren. De cv-ketel is aan vervanging toe, de salderingsregeling stopt of de oude boekhouding kost te veel tijd. Die bezoeker zoekt nog maar één ding: welke oplossing past.</p>
   <p>Daarom werkt adverteren op onze sites anders dan een banner op een nieuwssite. Je bereikt een kleine maar zeer gerichte groep, die klaar is om een offerte aan te vragen of te kopen.</p>
+  <h2>Wat is een advertorial?</h2>
+  <p>Een advertorial is een betaald artikel in de vorm van een redactioneel stuk, duidelijk herkenbaar als reclame. Lezers krijgen nuttige informatie over je product, en jij een vindbaar artikel met een link naar je productpagina. Lees meer in <a href="/blog/wat-is-een-advertorial/">wat is een advertorial: betekenis, voorbeeld en kosten</a>.</p>
   <h2>Voor wie is het geschikt?</h2>
   <ul>
     <li><strong>Fabrikanten en merken</strong> van warmtepompen, thuisbatterijen, zonnepanelen en isolatiemateriaal.</li>
@@ -270,6 +275,97 @@ over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchc
 """ + foot()
 over = over.replace("  CONTACTZIN\n", '  <p style="margin-top:16px">Een vraag? <a href="/contact/">Stuur ons een bericht via het contactformulier</a>.</p>\n' if CONTACT_LIVE else "")
 write("/over-matchcheck/", over)
+
+# ---------- blog (onderwerpen op zoekvolume, regel Dave 21-12-2026) ----------
+# 21-12: Ahrefs NL: advertorial >100, advertorial betekenis >100, wat is een advertorial >100 (KD Easy).
+BLOGS = [
+ dict(pad="/blog/wat-is-een-advertorial/", datum="2026-12-21", datum_nl="21 december 2026", auteur="Sophie Vermeer",
+  title="Wat is een advertorial? Betekenis, voorbeeld en kosten",
+  desc="Wat is een advertorial? De betekenis, een voorbeeld, de regels voor herkenbare reclame en wat een advertorial plaatsen kost. Helder uitgelegd.",
+  h1="Wat is een advertorial? Betekenis, voorbeeld en kosten",
+  kort="De betekenis, een voorbeeld, de regels en wat het kost.",
+  antwoord="Een advertorial is een betaald artikel dat eruitziet als een gewoon redactioneel stuk, maar herkenbaar is als reclame. Het woord is een samenvoeging van advertisement en editorial. Een adverteerder betaalt een website of krant om een informatief artikel over zijn product te plaatsen, meestal met een link, en het artikel krijgt een label zoals gesponsord of advertorial.",
+  faq=[
+   ("Wat is de betekenis van advertorial?", "Advertorial is een samenvoeging van advertisement (advertentie) en editorial (redactioneel artikel). Het is een betaald artikel in de stijl van de site of krant waarin het staat, herkenbaar als reclame."),
+   ("Wat is het verschil tussen een advertorial en een advertentie?", "Een advertentie is een banner of opvallend reclamevlak. Een advertorial is een volledig artikel met uitleg en voorbeelden, geschreven in de toon van het medium, en gelabeld als reclame."),
+   ("Moet een advertorial als reclame herkenbaar zijn?", "Ja. Volgens de Nederlandse Reclame Code mag reclame niet onherkenbaar zijn als reclame. Daarom krijgt een advertorial een duidelijk label, zoals gesponsord of advertorial."),
+   ("Wat kost een advertorial plaatsen?", "Dat hangt af van het bereik en de doelgroep van de site. Op de sites van Matchcheck kost een advertorial € 295 excl. btw, 12 maanden online met 1 link naar je productpagina."),
+   ("Helpt een advertorial voor SEO?", "Een advertorial kan verkeer en bekendheid opleveren. Google vraagt betaalde links te markeren met rel=sponsored, dus koop een advertorial voor de lezers en de klikken, niet om je positie in Google te kopen."),
+  ],
+  body="""
+  <h2>Wat betekent advertorial?</h2>
+  <p>Advertorial is een samenvoeging van de Engelse woorden <em>advertisement</em> (advertentie) en <em>editorial</em> (redactioneel artikel). Het is dus een advertentie in de vorm van een artikel. In het Nederlands heet het ook wel een gesponsord artikel, betaald artikel of native advertising.</p>
+  <p>Een advertorial vertelt geen platte verkooppraat, maar legt iets uit: hoe een product werkt, welk probleem het oplost of waar je op let bij het kiezen. De adverteerder betaalt voor de plaatsing en vaak ook voor het schrijven.</p>
+  <h2>Een voorbeeld van een advertorial</h2>
+  <p>Een fabrikant van warmtepompen wil laten zien dat zijn nieuwe model stil is. Hij laat op een vergelijkingssite over warmtepompen een artikel plaatsen over warmtepompgeluid: hoeveel decibel normaal is, waar je de buitenunit neerzet en wat de gemeente toestaat. In het artikel komt zijn model aan bod, met één link naar de productpagina. Boven het artikel staat het label gesponsord.</p>
+  <p>De lezer krijgt antwoord op een echte vraag, de fabrikant komt in beeld bij mensen die op het punt staan te kopen.</p>
+  <h2>Advertorial, advertentie of affiliate: wat is het verschil?</h2>
+  <div class="tabel"><table><thead><tr><th></th><th>Advertorial</th><th>Banneradvertentie</th><th>Affiliate</th></tr></thead><tbody>
+  <tr><td>Vorm</td><td>Volledig artikel met uitleg</td><td>Beeld of reclamevlak</td><td>Link of knop in bestaande content</td></tr>
+  <tr><td>Betaling</td><td>Vast bedrag per artikel</td><td>Per vertoning of klik</td><td>Per verkoop of aanvraag</td></tr>
+  <tr><td>Looptijd</td><td>Vaak maanden tot een jaar online</td><td>Zolang je budget loopt</td><td>Zolang het programma loopt</td></tr>
+  <tr><td>Label</td><td>Gesponsord of advertorial</td><td>Advertentie</td><td>Vermelding van samenwerking</td></tr>
+  </tbody></table></div>
+  <h2>Welke regels gelden voor een advertorial?</h2>
+  <p>Volgens de Nederlandse Reclame Code mag reclame niet onherkenbaar zijn als reclame (zie <a href="https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-reclame/" rel="noopener" target="_blank">Ondernemersplein, regels voor reclame</a>). Een advertorial krijgt daarom een duidelijk label. Klachten over reclame kunnen naar de Reclame Code Commissie.</p>
+  <p>Google vraagt betaalde links te markeren met <code>rel="sponsored"</code> (zie <a href="https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links?hl=nl" rel="noopener" target="_blank">Google Search Central</a>). Een advertorial koop je dus voor lezers en klikken, niet om hoger in Google te komen.</p>
+  <h2>Wat kost een advertorial plaatsen?</h2>
+  <p>De prijs hangt af van het bereik en de doelgroep van de site, en van wie de tekst schrijft. Op de sites van Matchcheck geldt een vaste prijs: <strong>€ 295 excl. btw</strong> per advertorial, 12 maanden online, met 1 link naar je productpagina en het label gesponsord. Wij redigeren je tekst in goed Nederlands en jij keurt het artikel goed voordat het live gaat.</p>
+  <h2>Een goede advertorial schrijven: 5 tips</h2>
+  <ul>
+    <li><strong>Begin bij de vraag van de lezer</strong>, niet bij je product.</li>
+    <li><strong>Geef iets bruikbaars</strong>: een checklist, rekenvoorbeeld of stappenplan.</li>
+    <li><strong>Noem je product één keer duidelijk</strong>, met wat het oplost.</li>
+    <li><strong>Eén link naar de juiste productpagina</strong>, niet naar je homepage.</li>
+    <li><strong>Schrijf in de toon van de site</strong>, zodat het past bij de rest van de artikelen.</li>
+  </ul>
+"""),
+]
+
+def blog_pagina(b):
+    url = BASE + b["pad"]
+    schema = {"@context": "https://schema.org", "@graph": [ORG,
+      {"@type": "Article", "headline": b["h1"], "description": b["desc"], "datePublished": b["datum"], "dateModified": b["datum"],
+       "author": {"@type": "Person", "name": b["auteur"]}, "publisher": {"@id": BASE + "/#org"}, "image": BASE + "/og.png",
+       "mainEntityOfPage": url, "inLanguage": "nl-NL"},
+      faq_schema(b["faq"]),
+      {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Matchcheck", "item": BASE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Blog", "item": BASE + "/blog/"},
+        {"@type": "ListItem", "position": 3, "name": b["h1"], "item": url}]}]}
+    html = head(b["title"], b["desc"], b["pad"], schema, "article") + f"""
+<div class="page-hero"><div class="wrap narrow">
+  <span class="tag"><a href="/blog/" style="color:inherit">Blog</a></span>
+  <h1 class="bh">{b["h1"]}</h1>
+  <p class="lead">{b["antwoord"]}</p>
+  <p class="byline">Door {b["auteur"]} · bijgewerkt <time datetime="{b["datum"]}">{b["datum_nl"]}</time></p>
+  <a class="btn" href="/adverteren-en-samenwerken/#bestellen">Advertorial plaatsen vanaf € 295 →</a>
+</div></div>
+<section><div class="wrap narrow prose">
+{b["body"]}
+  <h2>Veelgestelde vragen</h2>
+  {faq_html(b["faq"])}
+  <h2>Meer lezen</h2>
+  <ul><li><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken: prijzen en bestellen</a></li><li><a href="/over-matchcheck/">Over Matchcheck en hoe we geld verdienen</a></li><li><a href="/#sites">Onze negen vergelijkingssites</a></li></ul>
+  <div class="cta-band"><h2>Een advertorial plaatsen?</h2><a class="btn" href="/adverteren-en-samenwerken/#bestellen">Bestel direct →</a></div>
+</div></section>
+""" + foot()
+    write(b["pad"], html)
+
+for _b in BLOGS:
+    blog_pagina(_b)
+
+blog_schema = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "Blog", "name": "Blog Matchcheck", "url": BASE + "/blog/",
+  "blogPost": [{"@type": "BlogPosting", "headline": b["h1"], "url": BASE + b["pad"], "datePublished": b["datum"]} for b in BLOGS]}]}
+blog_idx = head("Blog over adverteren en vergelijken | Matchcheck", "Artikelen van Matchcheck over adverteren, advertorials en vergelijken: helder uitgelegd voor bedrijven die online gevonden en gekozen willen worden.", "/blog/", blog_schema) + """
+<div class="page-hero"><div class="wrap narrow">
+  <span class="tag">Blog</span>
+  <h1>Blog</h1>
+  <p class="lead">Uitleg over adverteren, advertorials en vergelijken, voor bedrijven die gevonden en gekozen willen worden.</p>
+</div></div>
+<section><div class="wrap narrow prose"><ul>""" + "".join(f'<li><a href="{b["pad"]}"><strong>{b["h1"]}</strong></a><br>{b["kort"]}</li>' for b in BLOGS) + """</ul></div></section>
+""" + foot()
+write("/blog/", blog_idx)
 
 # ---------- contact ----------
 OPTS = "<option>Algemene vraag</option><option>Adverteren of samenwerken</option>" + "".join(f"<option>{sn}</option>" for v in SITES.values() for sn,_,_ in v[4]) + "<option>Iets anders</option>"
@@ -334,11 +430,10 @@ with open(os.path.join(ROOT, "404.html"), "w") as f:
     f.write(nf)
 
 # ---------- sitemap / robots ----------
-urls = ["/", "/adverteren-en-samenwerken/", "/over-matchcheck/"] + (["/contact/"] if CONTACT_LIVE else []) + ["/privacy/"]
+urls = ["/", "/adverteren-en-samenwerken/", "/blog/"] + [b["pad"] for b in BLOGS] + ["/over-matchcheck/"] + (["/contact/"] if CONTACT_LIVE else []) + ["/privacy/"]
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-with open(os.path.join(ROOT, "robots.txt"), "w") as f:
-    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+# robots.txt wordt met de hand bijgehouden (AI-crawlers, ronde 17-12); niet overschrijven.
 print("klaar")
 
