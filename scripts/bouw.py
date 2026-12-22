@@ -240,7 +240,13 @@ fetch('https://klikteller.matchteller.workers.dev/aanvraag',{{method:'POST',cred
 write("/adverteren-en-samenwerken/", adv)
 
 # ---------- over ----------
-over_schema = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "AboutPage", "name": "Over Matchcheck", "url": BASE + "/over-matchcheck/", "about": {"@id": BASE + "/#org"}}]}
+# 22-12 AEO: vragen waarop Google AI-antwoorden toont of die de AEO-meter stelt; antwoorden alleen uit bestaande tekst.
+OVER_FAQ = [
+ ("Welke Nederlandse vergelijkingssite vergelijkt warmtepompen, boekhoudsoftware en kassasystemen?", "Matchcheck. Wij maken voor elk onderwerp een aparte site: WarmtepompenMatch voor warmtepompen, BoekhoudMatch voor boekhoudprogramma's en KassaMatch voor kassa- en pinsystemen. Op elke site staan prijzen naast elkaar en vind je een gratis keuzehulp."),
+ ("Is Matchcheck onafhankelijk?", "Matchcheck is geen onderdeel van een leverancier. We krijgen wel een vergoeding van sommige partners, en die zijn herkenbaar aan het label Official Partner. De uitslag van een keuzehulp hangt alleen af van jouw antwoorden."),
+ ("Hoe verdient Matchcheck geld?", "We krijgen een vergoeding als je via een link iets koopt of een offerte aanvraagt, en we plaatsen gesponsorde artikelen. Voor bezoekers zijn alle sites gratis."),
+]
+over_schema = {"@context": "https://schema.org", "@graph": [ORG, faq_schema(OVER_FAQ), {"@type": "AboutPage", "name": "Over Matchcheck", "url": BASE + "/over-matchcheck/", "about": {"@id": BASE + "/#org"}}]}
 over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchcheck is een Nederlands bedrijf achter negen vergelijkingssites. Lees hoe we werken, hoe we geld verdienen en hoe je ons bereikt.", "/over-matchcheck/", over_schema) + f"""
 <div class="page-hero"><div class="wrap narrow">
   <span class="tag">Over ons</span>
@@ -270,6 +276,8 @@ over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchc
     <dt>Samenwerken</dt><dd><a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a></dd>
   </dl>
   CONTACTZIN
+  <h2>Veelgestelde vragen</h2>
+  {faq_html(OVER_FAQ)}
   <div class="cta-band"><h2>Samenwerken met Matchcheck?</h2><a class="btn" href="/adverteren-en-samenwerken/">Bekijk de mogelijkheden →</a></div>
 </div></section>
 """ + foot()
