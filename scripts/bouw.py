@@ -135,7 +135,7 @@ home = head("Matchcheck | Vergelijk en kies wat bij je past", "Matchcheck helpt 
 <header class="hero"><div><h1 class="wm" aria-label="Matchcheck"><span class="blk"></span><div aria-hidden="true">{letters("Match")}</div><div aria-hidden="true">{letters("Check")}</div></h1>
 <a class="dn" href="#kies" aria-label="Naar beneden">↓</a><p class="sub">Negen sites die je eerlijk helpen kiezen</p></div></header>
 <h2 class="big" id="kies"><em class="tag">Waarom Matchcheck</em><span class="rev">Kies</span><span class="rev">wat écht</span><span class="rev">bij je</span><span class="rev">past</span></h2>
-<section class="wrap"><div class="three">
+<section class="wrap" id="themas"><div class="three">
   <div class="rev"><em>01</em><h3>Jouw situatie eerst</h3><p>Onze keuzehulpen stellen een paar korte vragen over je huis, je bedrijf of je budget. Daarna zie je welke opties echt passen.</p></div>
   <div class="rev"><em>02</em><h3>Feiten op een rij</h3><p>Prijzen, subsidies, functies en terugverdientijd naast elkaar. We houden ze actueel, zoals de ISDE-subsidie van 2027 en het einde van salderen.</p></div>
   <div class="rev"><em>03</em><h3>Direct de volgende stap</h3><p>Weet je wat je wilt? Dan ga je direct naar de juiste productpagina of vraag je gratis offertes aan bij een vakman in de buurt.</p></div>
