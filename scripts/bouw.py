@@ -173,7 +173,7 @@ adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaat
   <a class="btn" href="#bestellen">Bekijk prijzen en bestel →</a>
 </div></div>
 <section id="bestellen"><div class="wrap narrow">
-  <div class="head"><h2>Vaste prijzen</h2><p>Geen verrassingen. Bestel hieronder, je krijgt dezelfde werkdag of de volgende werkdag een factuur met betaallink.</p></div>
+  <div class="head"><h2>Vaste prijzen</h2><p>Geen verrassingen. Bestel hieronder en je krijgt dezelfde of de volgende werkdag een factuur met betaallink.</p></div>
   <div class="grid3">
     <div class="card"><h3>Advertorial (gesponsord artikel)</h3><p><strong style="font-size:32px;color:var(--a)">€ 295</strong> excl. btw</p><p>Een artikel over jouw product op de site die past. Wij redigeren je tekst in goed Nederlands. 12 maanden online, met 1 link naar je productpagina en het label gesponsord. Live binnen 5 werkdagen na tekst en betaling.</p></div>
     <div class="card"><h3>Official Partner</h3><p><strong style="font-size:32px;color:var(--a)">€ 295</strong> per jaar excl. btw</p><p>Bovenaan in de productoverzichten van één site, met het label Official Partner, je logo op de knop en een directe link naar je productpagina. De uitslag van de keuzehulp blijft eerlijk.</p></div>
@@ -288,7 +288,7 @@ BLOGS = [
   faq=[
    ("Wat is de betekenis van advertorial?", "Advertorial is een samenvoeging van advertisement (advertentie) en editorial (redactioneel artikel). Het is een betaald artikel in de stijl van de site of krant waarin het staat, herkenbaar als reclame."),
    ("Wat is het verschil tussen een advertorial en een advertentie?", "Een advertentie is een banner of opvallend reclamevlak. Een advertorial is een volledig artikel met uitleg en voorbeelden, geschreven in de toon van het medium, en gelabeld als reclame."),
-   ("Moet een advertorial als reclame herkenbaar zijn?", "Ja. Volgens de Nederlandse Reclame Code mag reclame niet onherkenbaar zijn als reclame. Daarom krijgt een advertorial een duidelijk label, zoals gesponsord of advertorial."),
+   ("Moet een advertorial als reclame herkenbaar zijn?", "Ja. Volgens de Nederlandse Reclame Code moet reclame als reclame herkenbaar zijn. Daarom krijgt een advertorial een duidelijk label, zoals gesponsord of advertorial."),
    ("Wat kost een advertorial plaatsen?", "Dat hangt af van het bereik en de doelgroep van de site. Op de sites van Matchcheck kost een advertorial € 295 excl. btw, 12 maanden online met 1 link naar je productpagina."),
    ("Helpt een advertorial voor SEO?", "Een advertorial kan verkeer en bekendheid opleveren. Google vraagt betaalde links te markeren met rel=sponsored, dus koop een advertorial voor de lezers en de klikken, niet om je positie in Google te kopen."),
   ],
@@ -298,7 +298,7 @@ BLOGS = [
   <p>Een advertorial vertelt geen platte verkooppraat, maar legt iets uit: hoe een product werkt, welk probleem het oplost of waar je op let bij het kiezen. De adverteerder betaalt voor de plaatsing en vaak ook voor het schrijven.</p>
   <h2>Een voorbeeld van een advertorial</h2>
   <p>Een fabrikant van warmtepompen wil laten zien dat zijn nieuwe model stil is. Hij laat op een vergelijkingssite over warmtepompen een artikel plaatsen over warmtepompgeluid: hoeveel decibel normaal is, waar je de buitenunit neerzet en wat de gemeente toestaat. In het artikel komt zijn model aan bod, met één link naar de productpagina. Boven het artikel staat het label gesponsord.</p>
-  <p>De lezer krijgt antwoord op een echte vraag, de fabrikant komt in beeld bij mensen die op het punt staan te kopen.</p>
+  <p>De lezer krijgt antwoord op een echte vraag en de fabrikant komt in beeld bij mensen die op het punt staan te kopen.</p>
   <h2>Advertorial, advertentie of affiliate: wat is het verschil?</h2>
   <div class="tabel"><table><thead><tr><th></th><th>Advertorial</th><th>Banneradvertentie</th><th>Affiliate</th></tr></thead><tbody>
   <tr><td>Vorm</td><td>Volledig artikel met uitleg</td><td>Beeld of reclamevlak</td><td>Link of knop in bestaande content</td></tr>
@@ -307,7 +307,7 @@ BLOGS = [
   <tr><td>Label</td><td>Gesponsord of advertorial</td><td>Advertentie</td><td>Vermelding van samenwerking</td></tr>
   </tbody></table></div>
   <h2>Welke regels gelden voor een advertorial?</h2>
-  <p>Volgens de Nederlandse Reclame Code mag reclame niet onherkenbaar zijn als reclame (zie <a href="https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-reclame/" rel="noopener" target="_blank">Ondernemersplein, regels voor reclame</a>). Een advertorial krijgt daarom een duidelijk label. Klachten over reclame kunnen naar de Reclame Code Commissie.</p>
+  <p>Volgens de Nederlandse Reclame Code moet reclame als reclame herkenbaar zijn (zie <a href="https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-reclame/" rel="noopener" target="_blank">Ondernemersplein, regels voor reclame</a>). Een advertorial krijgt daarom een duidelijk label. Klachten over reclame kunnen naar de Reclame Code Commissie.</p>
   <p>Google vraagt betaalde links te markeren met <code>rel="sponsored"</code> (zie <a href="https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links?hl=nl" rel="noopener" target="_blank">Google Search Central</a>). Een advertorial koop je dus voor lezers en klikken, niet om hoger in Google te komen.</p>
   <h2>Wat kost een advertorial plaatsen?</h2>
   <p>De prijs hangt af van het bereik en de doelgroep van de site, en van wie de tekst schrijft. Op de sites van Matchcheck geldt een vaste prijs: <strong>€ 295 excl. btw</strong> per advertorial, 12 maanden online, met 1 link naar je productpagina en het label gesponsord. Wij redigeren je tekst in goed Nederlands en jij keurt het artikel goed voordat het live gaat.</p>
@@ -317,7 +317,7 @@ BLOGS = [
     <li><strong>Geef iets bruikbaars</strong>: een checklist, rekenvoorbeeld of stappenplan.</li>
     <li><strong>Noem je product één keer duidelijk</strong>, met wat het oplost.</li>
     <li><strong>Eén link naar de juiste productpagina</strong>, niet naar je homepage.</li>
-    <li><strong>Schrijf in de toon van de site</strong>, zodat het past bij de rest van de artikelen.</li>
+    <li><strong>Schrijf in de toon van de site</strong>, zodat je tekst past bij de rest van de artikelen.</li>
   </ul>
 """),
 ]
