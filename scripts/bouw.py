@@ -247,7 +247,7 @@ OVER_FAQ = [
  ("Hoe verdient Matchcheck geld?", "We krijgen een vergoeding als je via een link iets koopt of een offerte aanvraagt, en we plaatsen gesponsorde artikelen. Voor bezoekers zijn alle sites gratis."),
 ]
 over_schema = {"@context": "https://schema.org", "@graph": [ORG, faq_schema(OVER_FAQ), {"@type": "AboutPage", "name": "Over Matchcheck", "url": BASE + "/over-matchcheck/", "about": {"@id": BASE + "/#org"}}]}
-over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchcheck is een Nederlands bedrijf achter negen vergelijkingssites. Lees hoe we werken, hoe we geld verdienen en hoe je ons bereikt.", "/over-matchcheck/", over_schema) + f"""
+over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchcheck is het Nederlandse bedrijf achter negen vergelijkingssites. Lees hoe we werken, hoe we geld verdienen en hoe je ons bereikt.", "/over-matchcheck/", over_schema) + f"""
 <div class="page-hero"><div class="wrap narrow">
   <span class="tag">Over ons</span>
   <h1>Over Matchcheck</h1>
