@@ -19,9 +19,9 @@ SITES = {
    ("BoekhoudMatch", "https://boekhoudmatch.nl/", "Boekhoudprogramma vergelijken voor zzp en mkb: prijzen, functies en bankkoppeling."),
    ("ShopMatch", "https://shopmatch.nl/", "Webshopplatform kiezen: Shopify, Wix, WooCommerce en meer naast elkaar."),
    ("KassaMatch", "https://kassamatch.nl/", "Kassasysteem en pinautomaat kiezen voor winkel, horeca of salon."),
-   ("ToolMatch", "https://toolmatch.nl/", "De (AI-)tools die je als ondernemer echt nodig hebt, op prijs en privacy gekozen.")]),
+   ("AI Tool Match", "https://aitoolmatch.nl/", "De (AI-)tools die je als ondernemer echt nodig hebt, op prijs en privacy gekozen.")]),
  "ai": ("AI op maat", "✨", "#f1ebff", "Een eigen AI-tool voor offertes, klantvragen of administratie. Eerst een gratis demo, daarna een vaste prijs.", [
-   ("AI Tool Match", "https://aitoolmatch.nl/", "AI-tools en chatbots op maat voor het mkb, met een gratis werkende demo vooraf.")]),
+   ("ToolMatch", "https://toolmatch.nl/", "Websites, AI-tools en chatbots op maat voor het mkb, met een gratis werkende demo vooraf.")]),
  "simracing": ("Simracing", "🏁", "#ffeaea", "Van eerste stuurtje tot complete rig.", [
    ("SimracingMatch", "https://simracingmatch.com/", "Wheelbases, pedalen en rigs vergeleken (Engelstalig, voor heel Europa).")]),
 }
@@ -113,13 +113,13 @@ HOME_FAQ = [
  ("Wat is Matchcheck?", "Matchcheck is het bedrijf achter negen vergelijkings- en kennissites, van warmtepompen en thuisbatterijen tot boekhoudsoftware en simracing. Elke site helpt je in een paar minuten de keuze te maken die bij jouw situatie past."),
  ("Kost het iets om de sites te gebruiken?", "Nee. Vergelijken, de keuzehulpen en alle uitleg zijn gratis. Wij verdienen soms een vergoeding als je via een link iets afneemt of een offerte aanvraagt. Jij betaalt daar niets extra voor."),
  ("Zijn de vergelijkingen onafhankelijk?", "De uitslag van een keuzehulp is altijd eerlijk en hangt alleen af van jouw antwoorden. Partners die ons betalen herken je aan het label Official Partner. Een vergoeding koopt nooit een betere beoordeling."),
- ("Welke sites horen bij Matchcheck?", "WarmtepompenMatch, ThuisaccuMatch, VerduurzaamMatch, BoekhoudMatch, ShopMatch, KassaMatch, ToolMatch, AI Tool Match en SimracingMatch."),
+ ("Welke sites horen bij Matchcheck?", "WarmtepompenMatch, ThuisaccuMatch, VerduurzaamMatch, BoekhoudMatch, ShopMatch, KassaMatch, AI Tool Match, ToolMatch en SimracingMatch."),
  ("Ik ben een bedrijf. Kan ik adverteren of samenwerken?", "Ja. Je kunt een gesponsord artikel plaatsen, Official Partner worden of offerteaanvragen ontvangen. Mail naar partners@matchcheck.nl of lees de pagina Adverteren en samenwerken."),
  ("Kan ik een offerte aanvragen via Matchcheck?", "Dat doe je op de site van het onderwerp. Op WarmtepompenMatch, VerduurzaamMatch en ThuisaccuMatch vraag je gratis offertes aan bij installateurs bij jou in de buurt."),
 ]
 PARTNERS = [("dewarmte","DeWarmte"),("slimster","Slimster"),("leadinfo","Leadinfo"),("apex","Apex Sim Racing"),("razer","Razer"),("eboekhouden","e-Boekhouden.nl"),("jortt","Jortt"),("wix","Wix"),("mypos","myPOS"),("anker","Anker SOLIX"),("pxn","PXN"),("simlab","Sim-Lab"),("homewizard","HomeWizard"),("jouwweb","JouwWeb")]
 # Audit 6-12: partnerlogo's klikbaar, naar de pagina op onze eigen site waar die partner staat (geen affiliatelink).
-PARTNER_URL = {"dewarmte":"https://warmtepompenmatch.nl/blog/dewarmte-warmtepomp-geluid/","slimster":"https://verduurzaammatch.nl/","leadinfo":"https://toolmatch.nl/websitebezoekers-herkennen/","apex":"https://simracingmatch.com/","razer":"https://simracingmatch.com/","eboekhouden":"https://boekhoudmatch.nl/e-boekhouden/","jortt":"https://boekhoudmatch.nl/jortt/","wix":"https://shopmatch.nl/platformen/wix/","mypos":"https://kassamatch.nl/aanbieders/mypos/","anker":"https://thuisaccumatch.nl/merken/anker-solix/","pxn":"https://simracingmatch.com/","simlab":"https://simracingmatch.com/blog/sim-lab-p1x-pro-vs-ultimate/","homewizard":"https://thuisaccumatch.nl/merken/homewizard/","jouwweb":"https://shopmatch.nl/platformen/jouwweb/"}
+PARTNER_URL = {"dewarmte":"https://warmtepompenmatch.nl/blog/dewarmte-warmtepomp-geluid/","slimster":"https://verduurzaammatch.nl/","leadinfo":"https://aitoolmatch.nl/websitebezoekers-herkennen/","apex":"https://simracingmatch.com/","razer":"https://simracingmatch.com/","eboekhouden":"https://boekhoudmatch.nl/e-boekhouden/","jortt":"https://boekhoudmatch.nl/jortt/","wix":"https://shopmatch.nl/platformen/wix/","mypos":"https://kassamatch.nl/aanbieders/mypos/","anker":"https://thuisaccumatch.nl/merken/anker-solix/","pxn":"https://simracingmatch.com/","simlab":"https://simracingmatch.com/blog/sim-lab-p1x-pro-vs-ultimate/","homewizard":"https://thuisaccumatch.nl/merken/homewizard/","jouwweb":"https://shopmatch.nl/platformen/jouwweb/"}
 def pband(items, cls=""):
     one = "".join(f'<a class="pl" href="{PARTNER_URL[k]}"><img src="/partners/{k}.webp" width="64" height="64" alt="" loading="lazy">{n}</a>' for k, n in items)
     dup = one.replace('<a class="pl"', '<a class="pl" tabindex="-1"')
@@ -155,7 +155,7 @@ ADV_FAQ = [
  ("Wat kost een advertorial plaatsen?", "Een advertorial (gesponsord artikel) op een van onze sites kost € 295 excl. btw. Het staat 12 maanden online, met 1 link naar je productpagina en het label gesponsord."),
  ("Wat kost adverteren bij Matchcheck?", "Een gesponsord artikel kost € 295 en staat 12 maanden online. Official Partner kost € 295 per jaar per site. Bedragen zijn exclusief btw. Offerteaanvragen en affiliate werken op basis van resultaat."),
  ("Hoe betaal ik?", "Na je bestelling krijg je binnen een werkdag een factuur met betaallink. Zodra de betaling binnen is, gaan we aan de slag. Een EU-bedrijf met een geldig btw-nummer betaalt met btw verlegd."),
- ("Op welke sites kan ik adverteren?", "Op WarmtepompenMatch, ThuisaccuMatch, VerduurzaamMatch, BoekhoudMatch, ShopMatch, KassaMatch, ToolMatch en SimracingMatch. We kijken samen welke site het best bij jouw product past."),
+ ("Op welke sites kan ik adverteren?", "Op WarmtepompenMatch, ThuisaccuMatch, VerduurzaamMatch, BoekhoudMatch, ShopMatch, KassaMatch, AI Tool Match en SimracingMatch. We kijken samen welke site het best bij jouw product past."),
  ("Wordt een gesponsord artikel als advertentie aangeduid?", "Ja. Een gesponsord artikel is herkenbaar als samenwerking. Dat is eerlijk naar lezers en het houdt het vertrouwen hoog, en daar profiteer jij als adverteerder ook van."),
  ("Kan ik betalen voor een hogere score?", "Nee. Official Partners staan bovenaan in productoverzichten met een herkenbaar label, maar de uitslag van een keuzehulp blijft altijd eerlijk en hangt alleen af van de antwoorden van de bezoeker."),
  ("Werken jullie via affiliatenetwerken?", "Ja, we zijn aangesloten bij onder meer Daisycon, Awin, TradeTracker en Impact. Heb je daar al een programma, dan kunnen we snel starten."),
@@ -256,7 +256,7 @@ over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchc
 </div></div>
 <section><div class="wrap narrow prose">
   <h2>Wie zijn we?</h2>
-  <p>Matchcheck is een Nederlands bedrijf. We bouwen en onderhouden negen sites die mensen helpen kiezen: van een warmtepomp of thuisbatterij tot een boekhoudprogramma, kassasysteem of simracingrig. Daarnaast maken we met AI Tool Match AI-tools op maat voor het mkb.</p>
+  <p>Matchcheck is een Nederlands bedrijf. We bouwen en onderhouden negen sites die mensen helpen kiezen: van een warmtepomp of thuisbatterij tot een boekhoudprogramma, kassasysteem of simracingrig. Daarnaast maken we met ToolMatch AI-tools op maat voor het mkb.</p>
   <h2>Waarom we dit doen</h2>
   <p>Wie een warmtepomp, een kassasysteem of een boekhoudpakket zoekt, verdrinkt in aanbiedingen, kortingen en verkooppraatjes. Wij zetten de feiten op een rij: wat kost het, wat levert het op, welke subsidie krijg je en wat past bij jouw huis of bedrijf. Zo kies je met vertrouwen.</p>
   <h2>Hoe we geld verdienen</h2>
