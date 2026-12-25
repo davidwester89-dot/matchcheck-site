@@ -88,7 +88,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 30px;color:var(--mut);fon
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px;margin-bottom:30px}
 footer h4{color:#fff;font-size:15px;margin-bottom:8px}
 footer a{display:block;text-decoration:none;padding:3px 0;overflow-wrap:anywhere}footer a:hover{color:var(--a)}
-footer .legal{border-top:1px solid var(--line);padding-top:18px;font-size:14px}
+footer .legal{border-top:1px solid var(--line);padding-top:18px;font-size:14px}footer .legal a{display:inline;padding:0;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
 
 .partners{overflow:hidden;padding-bottom:90px}
