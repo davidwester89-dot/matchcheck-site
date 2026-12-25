@@ -66,7 +66,7 @@ def foot():
     {cols}
     <div><h4>Matchcheck</h4><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a><a href="/blog/">Blog</a>{'<a href="/contact/">Contact</a>' if CONTACT_LIVE else ''}<a href="/privacy/">Privacy</a><a href="#cookies" data-consent-open>Cookie-instellingen</a></div>
   </div>
-  <div class="legal">© 2026 Matchcheck · Uit Nederland · KvK 42213411</div>
+  <div class="legal">© 2026 Matchcheck · Uit Nederland · KvK 42213411 · Website: <a href="https://toolmatch.nl/">ToolMatch.nl</a></div>
 </div></footer>
 <section id="consent" class="consent" hidden aria-labelledby="consent-title">
   <p><strong id="consent-title">Cookies</strong> Mogen we bezoeken meten met Google Analytics? Zonder toestemming plaatsen we geen statistiekcookies. <a href="/privacy/#cookies">Privacy en cookies</a></p>
