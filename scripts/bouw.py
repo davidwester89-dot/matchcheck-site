@@ -165,17 +165,17 @@ home = head("Matchcheck | Vergelijk en kies wat bij je past", "Matchcheck helpt 
 write("/", home)
 
 # ---------- adverteren ----------
-# Totaal van de 8 vergelijkingssites uit Google Search Console (klikken en vertoningen), naar beneden afgerond.
+# Totaal van de 8 vergelijkingssites plus Goodfellas Simracing (keuze Dave 27-12) uit Google Search Console (klikken en vertoningen), naar beneden afgerond.
 # Bij verversen: alle vier de waarden samen aanpassen, ook in llms.txt.
-CIJFERS = {"bezoeken": "250", "getoond": "40.000", "van": "28 november", "tot": "25 december 2026"}
+CIJFERS = {"bezoeken": "690", "getoond": "70.000", "van": "28 november", "tot": "25 december 2026"}
 ADV_FAQ = [
  ("Wat is een advertorial?", "Een advertorial is een betaald artikel dat eruitziet als een gewoon redactioneel artikel, maar herkenbaar is als reclame. Het woord komt van advertisement en editorial. Bij Matchcheck heet dat een gesponsord artikel."),
  ("Wat kost een advertorial plaatsen?", "Een advertorial (gesponsord artikel) op een van onze sites kost € 295 excl. btw. Het staat 12 maanden online, met 1 link naar je productpagina en het label gesponsord."),
  ("Wat kost adverteren bij Matchcheck?", "Een gesponsord artikel kost € 295 en staat 12 maanden online. Official Partner kost € 295 per jaar per site. Bedragen zijn exclusief btw. Offerteaanvragen en affiliate werken op basis van resultaat."),
  ("Hoe betaal ik?", "Na je bestelling krijg je binnen een werkdag een factuur met betaallink. Zodra de betaling binnen is, gaan we aan de slag. Een EU-bedrijf met een geldig btw-nummer betaalt met btw verlegd."),
- ("Hoeveel bezoekers hebben jullie sites?", f"Onze acht vergelijkingssites kregen samen ruim {CIJFERS['bezoeken']} bezoeken uit Google en werden ruim {CIJFERS['getoond']} keer getoond in Google, van {CIJFERS['van']} t/m {CIJFERS['tot']}. Het meeste bezoek komt op WarmtepompenMatch."),
+ ("Hoeveel bezoekers hebben jullie sites?", f"Onze acht vergelijkingssites en Goodfellas Simracing kregen samen ruim {CIJFERS['bezoeken']} bezoeken uit Google en werden ruim {CIJFERS['getoond']} keer getoond in Google, van {CIJFERS['van']} t/m {CIJFERS['tot']}. Het meeste bezoek komt op Goodfellas Simracing en WarmtepompenMatch."),
  ("Kan ik vooraf de cijfers per site zien?", "Ja. Vraag ze aan via het formulier, dan krijg je vóór je betaalt de actuele cijfers van de site die je kiest: bezoekers uit Google, vertoningen in Google en kliks naar partners. Onze sites zijn nog jong en verschillen sterk in bezoek, dus kijk er eerst naar."),
- ("Op welke sites kan ik adverteren?", "Op WarmtepompenMatch, ThuisaccuMatch, VerduurzaamMatch, BoekhoudMatch, ShopMatch, KassaMatch, AI Tool Match en SimracingMatch. We kijken samen welke site het best bij jouw product past."),
+ ("Op welke sites kan ik adverteren?", "Op WarmtepompenMatch, ThuisaccuMatch, VerduurzaamMatch, BoekhoudMatch, ShopMatch, KassaMatch, AI Tool Match, SimracingMatch en Goodfellas Simracing. We kijken samen welke site het best bij jouw product past."),
  ("Wordt een gesponsord artikel als advertentie aangeduid?", "Ja. Een gesponsord artikel is herkenbaar als samenwerking. Dat is eerlijk naar lezers en het houdt het vertrouwen hoog, en daar profiteer jij als adverteerder ook van."),
  ("Kan ik betalen voor een hogere score?", "Nee. Official Partners staan bovenaan in productoverzichten met een herkenbaar label, maar de uitslag van een keuzehulp blijft altijd eerlijk en hangt alleen af van de antwoorden van de bezoeker."),
  ("Werken jullie via affiliatenetwerken?", "Ja, we zijn aangesloten bij onder meer Daisycon, Awin, TradeTracker en Impact. Heb je daar al een programma, dan kunnen we snel starten."),
@@ -186,15 +186,15 @@ STAFFEL = 695
 STAFFEL_KAART = f'''<div class="card pk"><h3>Official Partner op 3 sites</h3><p class="pr"><strong>€ {STAFFEL}</strong> per jaar</p><ul><li>Alles van Official Partner, op drie sites naar keuze</li><li>€ {3 * 295 - STAFFEL} voordeel ten opzichte van drie losse plekken</li><li>Handig als je product op meer sites past, zoals WarmtepompenMatch en VerduurzaamMatch</li></ul><a class="btn" href="#bestellen" data-pakket="drie">Kies 3 sites →</a></div>''' if STAFFEL else ""
 STAFFEL_OPTIE = f'<option data-p="drie" value="Bestelling: Official Partner op 3 sites (€ {STAFFEL} per jaar)">Official Partner op 3 sites (€ {STAFFEL})</option>' if STAFFEL else ""
 if STAFFEL: ADV_FAQ.insert(3, ("Krijg ik korting op meerdere sites?", f"Ja. Official Partner op drie sites kost samen € {STAFFEL} per jaar, in plaats van € {3 * 295}. Je kiest zelf welke drie."))
-SITE_OPTIES = "".join(f"<option>{sn}</option>" for k, v in SITES.items() if k != "maken" for sn, _, _ in v[4])
+SITE_OPTIES = "".join(f"<option>{sn}</option>" for k, v in SITES.items() if k != "maken" for sn, _, _ in v[4]) + "<option>Goodfellas Simracing</option>"
 adv_schema = {"@context": "https://schema.org", "@graph": [ORG,
    {"@type": "Service", "name": "Adverteren en samenwerken op de Matchcheck-sites", "provider": {"@id": BASE + "/#org"}, "areaServed": "NL",
     "serviceType": "Online adverteren, gesponsorde artikelen en leadgeneratie"}, faq_schema(ADV_FAQ)]}
-adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaatsen op acht vergelijkingssites: € 295 per gesponsord artikel, 12 maanden online. Of word Official Partner. Bereik kopers die al kiezen.", "/adverteren-en-samenwerken/", adv_schema) + f"""
+adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaatsen op negen sites: € 295 per gesponsord artikel, 12 maanden online. Of word Official Partner. Bereik kopers die al kiezen.", "/adverteren-en-samenwerken/", adv_schema) + f"""
 <div class="page-hero"><div class="wrap narrow">
   <span class="tag">Voor bedrijven</span>
   <h1>Advertorial plaatsen en adverteren</h1>
-  <p class="lead">Kom in beeld bij mensen die nu een warmtepomp, thuisbatterij, boekhoudprogramma of simrig kiezen. Met een advertorial of als Official Partner, op acht vergelijkingssites met één aanspreekpunt.</p>
+  <p class="lead">Kom in beeld bij mensen die nu een warmtepomp, thuisbatterij, boekhoudprogramma of simrig kiezen. Met een advertorial of als Official Partner, op negen sites met één aanspreekpunt.</p>
   <a class="btn" href="#prijzen">Bekijk de prijzen →</a> <a class="btn rand" href="#voorbeelden">Bekijk voorbeelden</a>
 </div></div>
 <section id="prijzen"><div class="wrap">
@@ -227,7 +227,7 @@ adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaat
 </div></section>
 <section id="cijfers"><div class="wrap narrow"><div class="cta-band" style="margin-top:0"><h2>Al onze sites bij elkaar</h2>
   <div class="tel"><p><strong>{CIJFERS["bezoeken"]}+</strong> bezoeken uit Google</p><p><strong>{CIJFERS["getoond"]}+</strong> keer getoond in Google</p></div>
-  <p>Geteld van {CIJFERS["van"]} t/m {CIJFERS["tot"]} op onze acht vergelijkingssites samen. WarmtepompenMatch krijgt het meeste bezoek. De cijfers van de site die jij kiest, krijg je vóór je betaalt.</p><a class="btn" href="#bestellen" data-pakket="cijfers">Cijfers per site aanvragen</a></div></div></section>
+  <p>Geteld van {CIJFERS["van"]} t/m {CIJFERS["tot"]} op onze acht vergelijkingssites en <a href="https://www.goodfellassimracing.nl/">Goodfellas Simracing</a> samen. Goodfellas Simracing en WarmtepompenMatch krijgen het meeste bezoek. De cijfers van de site die jij kiest, krijg je vóór je betaalt.</p><a class="btn" href="#bestellen" data-pakket="cijfers">Cijfers per site aanvragen</a></div></div></section>
 <section><div class="wrap">
   <div class="head"><h2>Vier manieren om samen te werken</h2><p>Kies wat bij je doel past, of combineer ze.</p></div>
   <div class="grid3">
