@@ -250,7 +250,7 @@ home = head("Matchcheck | Vergelijk en kies wat bij je past", "Matchcheck helpt 
 
 <section id="dave"><div class="wrap dave">{DAVE_FOTO}
 <div><h2>Hoi, ik ben Dave.</h2>
-<p>Matchcheck is mijn bedrijf. Ik maak en onderhoud alle sites die je hier ziet, en ik ben ook degene die je mail beantwoordt.</p>
+<p>Matchcheck is mijn bedrijf. Ik maak en onderhoud alle sites die je hier ziet, en ik ben ook degene die jouw vragen beantwoordt.</p>
 <p>Ik hou van kort en duidelijk. Een vergelijking moet je in een paar minuten verder helpen, ook op je telefoon.</p>
 <div class="acties"><a class="btn" href="/over-matchcheck/">Lees hoe ik werk</a>{'<a class="meer" href="/contact/">Stel me een vraag</a>' if CONTACT_LIVE else ""}</div></div>
 </div></section>
