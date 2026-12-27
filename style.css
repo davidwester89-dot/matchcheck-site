@@ -127,3 +127,37 @@ footer .legal{border-top:1px solid var(--line);padding-top:18px;font-size:14px}f
 .tabel{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0}.tabel table{border-collapse:collapse;min-width:560px;width:100%;font-size:15px}.tabel th,.tabel td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:#dcdcdc}.tabel th{color:#fff;font-weight:800}
 .byline{font-size:14px;color:var(--mut);margin:-4px 0 18px}
 .page-hero h1.bh{font-size:clamp(34px,5.5vw,64px);line-height:1.02}
+
+/* filters, Dave, voorbeelden (27-12) */
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:1200px;margin:0 auto 34px;padding:0 16px}
+.filters button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #777;background:transparent;color:#fff;font:800 15px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.filters button:hover{border-color:var(--a);color:var(--a)}
+.filters button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#111}
+.filters button:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.row[hidden]{display:none}
+.plead{max-width:38em;margin:-20px auto 44px;padding:0 16px;text-align:center;color:var(--mut)}
+.pt{display:flex;flex-direction:column;gap:4px;font:600 13px/1.2 Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--mut);-webkit-text-stroke:0}
+.pt b{align-self:flex-start;border-radius:999px;padding:4px 10px;background:#fff;color:#111;font-weight:800}
+.pt b:after{content:" \2713";color:#0b7a3b}
+.pt.sp b{background:var(--b)}.pt.sp b:after{content:""}
+.dave{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:clamp(28px,5vw,70px);align-items:center;max-width:1000px;padding-top:70px;padding-bottom:70px}
+.dave p{color:#dcdcdc}.dave p+p{margin-top:12px}
+.dave-foto{position:relative;z-index:0}
+.dave-foto:before{content:"";position:absolute;inset:0;background:var(--a);border-radius:22px;transform:rotate(-4deg);z-index:-1}
+.dave-foto img{display:block;width:100%;height:auto;border-radius:22px}
+@media(max-width:700px){.dave{grid-template-columns:1fr}.dave-foto{max-width:270px;margin:0 auto}}
+.btn.rand{background:transparent;color:#fff!important;box-shadow:inset 0 0 0 1px #fff}.btn.rand:hover{background:#fff;color:#111!important}
+.pk{display:flex;flex-direction:column;align-items:flex-start}
+.pk .pr{margin:4px 0 14px}.pk .pr strong{font-size:38px;line-height:1;color:var(--a);letter-spacing:-.03em}
+.pk ul{margin:0 0 0 20px;color:var(--mut);font-size:16px}.pk li+li{margin-top:6px}
+.pk .btn{margin-top:auto}.pk ul{margin-bottom:24px}
+.vb{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.vb img{display:block;width:100%;height:auto;border-radius:16px;background:#fff}
+.vb figcaption{margin-top:14px;color:var(--mut);font-size:16px}.vb strong{display:block;color:#fff;font-size:20px;font-weight:800;letter-spacing:-.02em}
+@media(max-width:760px){.vb{grid-template-columns:1fr}}
+.cta-band p{color:var(--mut);max-width:36em;margin:14px auto 0}
+#bestellen .form{margin-bottom:20px}
+section[id],h2[id]{scroll-margin-top:70px}
+section.wrap.narrow{padding-top:70px;padding-bottom:70px}
+.prose ul+p{margin-top:16px}
+.page-hero .btn{margin-left:4px;margin-right:4px}
