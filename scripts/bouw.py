@@ -51,7 +51,7 @@ def head(title, desc, path, schema, ogtype="website"):
 <meta name="google-site-verification" content="Ke1qGjMIo3IqeNnE6J3DkcpNM5awTZpAYpSrffReOcY">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});gtag('set','ads_data_redaction',true);</script>
 <link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=16">
+<link rel="stylesheet" href="/style.css?v=17">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
@@ -165,20 +165,24 @@ home = head("Matchcheck | Vergelijk en kies wat bij je past", "Matchcheck helpt 
 write("/", home)
 
 # ---------- adverteren ----------
+# Totaal van de 8 vergelijkingssites uit Google Search Console (klikken en vertoningen), naar beneden afgerond.
+# Bij verversen: alle vier de waarden samen aanpassen, ook in llms.txt.
+CIJFERS = {"bezoeken": "250", "getoond": "40.000", "van": "28 november", "tot": "25 december 2026"}
 ADV_FAQ = [
  ("Wat is een advertorial?", "Een advertorial is een betaald artikel dat eruitziet als een gewoon redactioneel artikel, maar herkenbaar is als reclame. Het woord komt van advertisement en editorial. Bij Matchcheck heet dat een gesponsord artikel."),
  ("Wat kost een advertorial plaatsen?", "Een advertorial (gesponsord artikel) op een van onze sites kost € 295 excl. btw. Het staat 12 maanden online, met 1 link naar je productpagina en het label gesponsord."),
  ("Wat kost adverteren bij Matchcheck?", "Een gesponsord artikel kost € 295 en staat 12 maanden online. Official Partner kost € 295 per jaar per site. Bedragen zijn exclusief btw. Offerteaanvragen en affiliate werken op basis van resultaat."),
  ("Hoe betaal ik?", "Na je bestelling krijg je binnen een werkdag een factuur met betaallink. Zodra de betaling binnen is, gaan we aan de slag. Een EU-bedrijf met een geldig btw-nummer betaalt met btw verlegd."),
- ("Kan ik vooraf de bezoekerscijfers zien?", "Ja. Vraag ze aan via het formulier, dan krijg je vóór je betaalt de actuele cijfers van de site die je kiest: bezoekers uit Google, vertoningen in Google en kliks naar partners. Onze sites zijn nog jong en verschillen sterk in bezoek, dus kijk er eerst naar."),
+ ("Hoeveel bezoekers hebben jullie sites?", f"Onze acht vergelijkingssites kregen samen ruim {CIJFERS['bezoeken']} bezoeken uit Google en werden ruim {CIJFERS['getoond']} keer getoond in Google, van {CIJFERS['van']} t/m {CIJFERS['tot']}. Het meeste bezoek komt op WarmtepompenMatch."),
+ ("Kan ik vooraf de cijfers per site zien?", "Ja. Vraag ze aan via het formulier, dan krijg je vóór je betaalt de actuele cijfers van de site die je kiest: bezoekers uit Google, vertoningen in Google en kliks naar partners. Onze sites zijn nog jong en verschillen sterk in bezoek, dus kijk er eerst naar."),
  ("Op welke sites kan ik adverteren?", "Op WarmtepompenMatch, ThuisaccuMatch, VerduurzaamMatch, BoekhoudMatch, ShopMatch, KassaMatch, AI Tool Match en SimracingMatch. We kijken samen welke site het best bij jouw product past."),
  ("Wordt een gesponsord artikel als advertentie aangeduid?", "Ja. Een gesponsord artikel is herkenbaar als samenwerking. Dat is eerlijk naar lezers en het houdt het vertrouwen hoog, en daar profiteer jij als adverteerder ook van."),
  ("Kan ik betalen voor een hogere score?", "Nee. Official Partners staan bovenaan in productoverzichten met een herkenbaar label, maar de uitslag van een keuzehulp blijft altijd eerlijk en hangt alleen af van de antwoorden van de bezoeker."),
  ("Werken jullie via affiliatenetwerken?", "Ja, we zijn aangesloten bij onder meer Daisycon, Awin, TradeTracker en Impact. Heb je daar al een programma, dan kunnen we snel starten."),
  ("Hoe snel staat een samenwerking live?", "Een gesponsord artikel staat meestal binnen een week online. Een partnerplaatsing of affiliatelink vaak binnen een paar dagen na goedkeuring."),
 ]
-# Pakketprijs voor 3 sites: wacht op Daves keuze (kaart 27-12). Bedrag invullen = kaart, formulierkeuze en FAQ gaan mee; None = niet tonen.
-STAFFEL = None
+# Pakketprijs voor 3 sites (keuze Dave 27-12: € 695). Bedrag invullen = kaart, formulierkeuze en FAQ gaan mee; None = niet tonen.
+STAFFEL = 695
 STAFFEL_KAART = f'''<div class="card pk"><h3>Official Partner op 3 sites</h3><p class="pr"><strong>€ {STAFFEL}</strong> per jaar</p><ul><li>Alles van Official Partner, op drie sites naar keuze</li><li>€ {3 * 295 - STAFFEL} voordeel ten opzichte van drie losse plekken</li><li>Handig als je product op meer sites past, zoals WarmtepompenMatch en VerduurzaamMatch</li></ul><a class="btn" href="#bestellen" data-pakket="drie">Kies 3 sites →</a></div>''' if STAFFEL else ""
 STAFFEL_OPTIE = f'<option data-p="drie" value="Bestelling: Official Partner op 3 sites (€ {STAFFEL} per jaar)">Official Partner op 3 sites (€ {STAFFEL})</option>' if STAFFEL else ""
 if STAFFEL: ADV_FAQ.insert(3, ("Krijg ik korting op meerdere sites?", f"Ja. Official Partner op drie sites kost samen € {STAFFEL} per jaar, in plaats van € {3 * 295}. Je kiest zelf welke drie."))
@@ -221,7 +225,9 @@ adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaat
     <figure><a href="https://warmtepompenmatch.nl/blog/dewarmte-warmtepomp-geluid/"><img src="/img/voorbeeld-gesponsord-artikel.webp" width="1200" height="886" loading="lazy" decoding="async" alt="Gesponsord artikel over het geluid van de warmtepomp van DeWarmte op WarmtepompenMatch"></a><figcaption><strong>Gesponsord artikel</strong>DeWarmte op WarmtepompenMatch: het artikel beantwoordt één vraag, met het label onder de titel.</figcaption></figure>
   </div>
 </div></section>
-<section id="cijfers"><div class="wrap narrow"><div class="cta-band" style="margin-top:0"><h2>Eerst de cijfers zien?</h2><p>Je krijgt vóór je betaalt de actuele cijfers van de site die je kiest: bezoekers uit Google, vertoningen in Google en kliks naar partners. Onze sites verschillen sterk in bezoek. Zo weet je precies wat je koopt.</p><a class="btn" href="#bestellen" data-pakket="cijfers">Vraag de cijfers aan →</a></div></div></section>
+<section id="cijfers"><div class="wrap narrow"><div class="cta-band" style="margin-top:0"><h2>Al onze sites bij elkaar</h2>
+  <div class="tel"><p><strong>{CIJFERS["bezoeken"]}+</strong> bezoeken uit Google</p><p><strong>{CIJFERS["getoond"]}+</strong> keer getoond in Google</p></div>
+  <p>Geteld van {CIJFERS["van"]} t/m {CIJFERS["tot"]} op onze acht vergelijkingssites samen. WarmtepompenMatch krijgt het meeste bezoek. De cijfers van de site die jij kiest, krijg je vóór je betaalt.</p><a class="btn" href="#bestellen" data-pakket="cijfers">Cijfers per site aanvragen</a></div></div></section>
 <section><div class="wrap">
   <div class="head"><h2>Vier manieren om samen te werken</h2><p>Kies wat bij je doel past, of combineer ze.</p></div>
   <div class="grid3">
@@ -254,7 +260,7 @@ adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaat
       <div class="f"><label for="p-email">E-mail *</label><input id="p-email" name="email" type="email" required autocomplete="email" maxlength="160"></div>
     </div>
     <div class="f"><label for="p-bedrijf">Bedrijf *</label><input id="p-bedrijf" name="bedrijf" required autocomplete="organization" maxlength="160"></div>
-    <div class="f"><label for="p-taak">Welk product of welke link? *</label><textarea id="p-taak" name="taak" required rows="4" maxlength="2800" placeholder="Bijvoorbeeld: onze webshopsoftware, met een link naar de prijspagina. Bestel je meteen? Zet hier dan ook je adres en btw-nummer voor de factuur."></textarea></div>
+    <div class="f"><label for="p-taak">Welk product of welke link? *</label><textarea id="p-taak" name="taak" required rows="4" maxlength="2800" placeholder="Bijvoorbeeld: onze webshopsoftware, met een link naar de prijspagina. Kies je 3 sites? Noem ze hier. Bestel je meteen? Zet hier dan ook je adres en btw-nummer voor de factuur."></textarea></div>
     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
     <div class="f chk"><input id="p-ok" type="checkbox" required><label for="p-ok">Akkoord met de <a href="/privacy/">privacyverklaring</a></label></div>
     <button class="btn" type="submit">Bestel en ontvang factuur →</button>
@@ -264,7 +270,7 @@ adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaat
 <script>
 (function(){{var f=document.getElementById('pform'),m=document.getElementById('pmsg'),k=document.getElementById('p-pakket'),b=f.querySelector('button');
 function cijfers(){{return k.options[k.selectedIndex].dataset.p==='cijfers'}}
-function knop(){{b.textContent=cijfers()?'Vraag de cijfers aan →':'Bestel en ontvang factuur →'}}
+function knop(){{b.textContent=cijfers()?'Vraag de cijfers aan →':'Bestel en ontvang factuur →';if(k.options[k.selectedIndex].dataset.p==='drie')f.elements.site.value='Meerdere sites'}}
 k.addEventListener('change',knop);knop();
 document.querySelectorAll('a[data-pakket]').forEach(function(a){{a.addEventListener('click',function(){{var o=k.querySelector('[data-p="'+a.dataset.pakket+'"]');if(o){{o.selected=true;knop()}}}})}});
 f.addEventListener('submit',function(e){{e.preventDefault();
