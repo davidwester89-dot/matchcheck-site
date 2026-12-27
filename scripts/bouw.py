@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Bouwt de statische pagina's van matchcheck.nl (header/footer gedeeld). Draai: python3 scripts/bouw.py"""
-import json, os, datetime
+import json, math, os, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://matchcheck.nl"
 TODAY = datetime.date.today().isoformat()
 
-LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#111"/>'
+LOGO = ('<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d1d1f"/>'
         '<rect x="4" y="6" width="19" height="15" rx="4" fill="#ff6a2b" transform="rotate(-6 13 13)"/>'
         '<path d="M9 17l5 5 10-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-FAVICON = "data:image/svg+xml," + LOGO.replace('<svg ', "<svg xmlns='http://www.w3.org/2000/svg' ").replace('"', "'").replace("#", "%23").replace("<", "%3C").replace(">", "%3E")
+VINK = '<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#23a04b"/><path d="m5.8 10.4 2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+TAG = f'<span class="tag">Official Partner {VINK}</span>'
 
 SITES = {
  "wonen": ("Wonen en energie", "🏠", "#fff4e0", "Lagere energierekening, een comfortabel huis en de juiste subsidie. Wij vergelijken installaties, kosten en terugverdientijd.", [
@@ -26,13 +27,29 @@ SITES = {
  "maken": ("Laten maken", "✨", "#f1ebff", "Je website of een tool op maat, door ons gemaakt. Je ziet eerst gratis een voorbeeld.", [
    ("ToolMatch", "https://toolmatch.nl/", "Geen vergelijker, maar de maker: wij bouwen je website of een tool op maat. Je ziet eerst gratis een voorbeeld.")]),
 }
-FILTERS = [("alles", "Alles"), ("wonen", "Wonen en energie"), ("ondernemen", "Ondernemen"), ("simracing", "Simracing")]
+FILTERS = [("alles", "Alles"), ("wonen", "Wonen"), ("ondernemen", "Ondernemen"), ("simracing", "Simracing")]
 FILTER_VAN = {"maken": "ondernemen"}
+# 3D-voorwerp per site (img/3d/<bestand>-450.webp en -900.webp). Bron: /mnt/project-files/matchcheck/apple-voorbeeld-bron/dingen.py.
+# bestand, naam en zin onder het plateau, wens en zin in de lijst "Wat wil je regelen?"
+DINGEN = {
+ "WarmtepompenMatch": ("pomp", "Warmtepomp", "Hybride of volledig, met kosten en subsidie.", "Mijn cv-ketel vervangen", "Hybride of volledig, met kosten, ISDE-subsidie en offertes."),
+ "ThuisaccuMatch": ("accu", "Thuisbatterij", "Reken uit of hij loont nu salderen stopt.", "Mijn zonnestroom opslaan", "Reken uit of een thuisbatterij loont nu salderen stopt."),
+ "VerduurzaamMatch": ("huis", "Zuiniger huis", "Isolatie en zonnepanelen: wat levert het op?", "Mijn huis verduurzamen", "Isolatie en zonnepanelen: wat levert het op en wie doet het goed?"),
+ "BoekhoudMatch": ("boek", "Boekhoudprogramma", "Voor zzp en mkb, op prijs en functies.", "Mijn boekhouding op orde", "Boekhoudprogramma’s op prijs, functies en bankkoppeling."),
+ "ShopMatch": ("winkel", "Webshop", "Shopify, Wix, WooCommerce en meer naast elkaar.", "Online verkopen", "Shopify, Wix, WooCommerce en meer naast elkaar."),
+ "KassaMatch": ("kassa", "Kassa en pin", "Voor winkel, horeca of salon.", "Klanten laten pinnen", "Kassasysteem en pinautomaat voor winkel, horeca of salon."),
+ "AI Tool Match": ("ai", "AI-tools", "Vergeleken op prijs, functies en privacy.", "Slimmer werken met AI", "AI-tools voor je bedrijf op prijs, functies en privacy."),
+ "SimracingMatch": ("stuur", "Simrace-set", "Sturen, pedalen en rigs. In het Engels.", "Thuis racen", "Sturen, pedalen en rigs naast elkaar. Engelstalig."),
+ "ToolMatch": ("web", "Website of tool", "Door ons gemaakt. Eerst gratis een voorbeeld.", "Een website laten maken", "Geen vergelijker, maar de maker. Eerst gratis een voorbeeld."),
+}
+def ding(b, sizes="300px", lui=True, cls="", alt=""):
+    return f'<img{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} src="/img/3d/{b}-900.webp" srcset="/img/3d/{b}-450.webp 450w, /img/3d/{b}-900.webp 900w" sizes="{sizes}" width="900" height="900" alt="{alt}"{" loading=" + chr(34) + "lazy" + chr(34) if lui else ""} decoding="async">'
 
 CONTACT_LIVE = True
-NAV = [("/#sites", "Sites"), ("/adverteren-en-samenwerken/", "Adverteren"), ("/over-matchcheck/", "Over ons")] + ([("/contact/", "Contact")] if CONTACT_LIVE else [])
+NAV = [("/#sites", "Sites"), ("/over-matchcheck/#methode", "Zo vergelijken we"), ("/over-matchcheck/", "Over ons")] + ([("/contact/", "Contact")] if CONTACT_LIVE else [])
 
 def head(title, desc, path, schema, ogtype="website"):
+    menu = "".join(f'<a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == path else ""}>{t}</a>' for h, t in NAV)
     return f"""<!doctype html>
 <html lang="nl">
 <head>
@@ -47,40 +64,45 @@ def head(title, desc, path, schema, ogtype="website"):
 <meta property="og:image" content="{BASE}/og.png">
 <meta property="og:url" content="{BASE}{path}">
 <meta property="og:locale" content="nl_NL">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#ffffff">
 <meta name="google-site-verification" content="Ke1qGjMIo3IqeNnE6J3DkcpNM5awTZpAYpSrffReOcY">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});gtag('set','ads_data_redaction',true);</script>
-<link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=17">
+<link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=18">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
 <a class="skip" href="#main">Naar de inhoud</a>
-<nav class="nav" aria-label="Hoofdmenu"><a class="mc" href="/">Matchcheck</a>{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}</nav>
+<header class="kop" data-pos="menu"><div class="wrap">
+<a class="logo" href="/">{LOGO}Matchcheck</a>
+<nav class="breed" aria-label="Hoofdmenu">{menu}</nav>
+<a class="btn" href="/adverteren-en-samenwerken/"{' aria-current="page"' if path == "/adverteren-en-samenwerken/" else ""}>Adverteren</a>
+<details class="menu"><summary aria-label="Menu"><i></i><i></i></summary><nav aria-label="Menu">{menu}<a href="/adverteren-en-samenwerken/">Adverteren</a></nav></details>
+</div></header>
 <main id="main">
 """
 
 def foot():
-    cols = "".join(f'<div><h4>{v[0]}</h4>' + "".join(f'<a href="{u}">{n}</a>' for n,u,_ in v[4]) + '</div>' for v in SITES.values())
+    cols = "".join(f'<div><h3>{v[0]}</h3>' + "".join(f'<a href="{u}">{n}</a>' for n,u,_ in v[4]) + '</div>' for v in SITES.values())
     return f"""</main>
-<footer><div class="wrap">
+<footer data-pos="footer"><div class="wrap">
   <div class="cols">
     {cols}
-    <div><h4>Matchcheck</h4><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a><a href="/blog/">Blog</a>{'<a href="/contact/">Contact</a>' if CONTACT_LIVE else ''}<a href="/privacy/">Privacy</a><a href="#cookies" data-consent-open>Cookie-instellingen</a></div>
+    <div><h3>Matchcheck</h3><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a><a href="/blog/">Blog</a>{'<a href="/contact/">Contact</a>' if CONTACT_LIVE else ''}<a href="/privacy/">Privacy</a><a href="#cookies" data-consent-open>Cookie-instellingen</a></div>
   </div>
-  <div class="legal">© 2026 Matchcheck · Uit Nederland · KvK 42213411 · Website: <a href="https://toolmatch.nl/">ToolMatch.nl</a></div>
+  <div class="legal">© 2026 Matchcheck. Uit Nederland. KvK 42213411. Website: <a href="https://toolmatch.nl/">ToolMatch.nl</a></div>
 </div></footer>
 <section id="consent" class="consent" hidden aria-labelledby="consent-title">
   <p><strong id="consent-title">Cookies</strong> Mogen we bezoeken meten met Google Analytics? Zonder toestemming plaatsen we geen statistiekcookies. <a href="/privacy/#cookies">Privacy en cookies</a></p>
   <div class="consent-btns"><button type="button" data-c="no">Alleen essentieel</button><button type="button" data-c="yes">Accepteren</button></div>
 </section>
-<script>(function(){{var K="kt_bron",bron=null,op=null;try{{op=sessionStorage.getItem(K)}}catch(e){{}}
+<script>(function(){{var K="kt_bron",bron=null,op=null,intern=false;try{{if(/[?&]intern=1(?!\\d)/.test(location.search))localStorage.setItem("bm_intern","1");intern=localStorage.getItem("bm_intern")==="1"}}catch(e){{}}try{{op=sessionStorage.getItem(K)}}catch(e){{}}
 try{{var u=new URLSearchParams(location.search).get("utm_source");if(u)bron="utm-"+u.toLowerCase().replace(/[^a-z0-9.-]/g,"").slice(0,30);else if(!document.referrer)bron=op?null:"direct";else{{var h=new URL(document.referrer).hostname.replace(/^www\\./,"");if(h!==location.hostname.replace(/^www\\./,"")){{bron=h.replace(/[^a-z0-9.-]/g,"").slice(0,40);if(/(^|\\.)google\\./.test(h))bron="google";else if(/(^|\\.)bing\\.com$/.test(h))bron="bing"}}}}}}catch(e){{}}
 if(bron){{try{{sessionStorage.setItem(K,bron)}}catch(e){{}}}}else bron=op||"intern";
-window.ktKlik=function(l,t,k){{try{{var w=innerWidth||1200,g=matchMedia("(pointer: coarse)").matches,d=w<768?"mobiel":(g&&w<1280?"tablet":"desktop");fetch("https://klikteller.matchteller.workers.dev/",{{method:"POST",keepalive:true,credentials:"omit",mode:"no-cors",headers:{{"Content-Type":"text/plain"}},body:JSON.stringify({{s:"mc",p:location.pathname,l:l,t:t,b:bron,d:d,k:k||""}})}}).catch(function(){{}})}}catch(e){{}}}};
-try{{if(localStorage.getItem("bm_intern")!=="1"&&!navigator.webdriver){{var bw=innerWidth||1200,bg=matchMedia("(pointer: coarse)").matches;fetch("https://klikteller.matchteller.workers.dev/bezoek",{{method:"POST",keepalive:true,credentials:"omit",mode:"no-cors",headers:{{"Content-Type":"text/plain"}},body:JSON.stringify({{s:"mc",p:location.pathname,b:bron,d:bw<768?"mobiel":(bg&&bw<1280?"tablet":"desktop")}})}}).catch(function(){{}})}}}}catch(e){{}}
-document.addEventListener("click",function(e){{var a=e.target.closest("a[href]");if(!a)return;var pos=a.closest(".list")?"siteslijst":a.closest("footer")?"footer":a.closest(".nav")?"menu":a.closest(".cta,.cta-band")?"cta":"tekst";
+window.ktKlik=function(l,t,k){{if(intern||navigator.webdriver)return;try{{var w=innerWidth||1200,g=matchMedia("(pointer: coarse)").matches,d=w<768?"mobiel":(g&&w<1280?"tablet":"desktop");fetch("https://klikteller.matchteller.workers.dev/",{{method:"POST",keepalive:true,credentials:"omit",mode:"no-cors",headers:{{"Content-Type":"text/plain"}},body:JSON.stringify({{s:"mc",p:location.pathname,l:l,t:t,b:bron,d:d,k:k||""}})}}).catch(function(){{}})}}catch(e){{}}}};
+try{{if(!intern&&!navigator.webdriver){{var bw=innerWidth||1200,bg=matchMedia("(pointer: coarse)").matches;fetch("https://klikteller.matchteller.workers.dev/bezoek",{{method:"POST",keepalive:true,credentials:"omit",mode:"no-cors",headers:{{"Content-Type":"text/plain"}},body:JSON.stringify({{s:"mc",p:location.pathname,b:bron,d:bw<768?"mobiel":(bg&&bw<1280?"tablet":"desktop")}})}}).catch(function(){{}})}}}}catch(e){{}}
+document.addEventListener("click",function(e){{var a=e.target.closest("a[href]");if(!a)return;var pe=a.closest("[data-pos]"),pos=pe?pe.dataset.pos:"tekst";
 if(a.protocol==="mailto:"){{ktKlik("mail-partners","mailto",pos);return}}
 if(!/^https?:$/.test(a.protocol))return;var h=a.hostname.replace(/^www\\./,"");if(h===location.hostname.replace(/^www\\./,""))return;
 ktKlik(h.split(".")[0],h+a.pathname,pos)}})}})();</script>
@@ -91,7 +113,7 @@ function kies(ja){{keuze=ja?"ja":"nee";try{{localStorage.setItem(K,JSON.stringif
 if(keuze==="ja")laad();else if(!keuze)ban.hidden=false;
 ban.addEventListener("click",function(e){{var b=e.target.closest("button[data-c]");if(b)kies(b.dataset.c==="yes")}});
 document.querySelectorAll("[data-consent-open]").forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();ban.hidden=false}})}})}})();</script>
-<script>var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting)e.target.classList.add('in')}})}},{{threshold:.15}});document.querySelectorAll('.rev').forEach(function(e){{io.observe(e)}});</script>
+<script>document.querySelectorAll(".menu nav a").forEach(function(a){{a.addEventListener("click",function(){{a.closest("details").open=false}})}})</script>
 </body>
 </html>
 """
@@ -103,7 +125,7 @@ ORG = {"@type": "Organization", "@id": BASE + "/#org", "name": "Matchcheck", "ur
        "sameAs": [u for v in SITES.values() for _, u, _ in v[4]]}
 
 def faq_html(items):
-    return '<div class="faq">' + "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items) + '</div>'
+    return '<div class="lijst faq">' + "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items) + '</div>'
 def faq_schema(items):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
 
@@ -123,44 +145,118 @@ HOME_FAQ = [
  ("Ik ben een bedrijf. Kan ik adverteren of samenwerken?", "Ja. Je kunt een gesponsord artikel plaatsen, Official Partner worden of offerteaanvragen ontvangen. Mail naar partners@matchcheck.nl of lees de pagina Adverteren en samenwerken."),
  ("Kan ik een offerte aanvragen via Matchcheck?", "Dat doe je op de site van het onderwerp. Op WarmtepompenMatch, VerduurzaamMatch en ThuisaccuMatch vraag je gratis offertes aan bij installateurs bij jou in de buurt."),
 ]
-PARTNERS = [("dewarmte","DeWarmte"),("slimster","Slimster"),("leadinfo","Leadinfo"),("apex","Apex Sim Racing"),("razer","Razer"),("jortt","Jortt"),("moneybird","Moneybird"),("wix","Wix"),("mypos","myPOS"),("anker","Anker SOLIX"),("pxn","PXN"),("simlab","Sim-Lab"),("homewizard","HomeWizard"),("netto","Netto")]
+PARTNERS = [("dewarmte","DeWarmte"),("slimster","Slimster"),("homewizard","HomeWizard"),("anker","Anker SOLIX"),("moneybird","Moneybird"),("jortt","Jortt"),("netto","Netto"),("wix","Wix"),("mypos","myPOS"),("leadinfo","Leadinfo"),("simlab","Sim-Lab"),("pxn","PXN"),("apex","Apex Sim Racing"),("razer","Razer")]
 # Alleen partners met een lopende afspraak én een label op de site zelf (gecontroleerd 27-12). e-Boekhouden (Awin stopt 1-1-2027) en JouwWeb (geen partner) weg.
 PARTNER_SITE = {"dewarmte":"WarmtepompenMatch","slimster":"WarmtepompenMatch","leadinfo":"AI Tool Match","apex":"SimracingMatch","razer":"SimracingMatch","jortt":"BoekhoudMatch","moneybird":"BoekhoudMatch","netto":"BoekhoudMatch","wix":"ShopMatch","mypos":"KassaMatch","anker":"ThuisaccuMatch","pxn":"SimracingMatch","simlab":"SimracingMatch","homewizard":"ThuisaccuMatch"}
 GESPONSORD = {"dewarmte"}
 # Audit 6-12: partnerlogo's klikbaar, naar de pagina op onze eigen site waar die partner staat (geen affiliatelink).
 PARTNER_URL = {"dewarmte":"https://warmtepompenmatch.nl/blog/dewarmte-warmtepomp-geluid/","slimster":"https://warmtepompenmatch.nl/offerte/","leadinfo":"https://aitoolmatch.nl/websitebezoekers-herkennen/","apex":"https://simracingmatch.com/","razer":"https://simracingmatch.com/","moneybird":"https://boekhoudmatch.nl/moneybird/","netto":"https://boekhoudmatch.nl/netto/","jortt":"https://boekhoudmatch.nl/jortt/","wix":"https://shopmatch.nl/platformen/wix/","mypos":"https://kassamatch.nl/aanbieders/mypos/","anker":"https://thuisaccumatch.nl/merken/anker-solix/","pxn":"https://simracingmatch.com/","simlab":"https://simracingmatch.com/blog/sim-lab-p1x-pro-vs-ultimate/","homewizard":"https://thuisaccumatch.nl/merken/homewizard/"}
-def pband(items, cls=""):
-    one = "".join(f'<a class="pl" href="{PARTNER_URL[k]}"><img src="/partners/{k}.webp" width="64" height="64" alt="" loading="lazy"><span class="pn">{n}</span><span class="pt{" sp" if k in GESPONSORD else ""}"><b>{"Gesponsord artikel" if k in GESPONSORD else "Official Partner"}</b>{PARTNER_SITE[k]}</span></a>' for k, n in items)
-    dup = one.replace('<a class="pl"', '<a class="pl" tabindex="-1"')
-    return f'<div class="pband {cls}"><div class="ptrack">{one}<span aria-hidden="true" class="pdup">{dup}</span></div></div>'
-PARTNER_HTML = f'<section class="partners"><h2 class="big sm"><em class="tag">Onze partners</em><span class="rev">Merken die</span><span class="rev">met ons matchen</span></h2><p class="plead">Deze merken betalen ons een vergoeding. Op onze sites herken je ze aan hetzelfde label. We vergelijken ook merken die niets betalen. Voor de uitslag van een keuzehulp maakt dat geen verschil.</p>{pband(PARTNERS[:7])}{pband(PARTNERS[7:], "rv")}</section>'
-DAVE_FOTO = '<img src="/img/dave-480.webp" srcset="/img/dave-480.webp 480w, /img/dave-800.webp 800w" sizes="(max-width:700px) 70vw, 360px" width="480" height="600" loading="lazy" decoding="async" alt="Dave van Matchcheck">'
-DAVE_HOME = f'''<section class="wrap dave"><div class="dave-foto">{DAVE_FOTO}</div><div><h2 class="h">Hoi, ik ben Dave</h2><p>Matchcheck is mijn bedrijf. Ik maak en onderhoud alle sites die je hier ziet, en ik ben ook degene die je mail beantwoordt.</p><p>Ik hou van kort en duidelijk. Een vergelijking moet je in een paar minuten verder helpen, ook op je telefoon.</p><a class="btn" href="/over-matchcheck/">Lees hoe ik werk →</a></div></section>'''
-def letters(w): return "".join(f'<i style="--d:{i}">{c}</i>' for i, c in enumerate(w))
-ALLS = [(sn, u, d, v[0], FILTER_VAN.get(k, k)) for k, v in SITES.items() for sn, u, d in v[4]]
-rows = "".join(f'<a class="row rev" href="{u}" data-g="{g}"><span>{i+1:02d} / {len(ALLS):02d}</span><div><strong>{sn}</strong><p>{d}</p></div><em>{th}</em><b>→</b></a>' for i, (sn, u, d, th, g) in enumerate(ALLS))
-filters = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "alles" else "false"}">{t}</button>' for k, t in FILTERS)
+# Vaste volgorde: per site bij elkaar (energie, ondernemen, simracing).
+PARTNER_HTML = "".join(f'<li><a href="{PARTNER_URL[k]}"><i><img src="/partners/{k}.webp" width="64" height="64" alt="" loading="lazy"></i><b>{n}</b>{"<span class=" + chr(34) + "tag sp" + chr(34) + ">Gesponsord artikel</span>" if k in GESPONSORD else TAG}<small>{PARTNER_SITE[k]}</small></a></li>' for k, n in PARTNERS)
+DAVE_FOTO = '<img class="portret" src="/img/dave-800.webp" srcset="/img/dave-480.webp 480w, /img/dave-800.webp 800w" sizes="(max-width:760px) 92vw, 440px" width="800" height="1000" loading="lazy" decoding="async" alt="Dave van Matchcheck">'
+ALLS = [(sn, u, FILTER_VAN.get(k, k)) + DINGEN[sn] for k, v in SITES.items() for sn, u, d in v[4]]
+def knoppen(opties, aan=0):
+    return "".join(f'<button type="button" aria-pressed="{"true" if i == aan else "false"}">{t}</button>' for i, t in enumerate(opties))
+def plateau():
+    # Voorwerpen aan de achterkant laden pas na de rest van de pagina (js/home.js zet src uit data-src).
+    uit = ""
+    for i, (sn, u, g, b, kort, zin, wens, tekst) in enumerate(ALLS):
+        img = ding(b, "(min-width:1340px) 520px, max(300px, 39vw)", lui=False)
+        if i == 0: img = img.replace(' decoding="async"', ' fetchpriority="high"')
+        elif min(i, len(ALLS) - i) > 2: img = img.replace(' src=', ' data-src=').replace(' srcset=', ' data-srcset=')
+        uit += f'<button type="button" data-naam="{sn}" data-url="{u}" data-kort="{kort}" data-zin="{zin}" aria-label="{kort}, {sn}">{img}</button>'
+    return uit
+WENSEN = "".join(f'<li data-g="{g}"><a href="{u}">{ding(b, "116px")}<div><strong>{wens}</strong><span><b>{sn}</b>{tekst}</span></div></a></li>' for sn, u, g, b, kort, zin, wens, tekst in ALLS)
+# Voorbeeld met vier merken: het overzicht zet een betalend merk bovenaan, de keuzehulp volgt alleen de antwoorden.
+PAST = [("B", 5), ("A", 4), ("D", 3), ("C", 1)]
+def merkrij(m, extra=""):
+    return f'<li data-m="{m}"{" class=" + chr(34) + "p" + chr(34) if m == "C" else ""}><i>{m}</i>Merk {m}{TAG if m == "C" else "<span></span>"}{extra}</li>'
+PROEF1 = "".join(merkrij(m) for m in "CABD")
+PROEF2 = "".join(merkrij(m, f"<small>{n} van 5 past</small>") for m, n in PAST)
+STAFFEL = 695  # Official Partner op 3 sites per jaar (keuze Dave 27-12). Kaart, formulierkeuze, home en FAQ gaan mee; None = niet tonen.
+VB_PARTNER = '<a href="https://shopmatch.nl/platformen/"><img src="/img/voorbeeld-official-partner.webp" width="1200" height="1021" loading="lazy" decoding="async" alt="Wix met het label Official Partner in het platformoverzicht van ShopMatch"></a>'
+VB_ARTIKEL = '<a href="https://warmtepompenmatch.nl/blog/dewarmte-warmtepomp-geluid/"><img src="/img/voorbeeld-gesponsord-artikel.webp" width="1200" height="886" loading="lazy" decoding="async" alt="Gesponsord artikel over het geluid van de warmtepomp van DeWarmte op WarmtepompenMatch"></a>'
+PLEKKEN = [("1 site", 295, "Official Partner op 1 site", "Per jaar, exclusief btw. Je staat bovenaan in de productoverzichten, met je logo op de knop.", "partner", 0)] + (
+          [("3 sites", STAFFEL, "Official Partner op 3 sites", f"Per jaar, exclusief btw. Je kiest zelf welke drie en houdt € {3 * 295 - STAFFEL} over ten opzichte van losse plekken.", "drie", 0)] if STAFFEL else []) + [
+          ("Artikel", 295, "Een artikel over jouw product", "Voor 12 maanden, exclusief btw. Wij redigeren je tekst en zetten er een link naar je productpagina in.", "artikel", 1)]
+PLEKPANELEN = "".join(f'<div class="plek{"" if i == 0 else " uit"}" data-beeld="{bl}" data-pakket="{pk}"><p class="bedrag" data-n="{pr}">€&nbsp;{pr}</p><h3>{kop}</h3><p>{tk}</p></div>' for i, (_, pr, kop, tk, pk, bl) in enumerate(PLEKKEN))
 home_schema = {"@context": "https://schema.org", "@graph": [ORG,
    {"@type": "WebSite", "name": "Matchcheck", "url": BASE + "/", "inLanguage": "nl-NL", "publisher": {"@id": BASE + "/#org"}},
    faq_schema(HOME_FAQ)]}
+_s = ALLS[0]
 home = head("Matchcheck | Vergelijk en kies wat bij je past", "Matchcheck helpt je de juiste keuze maken: van warmtepomp en thuisbatterij tot boekhoudprogramma, kassasysteem en AI-tool. Acht gratis vergelijkingssites onder één dak.", "/", home_schema) + f"""
-<header class="hero"><div><h1 class="wm" aria-label="Matchcheck"><span class="blk"></span><div aria-hidden="true">{letters("Match")}</div><div aria-hidden="true">{letters("Check")}</div></h1>
-<a class="dn" href="#kies" aria-label="Naar beneden">↓</a><p class="sub">Acht vergelijkingssites die je eerlijk helpen kiezen</p></div></header>
-<h2 class="big" id="kies"><em class="tag">Waarom Matchcheck</em><span class="rev">Kies</span><span class="rev">wat écht</span><span class="rev">bij je</span><span class="rev">past</span></h2>
-<section class="wrap" id="themas"><div class="three">
-  <div class="rev"><em>01</em><h3>Jouw situatie eerst</h3><p>Onze keuzehulpen stellen een paar korte vragen over je huis, je bedrijf of je budget. Daarna zie je welke opties echt passen.</p></div>
-  <div class="rev"><em>02</em><h3>Feiten op een rij</h3><p>Prijzen, subsidies, functies en terugverdientijd naast elkaar. We houden ze actueel, zoals de ISDE-subsidie van 2027 en het einde van salderen.</p></div>
-  <div class="rev"><em>03</em><h3>Direct de volgende stap</h3><p>Weet je wat je wilt? Dan ga je direct naar de juiste productpagina of vraag je gratis offertes aan bij een vakman in de buurt.</p></div>
+<section class="hero mid" data-pos="plateau"><div class="wrap">
+<h1>Kies wat bij je past.</h1>
+<p class="intro">Acht vergelijkingssites die je eerlijk helpen kiezen. Gratis.</p>
+</div>
+<div class="plateau" id="plateau">{plateau()}</div>
+<div class="bij wrap">
+<button type="button" class="rond" id="terug" aria-label="Vorige"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button>
+<div id="bij"><div><strong>{_s[4]}</strong><p>{_s[5]}</p><a class="btn" href="{_s[1]}">Naar {_s[0]}</a></div></div>
+<button type="button" class="rond" id="verder" aria-label="Volgende"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
 </div></section>
-<h2 class="big sm" id="sites"><em class="tag">Onze sites</em><span class="rev">Vind jouw</span><span class="rev">match</span></h2>
-<div class="filters" role="group" aria-label="Toon sites over">{filters}</div>
-<div class="list" id="siteslijst">{rows}</div>
-<script>document.querySelector('.filters').addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){{x.setAttribute('aria-pressed',x===b?'true':'false')}});document.querySelectorAll('#siteslijst .row').forEach(function(r){{r.hidden=b.dataset.f!=='alles'&&r.dataset.g!==b.dataset.f}})}});</script>
-{PARTNER_HTML}
-{DAVE_HOME}
-<div class="cta"><a href="/adverteren-en-samenwerken/"><strong>Adverteer<br>met ons</strong>Gesponsorde artikelen, Official Partner en offerteaanvragen. →</a>
-<a href="/over-matchcheck/"><strong>Over<br>Matchcheck</strong>Wie erachter zit, hoe we vergelijken en waar we aan verdienen. →</a></div>
-<section class="wrap narrow"><h2 class="h">Veelgestelde vragen</h2>{faq_html(HOME_FAQ)}</section>
+
+<section class="vlak" id="sites" data-pos="siteslijst"><div class="wrap">
+<div class="mid"><h2>Wat wil je regelen?</h2>
+<div class="schakel" id="filter" role="group" aria-label="Toon sites over">{knoppen([t for _, t in FILTERS])}</div></div>
+<ul class="wensen" id="wensen">{WENSEN}</ul>
+</div></section>
+
+<section class="nacht" id="eerlijk"><div class="wrap">
+<div class="mid"><h2>Betalen koopt geen uitslag.</h2>
+<p class="intro">Kies welk merk ons betaalt en kijk wat er verschuift.</p>
+<div class="schakel" id="wie" role="group" aria-label="Welk merk betaalt?">{knoppen([f'<span class="lang">Merk </span>{m}' for m in "ABCD"] + ["Niemand"], 2)}</div></div>
+<div class="proef">
+<div><h3>In een overzicht</h3><p>Partners staan bovenaan, met een label.</p><ol id="lijst1">{PROEF1}</ol></div>
+<div><h3>In je keuzehulp</h3><p>Alleen je antwoorden tellen.</p><ol id="lijst2">{PROEF2}</ol></div>
+</div>
+<p class="gevolg mid" id="gevolg" role="status">Merk C krijgt een label en staat bovenaan in het overzicht. In je keuzehulp blijft het op de laatste plek.</p>
+<p class="mid"><a class="meer" href="/over-matchcheck/#verdienen">Zo verdienen we ons geld</a></p>
+</div></section>
+
+<section id="hoe" data-pos="stappen"><div class="wrap">
+<div class="mid"><h2>Van vraag naar keuze.</h2><p class="intro">Probeer het meteen, bijvoorbeeld voor een warmtepomp.</p></div>
+<div class="drie">
+<div><h3>Jouw situatie eerst.</h3><p>Een paar korte vragen over je huis, je bedrijf of je budget.</p>
+<div class="onder"><strong>In wat voor huis woon je?</strong><a class="optie" href="https://warmtepompenmatch.nl/warmtepomp-keuzehulp/?woning=tussen">Tussenwoning</a><a class="optie" href="https://warmtepompenmatch.nl/warmtepomp-keuzehulp/?woning=hoek">Hoekwoning</a><a class="optie" href="https://warmtepompenmatch.nl/warmtepomp-keuzehulp/?woning=vrijstaand">Vrijstaand</a></div></div>
+<div><h3>Feiten op een rij.</h3><p>Prijzen, subsidies en functies naast elkaar. We houden ze actueel.</p>
+<div class="onder"><a class="feit" href="https://warmtepompenmatch.nl/hybride-warmtepomp-kosten/"><span>Hybride</span><b>€&nbsp;6.200</b><small>gemiddeld, €&nbsp;4.075 na subsidie</small></a><a class="feit" href="https://warmtepompenmatch.nl/warmtepomp-kosten/"><span>All-electric</span><b>€&nbsp;12.000</b><small>gemiddeld, €&nbsp;8.975 na subsidie</small></a></div></div>
+<div class="stap3"><h3>De volgende stap.</h3><p>Naar de juiste productpagina, of gratis offertes van een vakman in de buurt.</p>
+{ding("pomp", "380px")}<a class="btn" href="https://warmtepompenmatch.nl/offerte/">Ontvang offerte</a></div>
+</div>
+</div></section>
+
+<section class="vlak maken mid" id="maken" data-pos="toolmatch"><div class="wrap">
+<h2>Of laat het maken.</h2>
+<p class="intro">ToolMatch bouwt je website of een tool op maat. Je ziet eerst gratis een voorbeeld.</p>
+<div class="acties"><a class="btn" href="https://toolmatch.nl/">Bekijk ToolMatch</a><span>Website vanaf €&nbsp;49 per maand</span></div>
+</div><img src="/img/3d/web-1600.webp" srcset="/img/3d/web-1600.webp 1600w" sizes="min(1180px, 128vw)" width="1600" height="1100" alt="Laptop met een nieuwe website voor een winkel" loading="lazy" decoding="async"></section>
+
+<section id="partners" data-pos="partners"><div class="wrap">
+<div class="mid"><h2>Merken die met ons matchen.</h2>
+<p class="intro">Ze betalen ons een vergoeding. Op onze sites herken je ze aan hetzelfde label.</p></div>
+<ul class="merken" tabindex="0" aria-label="Partners">{PARTNER_HTML}</ul>
+<p class="mid grijs">We vergelijken ook merken die niets betalen.</p>
+</div></section>
+
+<section class="vlak" id="adverteren" data-pos="adverteren"><div class="wrap advert">
+<div><h2>Sta waar mensen kiezen.</h2>
+<p class="intro">Kom in beeld bij wie nu een warmtepomp, boekhoudprogramma of simrig zoekt.</p>
+<div class="schakel" id="plek" role="group" aria-label="Soort advertentie">{knoppen([p[0] for p in PLEKKEN])}</div>
+<div class="plekken" id="plekken">{PLEKPANELEN}</div>
+<div class="acties"><a class="btn" id="plekknop" href="/adverteren-en-samenwerken/?pakket=partner#bestellen">Vraag deze plek aan</a><a class="meer" href="/adverteren-en-samenwerken/">Bekijk alles over adverteren</a></div></div>
+<div class="beeld" id="beeld"><div>{VB_PARTNER}</div><div class="uit">{VB_ARTIKEL}</div></div>
+</div></section>
+
+<section id="dave"><div class="wrap dave">{DAVE_FOTO}
+<div><h2>Hoi, ik ben Dave.</h2>
+<p>Matchcheck is mijn bedrijf. Ik maak en onderhoud alle sites die je hier ziet, en ik ben ook degene die je mail beantwoordt.</p>
+<p>Ik hou van kort en duidelijk. Een vergelijking moet je in een paar minuten verder helpen, ook op je telefoon.</p>
+<div class="acties"><a class="btn" href="/over-matchcheck/">Lees hoe ik werk</a>{'<a class="meer" href="/contact/">Stel me een vraag</a>' if CONTACT_LIVE else ""}</div></div>
+</div></section>
+
+<section class="vlak"><div class="wrap lees"><h2>Goed om te weten.</h2>{faq_html(HOME_FAQ)}</div></section>
+<script src="/js/home.js?v=1" defer></script>
 """ + foot()
 write("/", home)
 
@@ -181,9 +277,8 @@ ADV_FAQ = [
  ("Werken jullie via affiliatenetwerken?", "Ja, we zijn aangesloten bij onder meer Daisycon, Awin, TradeTracker en Impact. Heb je daar al een programma, dan kunnen we snel starten."),
  ("Hoe snel staat een samenwerking live?", "Een gesponsord artikel staat meestal binnen een week online. Een partnerplaatsing of affiliatelink vaak binnen een paar dagen na goedkeuring."),
 ]
-# Pakketprijs voor 3 sites (keuze Dave 27-12: € 695). Bedrag invullen = kaart, formulierkeuze en FAQ gaan mee; None = niet tonen.
-STAFFEL = 695
-STAFFEL_KAART = f'''<div class="card pk"><h3>Official Partner op 3 sites</h3><p class="pr"><strong>€ {STAFFEL}</strong> per jaar</p><ul><li>Alles van Official Partner, op drie sites naar keuze</li><li>€ {3 * 295 - STAFFEL} voordeel ten opzichte van drie losse plekken</li><li>Handig als je product op meer sites past, zoals WarmtepompenMatch en VerduurzaamMatch</li></ul><a class="btn" href="#bestellen" data-pakket="drie">Kies 3 sites →</a></div>''' if STAFFEL else ""
+# STAFFEL staat bij de home hierboven.
+STAFFEL_KAART = f'''<div class="card pk"><h3>Official Partner op 3 sites</h3><p class="pr"><strong>€&nbsp;{STAFFEL}</strong> per jaar</p><ul><li>Alles van Official Partner, op drie sites naar keuze</li><li>€ {3 * 295 - STAFFEL} voordeel ten opzichte van drie losse plekken</li><li>Handig als je product op meer sites past, zoals WarmtepompenMatch en VerduurzaamMatch</li></ul><a class="btn" href="#bestellen" data-pakket="drie">Kies 3 sites</a></div>''' if STAFFEL else ""
 STAFFEL_OPTIE = f'<option data-p="drie" value="Bestelling: Official Partner op 3 sites (€ {STAFFEL} per jaar)">Official Partner op 3 sites (€ {STAFFEL})</option>' if STAFFEL else ""
 if STAFFEL: ADV_FAQ.insert(3, ("Krijg ik korting op meerdere sites?", f"Ja. Official Partner op drie sites kost samen € {STAFFEL} per jaar, in plaats van € {3 * 295}. Je kiest zelf welke drie."))
 SITE_OPTIES = "".join(f"<option>{sn}</option>" for k, v in SITES.items() if k != "maken" for sn, _, _ in v[4]) + "<option>Goodfellas Simracing</option>"
@@ -191,67 +286,64 @@ adv_schema = {"@context": "https://schema.org", "@graph": [ORG,
    {"@type": "Service", "name": "Adverteren en samenwerken op de Matchcheck-sites", "provider": {"@id": BASE + "/#org"}, "areaServed": "NL",
     "serviceType": "Online adverteren, gesponsorde artikelen en leadgeneratie"}, faq_schema(ADV_FAQ)]}
 adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaatsen op negen sites: € 295 per gesponsord artikel, 12 maanden online. Of word Official Partner. Bereik kopers die al kiezen.", "/adverteren-en-samenwerken/", adv_schema) + f"""
-<div class="page-hero"><div class="wrap narrow">
-  <span class="tag">Voor bedrijven</span>
-  <h1>Advertorial plaatsen en adverteren</h1>
-  <p class="lead">Kom in beeld bij mensen die nu een warmtepomp, thuisbatterij, boekhoudprogramma of simrig kiezen. Met een advertorial of als Official Partner, op negen sites met één aanspreekpunt.</p>
-  <a class="btn" href="#prijzen">Bekijk de prijzen →</a> <a class="btn rand" href="#voorbeelden">Bekijk voorbeelden</a>
-</div></div>
-<section id="prijzen"><div class="wrap">
-  <div class="head"><h2>Vaste prijzen</h2><p>Een plek op één site kost altijd € 295 voor 12 maanden. Je kiest zelf: een artikel over je product, of bovenaan in de overzichten als Official Partner. Bedragen zijn exclusief btw.</p></div>
-  <div class="grid3">
-    <div class="card pk"><h3>Advertorial (gesponsord artikel)</h3><p class="pr"><strong>€ 295</strong> voor 12 maanden</p><ul><li>Een artikel over jouw product op de site die past</li><li>Wij redigeren je tekst in goed Nederlands</li><li>Met 1 link naar je productpagina en het label gesponsord</li><li>Je betaalt één keer</li></ul><a class="btn" href="#bestellen" data-pakket="artikel">Kies advertorial →</a></div>
-    <div class="card pk"><h3>Official Partner</h3><p class="pr"><strong>€ 295</strong> per jaar</p><ul><li>Bovenaan in de productoverzichten van één site</li><li>Met het label Official Partner</li><li>Je logo op de knop en een directe link naar je productpagina</li><li>De uitslag van de keuzehulp blijft eerlijk</li></ul><a class="btn" href="#bestellen" data-pakket="partner">Kies Official Partner →</a></div>
+<div class="paginakop"><div class="wrap">
+  <h1>Advertorial plaatsen en adverteren.</h1>
+  <p class="intro">Kom in beeld bij mensen die nu een warmtepomp, thuisbatterij, boekhoudprogramma of simrig kiezen. Met een advertorial of als Official Partner, op negen sites met één aanspreekpunt.</p>
+  <div class="acties"><a class="btn" href="#prijzen">Bekijk de prijzen</a><a class="meer" href="#voorbeelden">Bekijk voorbeelden</a></div>
+</div><div class="stoet" aria-hidden="true">{"".join(ding(b, "(min-width:900px) 380px, 44vw", lui=False) for b in ("huis", "boek", "pomp", "kassa", "stuur"))}</div></div>
+<section class="vlak" id="prijzen"><div class="wrap">
+  <div class="mid"><h2>Vaste prijzen.</h2><p class="intro">Een plek op één site kost altijd € 295 voor 12 maanden. Je kiest zelf: een artikel over je product, of bovenaan in de overzichten als Official Partner.</p></div>
+  <div class="kaarten">
+    <div class="card pk"><h3>Advertorial (gesponsord artikel)</h3><p class="pr"><strong>€&nbsp;295</strong> voor 12 maanden</p><ul><li>Een artikel over jouw product op de site die past</li><li>Wij redigeren je tekst in goed Nederlands</li><li>Met 1 link naar je productpagina en het label gesponsord</li><li>Je betaalt één keer</li></ul><a class="btn" href="#bestellen" data-pakket="artikel">Kies advertorial</a></div>
+    <div class="card pk"><h3>Official Partner</h3><p class="pr"><strong>€&nbsp;295</strong> per jaar</p><ul><li>Bovenaan in de productoverzichten van één site</li><li>Met het label Official Partner</li><li>Je logo op de knop en een directe link naar je productpagina</li><li>De uitslag van de keuzehulp blijft eerlijk</li></ul><a class="btn" href="#bestellen" data-pakket="partner">Kies Official Partner</a></div>
     {STAFFEL_KAART}
   </div>
+  <p class="mid grijs">Bedragen zijn exclusief btw.</p>
 </div></section>
-<section><div class="wrap narrow prose">
-  <h2>Waarom adverteren op een vergelijkingssite?</h2>
+<section><div class="wrap rijen">
+  <div class="lees"><h2>Waarom adverteren op een vergelijkingssite?</h2><div class="prose">
   <p>Wie een vergelijkingssite bezoekt, heeft al besloten dat er iets moet gebeuren. De cv-ketel is aan vervanging toe, de salderingsregeling stopt of de oude boekhouding kost te veel tijd. Die bezoeker zoekt nog maar één ding: welke oplossing past.</p>
-  <p>Daarom werkt adverteren op onze sites anders dan een banner op een nieuwssite. Je bereikt een kleine maar zeer gerichte groep, die klaar is om een offerte aan te vragen of te kopen.</p>
-  <h2>Voor wie is het geschikt?</h2>
-  <ul>
+  <p>Daarom werkt adverteren op onze sites anders dan een banner op een nieuwssite. Je bereikt een kleine maar zeer gerichte groep, die klaar is om een offerte aan te vragen of te kopen.</p></div></div>
+  <div class="lees"><h2>Voor wie is het geschikt?</h2><div class="prose"><ul>
     <li><strong>Fabrikanten en merken</strong> van warmtepompen, thuisbatterijen, zonnepanelen en isolatiemateriaal.</li>
     <li><strong>Installateurs en vakbedrijven</strong> die meer aanvragen uit hun regio willen.</li>
     <li><strong>Energieleveranciers</strong> met dynamische of groene contracten.</li>
     <li><strong>Softwareleveranciers</strong> van boekhoud-, kassa-, webshop- en AI-software voor ondernemers.</li>
     <li><strong>Simracingmerken en webshops</strong> die Nederlandse en Europese simracers willen bereiken.</li>
-  </ul>
+  </ul></div></div>
 </div></section>
-<section id="voorbeelden"><div class="wrap">
-  <div class="head"><h2>Zo ziet het eruit</h2><p>Twee voorbeelden die nu op onze sites staan.</p></div>
+<section class="vlak" id="voorbeelden"><div class="wrap">
+  <div class="mid"><h2>Zo ziet het eruit.</h2><p class="intro">Twee voorbeelden die nu op onze sites staan.</p></div>
   <div class="vb">
-    <figure><a href="https://shopmatch.nl/platformen/"><img src="/img/voorbeeld-official-partner.webp" width="1200" height="1021" loading="lazy" decoding="async" alt="Wix met het label Official Partner in het platformoverzicht van ShopMatch"></a><figcaption><strong>Official Partner</strong>Wix in het overzicht van ShopMatch: label naast de naam en een knop met logo.</figcaption></figure>
-    <figure><a href="https://warmtepompenmatch.nl/blog/dewarmte-warmtepomp-geluid/"><img src="/img/voorbeeld-gesponsord-artikel.webp" width="1200" height="886" loading="lazy" decoding="async" alt="Gesponsord artikel over het geluid van de warmtepomp van DeWarmte op WarmtepompenMatch"></a><figcaption><strong>Gesponsord artikel</strong>DeWarmte op WarmtepompenMatch: het artikel beantwoordt één vraag, met het label onder de titel.</figcaption></figure>
+    <figure><div class="beeld">{VB_PARTNER}</div><figcaption><h3>Official Partner</h3>Wix in het overzicht van ShopMatch: label naast de naam en een knop met logo.</figcaption></figure>
+    <figure><div class="beeld">{VB_ARTIKEL}</div><figcaption><h3>Gesponsord artikel</h3>DeWarmte op WarmtepompenMatch: het artikel beantwoordt één vraag, met het label onder de titel.</figcaption></figure>
   </div>
 </div></section>
-<section id="cijfers"><div class="wrap narrow"><div class="cta-band" style="margin-top:0"><h2>Al onze sites bij elkaar</h2>
+<section class="nacht mid" id="cijfers"><div class="wrap"><h2>Al onze sites bij elkaar.</h2>
   <div class="tel"><p><strong>{CIJFERS["bezoeken"]}+</strong> bezoeken uit Google</p><p><strong>{CIJFERS["getoond"]}+</strong> keer getoond in Google</p></div>
-  <p>Geteld van {CIJFERS["van"]} t/m {CIJFERS["tot"]} op onze acht vergelijkingssites en <a href="https://www.goodfellassimracing.nl/">Goodfellas Simracing</a> samen. Goodfellas Simracing en WarmtepompenMatch krijgen het meeste bezoek. De cijfers van de site die jij kiest, krijg je vóór je betaalt.</p><a class="btn" href="#bestellen" data-pakket="cijfers">Cijfers per site aanvragen</a></div></div></section>
+  <p class="smal">Geteld van {CIJFERS["van"]} t/m {CIJFERS["tot"]} op onze acht vergelijkingssites en <a href="https://www.goodfellassimracing.nl/">Goodfellas Simracing</a> samen. Goodfellas Simracing en WarmtepompenMatch krijgen het meeste bezoek. De cijfers van de site die jij kiest, krijg je vóór je betaalt.</p>
+  <div class="acties"><a class="btn licht" href="#bestellen" data-pakket="cijfers">Cijfers per site aanvragen</a></div></div></section>
 <section><div class="wrap">
-  <div class="head"><h2>Vier manieren om samen te werken</h2><p>Kies wat bij je doel past, of combineer ze.</p></div>
-  <div class="grid3">
-    <div class="card"><div class="num">1</div><h3>Gesponsord artikel</h3><p>Een inhoudelijk artikel over jouw product of dienst op de site die past, een jaar lang online en vindbaar in Google.</p></div>
-    <div class="card"><div class="num">2</div><h3>Official Partner</h3><p>Je staat bovenaan in de productoverzichten met een directe link naar de juiste productpagina. Zo kom je in beeld bij bezoekers die al aan het vergelijken zijn.</p></div>
-    <div class="card"><div class="num">3</div><h3>Offerteaanvragen</h3><p>Installateurs en vakbedrijven ontvangen aanvragen van huiseigenaren uit hun regio, voor warmtepompen, isolatie, zonnepanelen en thuisbatterijen.</p></div>
-    <div class="card"><div class="num">4</div><h3>Affiliate</h3><p>Je betaalt per verkoop of aanvraag via je eigen affiliateprogramma. We werken met Daisycon, Awin, TradeTracker, Impact en directe programma's.</p></div>
+  <div class="mid"><h2>Vier manieren om samen te werken.</h2><p class="intro">Kies wat bij je doel past, of combineer ze.</p></div>
+  <div class="tegels">
+    <div><h3>Gesponsord artikel</h3><p>Een inhoudelijk artikel over jouw product of dienst op de site die past, een jaar lang online en vindbaar in Google.</p></div>
+    <div><h3>Official Partner</h3><p>Je staat bovenaan in de productoverzichten met een directe link naar de juiste productpagina. Zo kom je in beeld bij bezoekers die al aan het vergelijken zijn.</p></div>
+    <div><h3>Offerteaanvragen</h3><p>Installateurs en vakbedrijven ontvangen aanvragen van huiseigenaren uit hun regio, voor warmtepompen, isolatie, zonnepanelen en thuisbatterijen.</p></div>
+    <div><h3>Affiliate</h3><p>Je betaalt per verkoop of aanvraag via je eigen affiliateprogramma. We werken met Daisycon, Awin, TradeTracker, Impact en directe programma's.</p></div>
   </div>
 </div></section>
-<section><div class="wrap narrow prose">
-  <h2>Wat is een advertorial?</h2>
-  <p>Een advertorial is een betaald artikel in de vorm van een redactioneel stuk, duidelijk herkenbaar als reclame. Lezers krijgen nuttige informatie over je product, en jij een vindbaar artikel met een link naar je productpagina. Lees meer in <a href="/blog/wat-is-een-advertorial/">wat is een advertorial: betekenis, voorbeeld en kosten</a>.</p>
-  <h2>Hoe gaat het in zijn werk?</h2>
-  <ul>
+<section class="vlak"><div class="wrap rijen">
+  <div class="lees"><h2>Wat is een advertorial?</h2><div class="prose"><p>Een advertorial is een betaald artikel in de vorm van een redactioneel stuk, duidelijk herkenbaar als reclame. Lezers krijgen nuttige informatie over je product, en jij een vindbaar artikel met een link naar je productpagina. Lees meer in <a href="/blog/wat-is-een-advertorial/">wat is een advertorial: betekenis, voorbeeld en kosten</a>.</p></div></div>
+  <div class="lees"><h2>Hoe gaat het in zijn werk?</h2><div class="prose"><ol>
     <li>Je bestelt via het formulier hieronder, of mailt naar partners@matchcheck.nl als je iets op maat wilt.</li>
     <li>Je krijgt uiterlijk de volgende werkdag een factuur met betaallink.</li>
     <li>Wij maken de plaatsing of redigeren je artikel. Jij keurt het goed voordat het live gaat.</li>
     <li>Na tekst en betaling staat het binnen 5 werkdagen online.</li>
-  </ul>
-  <h2>Veelgestelde vragen</h2>
-  {faq_html(ADV_FAQ)}
+  </ol></div></div>
+  <div class="lees"><h2>Veelgestelde vragen</h2>{faq_html(ADV_FAQ)}</div>
 </div></section>
 <section id="bestellen"><div class="wrap narrow">
-  <div class="head"><h2>Bestellen of cijfers aanvragen</h2><p>Vul in wat je zoekt. Uiterlijk de volgende werkdag heb je antwoord.</p></div>
+  <div class="mid"><h2>Bestellen of cijfers aanvragen.</h2><p class="intro">Vul in wat je zoekt. Uiterlijk de volgende werkdag heb je antwoord.</p></div>
   <form class="form" id="pform" novalidate>
     <div class="f2">
       <div class="f"><label for="p-pakket">Wat wil je?</label><select id="p-pakket" name="branche"><option data-p="artikel" value="Bestelling: gesponsord artikel (€ 295)">Gesponsord artikel (€ 295)</option><option data-p="partner" value="Bestelling: Official Partner (€ 295 per jaar)">Official Partner (€ 295 per jaar)</option>{STAFFEL_OPTIE}<option data-p="allebei" value="Bestelling: allebei (€ 590)">Allebei (€ 590)</option><option data-p="cijfers" value="Bezoekerscijfers aangevraagd">Eerst de cijfers ontvangen (gratis)</option></select></div>
@@ -263,15 +355,15 @@ adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaat
     <div class="f"><label for="p-taak">Welk product of welke link? *</label><textarea id="p-taak" name="taak" required rows="4" maxlength="2800" placeholder="Bijvoorbeeld: onze webshopsoftware, met een link naar de prijspagina. Kies je 3 sites? Noem ze hier. Bestel je meteen? Zet hier dan ook je adres en btw-nummer voor de factuur."></textarea></div>
     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
     <div class="f chk"><input id="p-ok" type="checkbox" required><label for="p-ok">Akkoord met de <a href="/privacy/">privacyverklaring</a></label></div>
-    <button class="btn" type="submit">Bestel en ontvang factuur →</button>
+    <button class="btn" type="submit">Bestel en ontvang factuur</button>
     <p class="msg" id="pmsg" role="status"></p>
   </form>
 </div></section>
 <script>
 (function(){{var f=document.getElementById('pform'),m=document.getElementById('pmsg'),k=document.getElementById('p-pakket'),b=f.querySelector('button');
 function cijfers(){{return k.options[k.selectedIndex].dataset.p==='cijfers'}}
-function knop(){{b.textContent=cijfers()?'Vraag de cijfers aan →':'Bestel en ontvang factuur →';if(k.options[k.selectedIndex].dataset.p==='drie')f.elements.site.value='Meerdere sites'}}
-k.addEventListener('change',knop);knop();
+function knop(){{b.textContent=cijfers()?'Vraag de cijfers aan':'Bestel en ontvang factuur';if(k.options[k.selectedIndex].dataset.p==='drie')f.elements.site.value='Meerdere sites'}}
+k.addEventListener('change',knop);try{{var v=k.querySelector('[data-p="'+(new URLSearchParams(location.search).get('pakket')||'').replace(/[^a-z]/g,'')+'"]');if(v)v.selected=true}}catch(e){{}}knop();
 document.querySelectorAll('a[data-pakket]').forEach(function(a){{a.addEventListener('click',function(){{var o=k.querySelector('[data-p="'+a.dataset.pakket+'"]');if(o){{o.selected=true;knop()}}}})}});
 f.addEventListener('submit',function(e){{e.preventDefault();
 if(!f.checkValidity()){{m.className='msg err';m.textContent='Vul naam, e-mail, bedrijf en product in en vink de privacyverklaring aan.';return}}
@@ -294,35 +386,38 @@ OVER_FAQ = [
 ]
 over_schema = {"@context": "https://schema.org", "@graph": [ORG, faq_schema(OVER_FAQ), {"@type": "AboutPage", "name": "Over Matchcheck", "url": BASE + "/over-matchcheck/", "about": {"@id": BASE + "/#org"}}]}
 over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchcheck is het Nederlandse bedrijf achter acht vergelijkingssites. Lees wie erachter zit, hoe we vergelijken en hoe we geld verdienen.", "/over-matchcheck/", over_schema) + f"""
-<div class="page-hero"><div class="wrap narrow">
-  <span class="tag">Over ons</span>
-  <h1>Over Matchcheck</h1>
-  <p class="lead">Wij maken lastige keuzes simpel. Met eerlijke vergelijkingen, actuele cijfers en keuzehulpen die rekening houden met jouw situatie.</p>
-  <a class="btn" href="/#sites">Bekijk onze sites →</a>
+<div class="paginakop"><div class="wrap">
+  <h1>Over Matchcheck.</h1>
+  <p class="intro">Wij maken lastige keuzes simpel. Met eerlijke vergelijkingen, actuele cijfers en keuzehulpen die rekening houden met jouw situatie.</p>
+  <div class="acties"><a class="btn" href="/#sites">Bekijk onze sites</a><a class="meer" href="#methode">Zo vergelijken we</a></div>
 </div></div>
-<section class="wrap dave" id="dave"><div class="dave-foto">{DAVE_FOTO}</div><div>
-  <h2 class="h">Hoi, ik ben Dave</h2>
+<section class="kort" id="dave"><div class="wrap dave">{DAVE_FOTO}<div>
+  <h2>Hoi, ik ben Dave.</h2>
   <p>Matchcheck is mijn bedrijf. Ik maak en onderhoud alle sites die je hier ziet, van warmtepompen tot simracen. Stuur je een bericht, dan krijg je antwoord van mij.</p>
   <p>Ik hou van kort en duidelijk. Een vergelijking moet je in een paar minuten verder helpen, ook op je telefoon. Vermeldt een aanbieder iets niet, dan zet ik dat er gewoon bij.</p>
   <p>En ik ben eerlijk over geld. Een partner die betaalt, krijgt een label. Een betere uitslag krijgt hij nooit.</p>
   <p>In mijn vrije tijd zit ik graag in de racesimulator. Daar heb ik dus ook een site over.</p>
-</div></section>
-<section><div class="wrap narrow prose">
-  <h2>Wat is Matchcheck?</h2>
+</div></div></section>
+<section class="vlak"><div class="wrap rijen">
+  <div class="lees"><h2>Wat is Matchcheck?</h2><div class="prose">
   <p>Matchcheck is een Nederlands bedrijf. We bouwen en onderhouden acht vergelijkingssites: van een warmtepomp of thuisbatterij tot een boekhoudprogramma, kassasysteem of simracingrig. Daarnaast maken we met ToolMatch websites en tools op maat voor bedrijven.</p>
-  <h2>Waarom we dit doen</h2>
+  </div></div>
+  <div class="lees"><h2>Waarom we dit doen</h2><div class="prose">
   <p>Wie een warmtepomp, een kassasysteem of een boekhoudpakket zoekt, verdrinkt in aanbiedingen, kortingen en verkooppraatjes. Wij zetten de feiten op een rij: wat kost het, wat levert het op, welke subsidie krijg je en wat past bij jouw huis of bedrijf. Zo kies je met vertrouwen.</p>
-  <h2 id="methode">Hoe we vergelijken</h2>
+  </div></div>
+  <div class="lees" id="methode"><h2>Hoe we vergelijken</h2><div class="prose">
   <ul>
     <li><strong>Prijzen komen van de bron.</strong> We halen prijzen en functies van de site van de aanbieder zelf en subsidies van de overheid, zoals RVO. Noemt een aanbieder iets niet, dan staat er "niet vermeld".</li>
     <li><strong>De keuzehulp volgt vaste regels.</strong> Je antwoorden leggen we naast de gegevens van elk product. Eerst telt wat bij jouw situatie past. Welke merken ons betalen, speelt daarin geen rol.</li>
     <li><strong>We houden het bij.</strong> Elke week controleren we alle sites op fouten en kapotte links. Verandert er een prijs, subsidie of regel, dan passen we de pagina aan. De laatste controle van alle prijzen was in december 2026.</li>
   </ul>
   <p>We vergelijken op papier en testen producten niet zelf. Daarom vind je bij ons geen sterren of verzonnen reviews. Zie je een fout? <a href="/contact/">Laat het weten</a>, dan zetten we het recht.</p>
-  <h2>Hoe we geld verdienen</h2>
+  </div></div>
+  <div class="lees" id="verdienen"><h2>Hoe we geld verdienen</h2><div class="prose">
   <p>Onze sites zijn gratis. We verdienen een vergoeding als je via een link iets koopt of een offerte aanvraagt, en via gesponsorde artikelen. Daar betaal jij niets extra voor.</p>
   <p>Een vergoeding koopt nooit een betere uitslag. Partners die betalen staan herkenbaar met het label Official Partner in de overzichten, maar de uitkomst van een keuzehulp hangt alleen af van jouw antwoorden.</p>
-  <h2>Bedrijfsgegevens</h2>
+  </div></div>
+  <div class="lees"><h2>Bedrijfsgegevens</h2><div class="prose">
   <dl class="facts">
     <dt>Bedrijf</dt><dd>Matchcheck</dd>
     <dt>Vestiging</dt><dd>Nederland</dd>
@@ -330,12 +425,12 @@ over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchc
     <dt>Samenwerken</dt><dd><a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a></dd>
   </dl>
   CONTACTZIN
-  <h2>Veelgestelde vragen</h2>
-  {faq_html(OVER_FAQ)}
-  <div class="cta-band"><h2>Samenwerken met Matchcheck?</h2><a class="btn" href="/adverteren-en-samenwerken/">Bekijk de mogelijkheden →</a></div>
+  </div></div>
+  <div class="lees"><h2>Veelgestelde vragen</h2>{faq_html(OVER_FAQ)}</div>
 </div></section>
+<section class="mid" data-pos="cta"><div class="wrap"><h2>Samenwerken met Matchcheck?</h2><p class="intro">Een gesponsord artikel, Official Partner of offerteaanvragen.</p><div class="acties"><a class="btn" href="/adverteren-en-samenwerken/">Bekijk de mogelijkheden</a></div></div></section>
 """ + foot()
-over = over.replace("  CONTACTZIN\n", '  <p style="margin-top:16px">Een vraag? <a href="/contact/">Stuur ons een bericht via het contactformulier</a>.</p>\n' if CONTACT_LIVE else "")
+over = over.replace("  CONTACTZIN\n", '  <p>Een vraag? <a href="/contact/">Stuur ons een bericht via het contactformulier</a>.</p>\n' if CONTACT_LIVE else "")
 write("/over-matchcheck/", over)
 
 # ---------- blog (onderwerpen op zoekvolume, regel Dave 21-12-2026) ----------
@@ -396,21 +491,21 @@ def blog_pagina(b):
         {"@type": "ListItem", "position": 2, "name": "Blog", "item": BASE + "/blog/"},
         {"@type": "ListItem", "position": 3, "name": b["h1"], "item": url}]}]}
     html = head(b["title"], b["desc"], b["pad"], schema, "article") + f"""
-<div class="page-hero"><div class="wrap narrow">
-  <span class="tag"><a href="/blog/" style="color:inherit">Blog</a></span>
-  <h1 class="bh">{b["h1"]}</h1>
-  <p class="lead">{b["antwoord"]}</p>
-  <p class="byline">Door {b["auteur"]} · bijgewerkt <time datetime="{b["datum"]}">{b["datum_nl"]}</time></p>
-  <a class="btn" href="/adverteren-en-samenwerken/#bestellen">Advertorial plaatsen vanaf € 295 →</a>
+<article>
+<div class="paginakop smalkop"><div class="wrap narrow">
+  <p class="kruimel"><a href="/blog/">Blog</a></p>
+  <h1>{b["h1"]}</h1>
+  <p class="intro">{b["antwoord"]}</p>
+  <p class="byline">Door {b["auteur"]}, bijgewerkt <time datetime="{b["datum"]}">{b["datum_nl"]}</time></p>
+  <div class="acties"><a class="btn" href="/adverteren-en-samenwerken/#bestellen">Advertorial plaatsen vanaf € 295</a></div>
 </div></div>
-<section><div class="wrap narrow prose">
+<section class="kort"><div class="wrap narrow prose">
 {b["body"]}
-  <h2>Veelgestelde vragen</h2>
-  {faq_html(b["faq"])}
-  <h2>Meer lezen</h2>
-  <ul><li><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken: prijzen en bestellen</a></li><li><a href="/over-matchcheck/">Over Matchcheck en hoe we geld verdienen</a></li><li><a href="/#sites">Onze acht vergelijkingssites</a></li></ul>
-  <div class="cta-band"><h2>Een advertorial plaatsen?</h2><a class="btn" href="/adverteren-en-samenwerken/#bestellen">Bestel direct →</a></div>
+</div></section></article>
+<section class="vlak"><div class="wrap rijen"><div class="lees"><h2>Veelgestelde vragen</h2>{faq_html(b["faq"])}</div>
+  <div class="lees"><h2>Meer lezen</h2><ul class="lijst"><li><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken: prijzen en bestellen</a></li><li><a href="/over-matchcheck/">Over Matchcheck en hoe we geld verdienen</a></li><li><a href="/#sites">Onze acht vergelijkingssites</a></li></ul></div>
 </div></section>
+<section class="mid" data-pos="cta"><div class="wrap"><h2>Een advertorial plaatsen?</h2><p class="intro">€ 295 voor 12 maanden, exclusief btw.</p><div class="acties"><a class="btn" href="/adverteren-en-samenwerken/?pakket=artikel#bestellen">Bestel direct</a></div></div></section>
 """ + foot()
     write(b["pad"], html)
 
@@ -420,20 +515,19 @@ for _b in BLOGS:
 blog_schema = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "Blog", "name": "Blog Matchcheck", "url": BASE + "/blog/",
   "blogPost": [{"@type": "BlogPosting", "headline": b["h1"], "url": BASE + b["pad"], "datePublished": b["datum"]} for b in BLOGS]}]}
 blog_idx = head("Blog over adverteren en vergelijken | Matchcheck", "Artikelen van Matchcheck over adverteren, advertorials en vergelijken: helder uitgelegd voor bedrijven die online gevonden en gekozen willen worden.", "/blog/", blog_schema) + """
-<div class="page-hero"><div class="wrap narrow">
-  <span class="tag">Blog</span>
-  <h1>Blog</h1>
-  <p class="lead">Uitleg over adverteren, advertorials en vergelijken, voor bedrijven die gevonden en gekozen willen worden.</p>
+<div class="paginakop"><div class="wrap">
+  <h1>Blog.</h1>
+  <p class="intro">Uitleg over adverteren, advertorials en vergelijken, voor bedrijven die gevonden en gekozen willen worden.</p>
 </div></div>
-<section><div class="wrap narrow prose"><ul>""" + "".join(f'<li><a href="{b["pad"]}"><strong>{b["h1"]}</strong></a><br>{b["kort"]}</li>' for b in BLOGS) + """</ul></div></section>
+<section class="vlak"><div class="wrap narrow"><ul class="wensen blogs">""" + "".join(f'<li><a href="{b["pad"]}">{ding("ai", "116px")}<div><strong>{b["h1"]}</strong><span>{b["kort"]}</span></div></a></li>' for b in BLOGS) + """</ul></div></section>
 """ + foot()
 write("/blog/", blog_idx)
 
 # ---------- contact ----------
 OPTS = "<option>Algemene vraag</option><option>Adverteren of samenwerken</option>" + "".join(f"<option>{sn}</option>" for v in SITES.values() for sn,_,_ in v[4]) + "<option>Iets anders</option>"
 con = head("Contact | Matchcheck", "Een vraag over Matchcheck of een van onze sites? Stuur een bericht via het contactformulier. Je krijgt binnen twee werkdagen antwoord.", "/contact/", {"@context": "https://schema.org", "@graph": [ORG, {"@type": "ContactPage", "name": "Contact Matchcheck", "url": BASE + "/contact/"}]}) + f"""
-<div class="page-hero"><div class="wrap narrow"><h1>Contact</h1><p class="lead">Stel je vraag. Je krijgt binnen twee werkdagen antwoord.</p></div></div>
-<section><div class="wrap narrow">
+<div class="paginakop metding"><div class="wrap"><h1>Stel je vraag.</h1><p class="intro">Je krijgt binnen twee werkdagen antwoord van Dave.</p></div>{ding("ai", "340px", lui=False)}</div>
+<section class="vlak"><div class="wrap narrow">
   <form class="form" id="cform" novalidate>
     <div class="f2">
       <div class="f"><label for="naam">Naam *</label><input id="naam" name="naam" required autocomplete="name" maxlength="120"></div>
@@ -444,7 +538,7 @@ con = head("Contact | Matchcheck", "Een vraag over Matchcheck of een van onze si
     <div class="f"><label for="taak">Je bericht *</label><textarea id="taak" name="taak" required rows="6" maxlength="3000"></textarea></div>
     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
     <div class="f chk"><input id="ok" type="checkbox" required><label for="ok">Akkoord met de <a href="/privacy/">privacyverklaring</a></label></div>
-    <button class="btn" type="submit">Verstuur bericht →</button>
+    <button class="btn" type="submit">Verstuur bericht</button>
     <p class="msg" id="cmsg" role="status"></p>
   </form>
 </div></section>
@@ -466,8 +560,8 @@ PRIVFORM = """  <h2>Als je het contactformulier invult</h2>
 """
 # ---------- privacy ----------
 priv = head("Privacy | Matchcheck", "Privacyverklaring van matchcheck.nl: statistiekcookies alleen na jouw toestemming, en we gebruiken je gegevens alleen om je vraag te beantwoorden.", "/privacy/", {"@context": "https://schema.org", "@graph": [ORG]}) + """
-<div class="page-hero"><div class="wrap narrow"><h1>Privacy</h1><p class="lead">Kort en duidelijk: meetcookies plaatsen we alleen als jij dat goed vindt.</p></div></div>
-<section><div class="wrap narrow prose">
+<div class="paginakop smalkop"><div class="wrap narrow"><h1>Privacy.</h1><p class="intro">Kort en duidelijk: meetcookies plaatsen we alleen als jij dat goed vindt.</p></div></div>
+<section class="kort"><div class="wrap narrow prose">
   <h2>Welke gegevens verzamelen we?</h2>
   <p>Onze hostingpartij bewaart, zoals elke webserver, tijdelijk technische logbestanden voor beveiliging. Verder verzamelen we alleen wat hieronder staat.</p>
   <h2 id="cookies">Cookies en statistieken</h2>
@@ -486,7 +580,7 @@ write("/privacy/", priv)
 
 # ---------- 404 ----------
 nf = head("Pagina niet gevonden | Matchcheck", "Deze pagina bestaat niet (meer).", "/404.html", {"@context": "https://schema.org", "@graph": [ORG]}).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">') + """
-<div class="page-hero"><div class="wrap narrow"><h1>Deze pagina bestaat niet</h1><p class="lead">Misschien is hij verhuisd. Kies hieronder waar je hulp bij zoekt.</p><a class="btn" href="/#themas">Naar onze sites →</a></div></div>
+<div class="paginakop metding"><div class="wrap"><h1>Deze pagina bestaat niet.</h1><p class="intro">Misschien is hij verhuisd. Kies op de homepage waar je hulp bij zoekt.</p><div class="acties"><a class="btn" href="/#sites">Naar onze sites</a></div></div>""" + ding("huis", "340px", lui=False) + """</div>
 """ + foot()
 with open(os.path.join(ROOT, "404.html"), "w") as f:
     f.write(nf)
