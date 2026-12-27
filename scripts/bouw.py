@@ -309,7 +309,7 @@ over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchc
 </div></section>
 <section><div class="wrap narrow prose">
   <h2>Wat is Matchcheck?</h2>
-  <p>Matchcheck is een Nederlands bedrijf. We bouwen en onderhouden acht vergelijkingssites: van een warmtepomp of thuisbatterij tot een boekhoudprogramma, kassasysteem of simracingrig. Daarnaast maken we met ToolMatch websites en tools op maat voor kleine bedrijven.</p>
+  <p>Matchcheck is een Nederlands bedrijf. We bouwen en onderhouden acht vergelijkingssites: van een warmtepomp of thuisbatterij tot een boekhoudprogramma, kassasysteem of simracingrig. Daarnaast maken we met ToolMatch websites en tools op maat voor bedrijven.</p>
   <h2>Waarom we dit doen</h2>
   <p>Wie een warmtepomp, een kassasysteem of een boekhoudpakket zoekt, verdrinkt in aanbiedingen, kortingen en verkooppraatjes. Wij zetten de feiten op een rij: wat kost het, wat levert het op, welke subsidie krijg je en wat past bij jouw huis of bedrijf. Zo kies je met vertrouwen.</p>
   <h2 id="methode">Hoe we vergelijken</h2>
