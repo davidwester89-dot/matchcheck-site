@@ -151,6 +151,7 @@ footer .legal{border-top:1px solid var(--line);padding-top:18px;font-size:14px}f
 .pk .pr{margin:4px 0 14px}.pk .pr strong{font-size:38px;line-height:1;color:var(--a);letter-spacing:-.03em}
 .pk ul{margin:0 0 0 20px;color:var(--mut);font-size:16px}.pk li+li{margin-top:6px}
 .pk .btn{margin-top:auto}.pk ul{margin-bottom:24px}
+.tel{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 56px;margin:22px 0 20px}.tel p{margin:0;font-size:17px}.tel strong{display:block;color:#fff;font-size:clamp(44px,8vw,68px);line-height:1;letter-spacing:-.04em}
 .vb{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 .vb img{display:block;width:100%;height:auto;border-radius:16px;background:#fff}
 .vb figcaption{margin-top:14px;color:var(--mut);font-size:16px}.vb strong{display:block;color:#fff;font-size:20px;font-weight:800;letter-spacing:-.02em}
