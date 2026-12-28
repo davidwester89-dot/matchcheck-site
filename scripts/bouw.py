@@ -89,7 +89,7 @@ def foot():
 <footer data-pos="footer"><div class="wrap">
   <div class="cols">
     {cols}
-    <div><h3>Matchcheck</h3><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a><a href="/blog/">Blog</a>{'<a href="/contact/">Contact</a>' if CONTACT_LIVE else ''}<a href="/privacy/">Privacy</a><a href="#cookies" data-consent-open>Cookie-instellingen</a></div>
+    <div><h3>Matchcheck</h3><a href="/over-matchcheck/">Over Matchcheck</a><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken</a><a href="/blog/">Blog</a>{'<a href="/contact/">Contact</a>' if CONTACT_LIVE else ''}<a href="/voorwaarden/">Voorwaarden voor adverteren</a><a href="/privacy/">Privacy</a><a href="#cookies" data-consent-open>Cookie-instellingen</a></div>
   </div>
   <div class="legal">© 2026 Matchcheck. Uit Nederland. KvK 42213411. Website: <a href="https://toolmatch.nl/">ToolMatch.nl</a></div>
 </div></footer>
@@ -260,6 +260,64 @@ home = head("Matchcheck | Vergelijk en kies wat bij je past", "Matchcheck helpt 
 """ + foot()
 write("/", home)
 
+# ---------- voorwaarden voor adverteren ----------
+# Tekst wijzigen = VW_VERSIE en VW_DATUM ophogen, bouwen, python3 scripts/voorwaarden_pdf.py draaien. De versie gaat mee met elke bestelling (veld taak).
+# Prijzen staan bewust niet in de voorwaarden: die staan op /adverteren-en-samenwerken/. Geen adres en btw-nummer op de site (keuze Dave); die staan op de factuur.
+VW_VERSIE, VW_DATUM = 1, "28 december 2026"
+VW_PDF = "voorwaarden-adverteren-matchcheck.pdf"
+VOORWAARDEN = '''
+  <h2>1. Voor wie dit geldt</h2>
+  <p>Deze voorwaarden gelden als je bedrijf of organisatie een plek koopt op een site van Matchcheck: een gesponsord artikel (advertorial) of een plek als Official Partner. Wij zijn Matchcheck, KvK 42213411. Je bereikt ons via <a href="mailto:partners@matchcheck.nl">partners@matchcheck.nl</a>. Ons adres en btw-nummer staan op je factuur.</p>
+  <p>Spreken we per mail iets anders af, dan gaat die afspraak voor. Je eigen inkoopvoorwaarden gelden niet.</p>
+  <h2>2. Bestellen</h2>
+  <p>Je bestelt via het formulier op onze site of per mail. De overeenkomst is gesloten zodra wij je bestelling bevestigen of je de factuur sturen. We mogen een bestelling weigeren, bijvoorbeeld als je product niet op de site past.</p>
+  <p>Je kunt vooraf de bezoekerscijfers van een site opvragen. Dat is gratis en verplicht je tot niets.</p>
+  <h2>3. Prijs en betaling</h2>
+  <p>De prijs is die op onze site op het moment dat je bestelt, exclusief btw. Je betaalt de factuur vooraf, binnen 14 dagen. We beginnen als je betaling binnen is. Betaal je niet op tijd, dan mogen we je bestelling na een herinnering laten vervallen. Je bent dan niets verschuldigd.</p>
+  <p>Een EU-bedrijf buiten Nederland met een geldig btw-nummer krijgt een factuur met btw verlegd.</p>
+  <h2>4. Gesponsord artikel</h2>
+  <ul>
+    <li>Je krijgt één artikel over je product op de site die je kiest, met één link naar je productpagina.</li>
+    <li>Je levert de tekst of de informatie aan. Wij redigeren die. Het artikel gaat pas live als jij het hebt goedgekeurd.</li>
+    <li>Het staat binnen 5 werkdagen online nadat je hebt betaald en de tekst hebt goedgekeurd.</li>
+    <li>Het blijft 12 maanden online. Daarna mogen we het artikel of de link weghalen. Verlengen kan in overleg.</li>
+    <li>Bij het artikel staat het label gesponsord. De link krijgt de code rel="sponsored", zoals Google dat vraagt.</li>
+  </ul>
+  <h2>5. Official Partner</h2>
+  <ul>
+    <li>Je staat 12 maanden bovenaan in de productoverzichten van de site die je kiest, met het label Official Partner, je logo op de knop en een link naar je productpagina.</li>
+    <li>De 12 maanden beginnen op de dag dat je plek online staat.</li>
+    <li>De plek is niet exclusief. Staan er meer Official Partners op een site, dan bepalen wij de volgorde.</li>
+    <li>Na 12 maanden stopt je plek vanzelf. We vragen je vóór het einde of je wilt verlengen.</li>
+  </ul>
+  <h2>6. Wat niet te koop is</h2>
+  <p>De uitslag van een keuzehulp hangt alleen af van de antwoorden van de bezoeker. Ook de feiten in onze vergelijkingen blijven eerlijk, over jouw product en over dat van anderen. Een plek kopen verandert daar niets aan. Labels als gesponsord en Official Partner halen we niet weg.</p>
+  <h2>7. Jouw materiaal</h2>
+  <p>Je zorgt dat je teksten, cijfers, logo's en foto's kloppen, niet misleiden en dat je ze mag gebruiken. Wij mogen ze gebruiken voor je plek op onze sites. Spreekt iemand anders ons aan omdat jouw materiaal niet klopt of niet van jou is, dan betaal jij de schade en de kosten die daaruit volgen.</p>
+  <p>De tekst die wij schrijven, blijft van ons. Je mag ernaar linken en er een stuk uit citeren. Wil je de hele tekst zelf plaatsen, vraag het dan eerst: dubbele teksten doen het slecht in Google.</p>
+  <h2>8. Aanpassen en weghalen</h2>
+  <p>Verandert je prijs, product of link, geef het door. We passen het binnen 5 werkdagen aan. We mogen een plek aanpassen of weghalen als de inhoud niet klopt, misleidt of in strijd is met de wet of de regels voor reclame. We laten je dat dan weten.</p>
+  <p>Halen we je plek eerder weg en ligt dat niet aan jou, dan krijg je je geld terug voor de maanden die overblijven. Is je plek door ons langer dan een week offline, dan plakken we die tijd er aan het eind aan.</p>
+  <h2>9. Resultaat</h2>
+  <p>We doen ons best om je plek zichtbaar te maken, maar we beloven geen aantal bezoekers, klikken, aanvragen of verkopen en ook geen positie in Google. De cijfers die we geven, komen uit Google Search Console en onze eigen kliktelling. Ze gaan over het verleden.</p>
+  <h2>10. Als er iets misgaat</h2>
+  <p>Zit er een fout in je plek, meld het en we herstellen hem kosteloos. Lijd je schade door een fout van ons, dan betalen we hoogstens het bedrag dat je voor die plek hebt betaald. Gemiste omzet of winst vergoeden we niet. Deze grenzen gelden niet bij opzet of bewuste roekeloosheid van onze kant.</p>
+  <p>Komt een van ons een belangrijke afspraak niet na, dan geeft de ander eerst 14 dagen om het alsnog goed te doen. Gebeurt dat niet, dan mag de ander stoppen met de overeenkomst.</p>
+  <h2>11. Offerteaanvragen en affiliate</h2>
+  <p>Wil je aanvragen ontvangen of betalen per verkoop, dan maken we daarover aparte afspraken.</p>
+  <h2>12. Privacy en geheimhouding</h2>
+  <p>We gebruiken je contactgegevens om je bestelling af te handelen. Meer staat in onze <a href="/privacy/">privacyverklaring</a>. Wat we met jou afspreken, delen we niet met andere adverteerders.</p>
+  <h2>13. Nieuwe versie en recht</h2>
+  <p>Voor jouw plek geldt de versie van het moment waarop je bestelde. Op de overeenkomst is Nederlands recht van toepassing. Komen we er samen niet uit, dan beslist de Nederlandse rechter.</p>
+'''
+vw = head("Voorwaarden voor adverteren | Matchcheck", "De afspraken als je een gesponsord artikel of een plek als Official Partner koopt op een site van Matchcheck: betaling, looptijd, label en fouten.", "/voorwaarden/", {"@context": "https://schema.org", "@graph": [ORG]}) + f"""
+<div class="paginakop smalkop"><div class="wrap narrow"><h1>Voorwaarden voor adverteren.</h1><p class="intro">Dit spreken we af als je een gesponsord artikel plaatst of Official Partner wordt.</p></div></div>
+<section class="kort"><div class="wrap narrow prose" id="voorwaarden">
+  <p>Versie {VW_VERSIE}, {VW_DATUM}. <a href="/voorwaarden/{VW_PDF}">Downloaden als pdf</a></p>
+{VOORWAARDEN}</div></section>
+""" + foot()
+write("/voorwaarden/", vw)
+
 # ---------- adverteren ----------
 # Totaal van de 8 vergelijkingssites plus Goodfellas Simracing (keuze Dave 27-12) uit Google Search Console (klikken en vertoningen), naar beneden afgerond.
 # Bij verversen: alle vier de waarden samen aanpassen, ook in llms.txt.
@@ -272,6 +330,7 @@ ADV_FAQ = [
  ("Hoeveel bezoekers hebben jullie sites?", f"Onze acht vergelijkingssites en Goodfellas Simracing kregen samen ruim {CIJFERS['bezoeken']} bezoeken uit Google en werden ruim {CIJFERS['getoond']} keer getoond in Google, van {CIJFERS['van']} t/m {CIJFERS['tot']}. Het meeste bezoek komt op Goodfellas Simracing en WarmtepompenMatch."),
  ("Kan ik vooraf de cijfers per site zien?", "Ja. Vraag ze aan via het formulier, dan krijg je vóór je betaalt de actuele cijfers van de site die je kiest: bezoekers uit Google, vertoningen in Google en kliks naar partners. Onze sites zijn nog jong en verschillen sterk in bezoek, dus kijk er eerst naar."),
  ("Op welke sites kan ik adverteren?", "Op WarmtepompenMatch, ThuisaccuMatch, VerduurzaamMatch, BoekhoudMatch, ShopMatch, KassaMatch, AI Tool Match, SimracingMatch en Goodfellas Simracing. We kijken samen welke site het best bij jouw product past."),
+ ("Wordt Official Partner automatisch verlengd?", "Nee. Na 12 maanden stopt je plek vanzelf. We vragen je vóór het einde of je wilt verlengen. Alle afspraken staan in onze voorwaarden voor adverteren."),
  ("Wordt een gesponsord artikel als advertentie aangeduid?", "Ja. Een gesponsord artikel is herkenbaar als samenwerking. Dat is eerlijk naar lezers en het houdt het vertrouwen hoog, en daar profiteer jij als adverteerder ook van."),
  ("Kan ik betalen voor een hogere score?", "Nee. Official Partners staan bovenaan in productoverzichten met een herkenbaar label, maar de uitslag van een keuzehulp blijft altijd eerlijk en hangt alleen af van de antwoorden van de bezoeker."),
  ("Werken jullie via affiliatenetwerken?", "Ja, we zijn aangesloten bij onder meer Daisycon, Awin, TradeTracker en Impact. Heb je daar al een programma, dan kunnen we snel starten."),
@@ -298,7 +357,7 @@ adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaat
     <div class="card pk"><h3>Official Partner</h3><p class="pr"><strong>€&nbsp;295</strong> per jaar</p><ul><li>Bovenaan in de productoverzichten van één site</li><li>Met het label Official Partner</li><li>Je logo op de knop en een directe link naar je productpagina</li><li>De uitslag van de keuzehulp blijft eerlijk</li></ul><a class="btn" href="#bestellen" data-pakket="partner">Kies Official Partner</a></div>
     {STAFFEL_KAART}
   </div>
-  <p class="mid grijs">Bedragen zijn exclusief btw.</p>
+  <p class="mid grijs">Bedragen zijn exclusief btw. <a href="/voorwaarden/">Voorwaarden voor adverteren</a></p>
 </div></section>
 <section><div class="wrap rijen">
   <div class="lees"><h2>Waarom adverteren op een vergelijkingssite?</h2><div class="prose">
@@ -354,7 +413,7 @@ adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaat
     <div class="f"><label for="p-bedrijf">Bedrijf *</label><input id="p-bedrijf" name="bedrijf" required autocomplete="organization" maxlength="160"></div>
     <div class="f"><label for="p-taak">Welk product of welke link? *</label><textarea id="p-taak" name="taak" required rows="4" maxlength="2800" placeholder="Bijvoorbeeld: onze webshopsoftware, met een link naar de prijspagina. Kies je 3 sites? Noem ze hier. Bestel je meteen? Zet hier dan ook je adres en btw-nummer voor de factuur."></textarea></div>
     <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-    <div class="f chk"><input id="p-ok" type="checkbox" required><label for="p-ok">Akkoord met de <a href="/privacy/">privacyverklaring</a></label></div>
+    <div class="f chk"><input id="p-ok" type="checkbox" required><label for="p-ok">Akkoord met de <span id="p-vw"><a href="/voorwaarden/" target="_blank" rel="noopener">voorwaarden voor adverteren</a> en de </span><a href="/privacy/" target="_blank" rel="noopener">privacyverklaring</a></label></div>
     <button class="btn" type="submit">Bestel en ontvang factuur</button>
     <p class="msg" id="pmsg" role="status"></p>
   </form>
@@ -362,12 +421,12 @@ adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaat
 <script>
 (function(){{var f=document.getElementById('pform'),m=document.getElementById('pmsg'),k=document.getElementById('p-pakket'),b=f.querySelector('button');
 function cijfers(){{return k.options[k.selectedIndex].dataset.p==='cijfers'}}
-function knop(){{b.textContent=cijfers()?'Vraag de cijfers aan':'Bestel en ontvang factuur';if(k.options[k.selectedIndex].dataset.p==='drie')f.elements.site.value='Meerdere sites'}}
+function knop(){{b.textContent=cijfers()?'Vraag de cijfers aan':'Bestel en ontvang factuur';document.getElementById('p-vw').hidden=cijfers();if(k.options[k.selectedIndex].dataset.p==='drie')f.elements.site.value='Meerdere sites'}}
 k.addEventListener('change',knop);try{{var v=k.querySelector('[data-p="'+(new URLSearchParams(location.search).get('pakket')||'').replace(/[^a-z]/g,'')+'"]');if(v)v.selected=true}}catch(e){{}}knop();
 document.querySelectorAll('a[data-pakket]').forEach(function(a){{a.addEventListener('click',function(){{var o=k.querySelector('[data-p="'+a.dataset.pakket+'"]');if(o){{o.selected=true;knop()}}}})}});
 f.addEventListener('submit',function(e){{e.preventDefault();
-if(!f.checkValidity()){{m.className='msg err';m.textContent='Vul naam, e-mail, bedrijf en product in en vink de privacyverklaring aan.';return}}
-var d=Object.fromEntries(new FormData(f)),c=cijfers();d.taak='Site: '+d.site+'. '+d.taak;delete d.site;b.disabled=true;m.className='msg';m.textContent='Versturen…';
+if(!f.checkValidity()){{m.className='msg err';m.textContent='Vul naam, e-mail, bedrijf en product in en zet het vinkje voor akkoord.';return}}
+var d=Object.fromEntries(new FormData(f)),c=cijfers();d.taak='Site: '+d.site+'. '+d.taak+(c?'':' [Akkoord met voorwaarden versie {VW_VERSIE}]');delete d.site;b.disabled=true;m.className='msg';m.textContent='Versturen…';
 fetch('https://klikteller.matchteller.workers.dev/aanvraag',{{method:'POST',credentials:'omit',headers:{{'Content-Type':'text/plain'}},body:JSON.stringify(d)}})
 .then(function(r){{if(!r.ok)throw 0;if(window.ktKlik)ktKlik(c?'cijfers-aangevraagd':'plaatsing-besteld','matchcheck.nl/adverteren',d.branche||'');f.reset();knop();m.className='msg ok';m.textContent=c?'Dank je! Je krijgt de cijfers uiterlijk de volgende werkdag per mail.':'Dank je! Je bestelling is binnen. Je krijgt uiterlijk de volgende werkdag een factuur met betaallink.'}})
 .catch(function(){{m.className='msg err';m.textContent='Versturen lukte niet. Mail ons via partners@matchcheck.nl.'}})
@@ -586,7 +645,7 @@ with open(os.path.join(ROOT, "404.html"), "w") as f:
     f.write(nf)
 
 # ---------- sitemap / robots ----------
-urls = ["/", "/adverteren-en-samenwerken/", "/blog/"] + [b["pad"] for b in BLOGS] + ["/over-matchcheck/"] + (["/contact/"] if CONTACT_LIVE else []) + ["/privacy/"]
+urls = ["/", "/adverteren-en-samenwerken/", "/blog/"] + [b["pad"] for b in BLOGS] + ["/over-matchcheck/"] + (["/contact/"] if CONTACT_LIVE else []) + ["/voorwaarden/", "/privacy/"]
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
