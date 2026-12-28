@@ -45,6 +45,12 @@ DINGEN = {
 def ding(b, sizes="300px", lui=True, cls="", alt=""):
     return f'<img{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} src="/img/3d/{b}-900.webp" srcset="/img/3d/{b}-450.webp 450w, /img/3d/{b}-900.webp 900w" sizes="{sizes}" width="900" height="900" alt="{alt}"{" loading=" + chr(34) + "lazy" + chr(34) if lui else ""} decoding="async">'
 
+def beeld(naam, lui=True, cls=""):
+    """3D-beeld bij een subpagina (img/3d/pagina/<naam>.webp en <naam>-k.webp, 28-12-2026); de maat komt uit het bestand zelf."""
+    d = open(os.path.join(ROOT, "img/3d/pagina", naam + ".webp"), "rb").read(32)
+    b, h = (1 + int.from_bytes(d[24:27], "little"), 1 + int.from_bytes(d[27:30], "little")) if d[12:16] == b"VP8X" else (int.from_bytes(d[26:28], "little") & 16383, int.from_bytes(d[28:30], "little") & 16383)
+    return f'<img{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} src="/img/3d/pagina/{naam}.webp" srcset="/img/3d/pagina/{naam}-k.webp 480w, /img/3d/pagina/{naam}.webp {b}w" sizes="(max-width:600px) 84vw, 420px" width="{b}" height="{h}" alt=""{" loading=" + chr(34) + "lazy" + chr(34) if lui else ""} decoding="async">'
+
 CONTACT_LIVE = True
 NAV = [("/#sites", "Sites"), ("/over-matchcheck/#methode", "Zo vergelijken we"), ("/over-matchcheck/", "Over ons")] + ([("/contact/", "Contact")] if CONTACT_LIVE else [])
 
@@ -68,7 +74,7 @@ def head(title, desc, path, schema, ogtype="website"):
 <meta name="google-site-verification" content="Ke1qGjMIo3IqeNnE6J3DkcpNM5awTZpAYpSrffReOcY">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});gtag('set','ads_data_redaction',true);</script>
 <link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=18">
+<link rel="stylesheet" href="/style.css?v=19">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
@@ -311,7 +317,7 @@ VOORWAARDEN = '''
   <p>Voor jouw plek geldt de versie van het moment waarop je bestelde. Op de overeenkomst is Nederlands recht van toepassing. Komen we er samen niet uit, dan beslist de Nederlandse rechter.</p>
 '''
 vw = head("Voorwaarden voor adverteren | Matchcheck", "De afspraken als je een gesponsord artikel of een plek als Official Partner koopt op een site van Matchcheck: betaling, looptijd, label en fouten.", "/voorwaarden/", {"@context": "https://schema.org", "@graph": [ORG]}) + f"""
-<div class="paginakop smalkop"><div class="wrap narrow"><h1>Voorwaarden voor adverteren.</h1><p class="intro">Dit spreken we af als je een gesponsord artikel plaatst of Official Partner wordt.</p></div></div>
+<div class="paginakop smalkop"><div class="wrap narrow"><h1>Voorwaarden voor adverteren.</h1><p class="intro">Dit spreken we af als je een gesponsord artikel plaatst of Official Partner wordt.</p></div>{beeld("offerte", False, "kopb")}</div>
 <section class="kort"><div class="wrap narrow prose" id="voorwaarden">
   <p>Versie {VW_VERSIE}, {VW_DATUM}. <a href="/voorwaarden/{VW_PDF}">Downloaden als pdf</a></p>
 {VOORWAARDEN}</div></section>
@@ -385,10 +391,10 @@ adv = head("Advertorial plaatsen en adverteren | Matchcheck", "Advertorial plaat
 <section><div class="wrap">
   <div class="mid"><h2>Vier manieren om samen te werken.</h2><p class="intro">Kies wat bij je doel past, of combineer ze.</p></div>
   <div class="tegels">
-    <div><h3>Gesponsord artikel</h3><p>Een inhoudelijk artikel over jouw product of dienst op de site die past, een jaar lang online en vindbaar in Google.</p></div>
-    <div><h3>Official Partner</h3><p>Je staat bovenaan in de productoverzichten met een directe link naar de juiste productpagina. Zo kom je in beeld bij bezoekers die al aan het vergelijken zijn.</p></div>
-    <div><h3>Offerteaanvragen</h3><p>Installateurs en vakbedrijven ontvangen aanvragen van huiseigenaren uit hun regio, voor warmtepompen, isolatie, zonnepanelen en thuisbatterijen.</p></div>
-    <div><h3>Affiliate</h3><p>Je betaalt per verkoop of aanvraag via je eigen affiliateprogramma. We werken met Daisycon, Awin, TradeTracker, Impact en directe programma's.</p></div>
+    <div>{beeld("blog", True, "tegelb")}<h3>Gesponsord artikel</h3><p>Een inhoudelijk artikel over jouw product of dienst op de site die past, een jaar lang online en vindbaar in Google.</p></div>
+    <div>{beeld("vergelijken", True, "tegelb")}<h3>Official Partner</h3><p>Je staat bovenaan in de productoverzichten met een directe link naar de juiste productpagina. Zo kom je in beeld bij bezoekers die al aan het vergelijken zijn.</p></div>
+    <div>{beeld("offerte", True, "tegelb")}<h3>Offerteaanvragen</h3><p>Installateurs en vakbedrijven ontvangen aanvragen van huiseigenaren uit hun regio, voor warmtepompen, isolatie, zonnepanelen en thuisbatterijen.</p></div>
+    <div>{beeld("rekenen", True, "tegelb")}<h3>Affiliate</h3><p>Je betaalt per verkoop of aanvraag via je eigen affiliateprogramma. We werken met Daisycon, Awin, TradeTracker, Impact en directe programma's.</p></div>
   </div>
 </div></section>
 <section class="vlak"><div class="wrap rijen">
@@ -464,7 +470,7 @@ over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchc
   <div class="lees"><h2>Waarom we dit doen</h2><div class="prose">
   <p>Wie een warmtepomp, een kassasysteem of een boekhoudpakket zoekt, verdrinkt in aanbiedingen, kortingen en verkooppraatjes. Wij zetten de feiten op een rij: wat kost het, wat levert het op, welke subsidie krijg je en wat past bij jouw huis of bedrijf. Zo kies je met vertrouwen.</p>
   </div></div>
-  <div class="lees" id="methode"><h2>Hoe we vergelijken</h2><div class="prose">
+  <div class="lees" id="methode"><h2>Hoe we vergelijken{beeld("vergelijken", True, "leesb")}</h2><div class="prose">
   <ul>
     <li><strong>Prijzen komen van de bron.</strong> We halen prijzen en functies van de site van de aanbieder zelf en subsidies van de overheid, zoals RVO. Noemt een aanbieder iets niet, dan staat er "niet vermeld".</li>
     <li><strong>De keuzehulp volgt vaste regels.</strong> Je antwoorden leggen we naast de gegevens van elk product. Eerst telt wat bij jouw situatie past. Welke merken ons betalen, speelt daarin geen rol.</li>
@@ -472,7 +478,7 @@ over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchc
   </ul>
   <p>We vergelijken op papier en testen producten niet zelf. Daarom vind je bij ons geen sterren of verzonnen reviews. Zie je een fout? <a href="/contact/">Laat het weten</a>, dan zetten we het recht.</p>
   </div></div>
-  <div class="lees" id="verdienen"><h2>Hoe we geld verdienen</h2><div class="prose">
+  <div class="lees" id="verdienen"><h2>Hoe we geld verdienen{beeld("rekenen", True, "leesb")}</h2><div class="prose">
   <p>Onze sites zijn gratis. We verdienen een vergoeding als je via een link iets koopt of een offerte aanvraagt, en via gesponsorde artikelen. Daar betaal jij niets extra voor.</p>
   <p>Een vergoeding koopt nooit een betere uitslag. Partners die betalen staan herkenbaar met het label Official Partner in de overzichten, maar de uitkomst van een keuzehulp hangt alleen af van jouw antwoorden.</p>
   </div></div>
@@ -487,7 +493,7 @@ over = head("Over Matchcheck | Onafhankelijk vergelijken uit Nederland", "Matchc
   </div></div>
   <div class="lees"><h2>Veelgestelde vragen</h2>{faq_html(OVER_FAQ)}</div>
 </div></section>
-<section class="mid" data-pos="cta"><div class="wrap"><h2>Samenwerken met Matchcheck?</h2><p class="intro">Een gesponsord artikel, Official Partner of offerteaanvragen.</p><div class="acties"><a class="btn" href="/adverteren-en-samenwerken/">Bekijk de mogelijkheden</a></div></div></section>
+<section class="mid" data-pos="cta"><div class="wrap">{beeld("offerte", True, "slotb")}<h2>Samenwerken met Matchcheck?</h2><p class="intro">Een gesponsord artikel, Official Partner of offerteaanvragen.</p><div class="acties"><a class="btn" href="/adverteren-en-samenwerken/">Bekijk de mogelijkheden</a></div></div></section>
 """ + foot()
 over = over.replace("  CONTACTZIN\n", '  <p>Een vraag? <a href="/contact/">Stuur ons een bericht via het contactformulier</a>.</p>\n' if CONTACT_LIVE else "")
 write("/over-matchcheck/", over)
@@ -557,14 +563,14 @@ def blog_pagina(b):
   <p class="intro">{b["antwoord"]}</p>
   <p class="byline">Door {b["auteur"]}, bijgewerkt <time datetime="{b["datum"]}">{b["datum_nl"]}</time></p>
   <div class="acties"><a class="btn" href="/adverteren-en-samenwerken/#bestellen">Advertorial plaatsen vanaf € 295</a></div>
-</div></div>
+</div>{beeld("blog", False, "kopb")}</div>
 <section class="kort"><div class="wrap narrow prose">
 {b["body"]}
 </div></section></article>
 <section class="vlak"><div class="wrap rijen"><div class="lees"><h2>Veelgestelde vragen</h2>{faq_html(b["faq"])}</div>
   <div class="lees"><h2>Meer lezen</h2><ul class="lijst"><li><a href="/adverteren-en-samenwerken/">Adverteren en samenwerken: prijzen en bestellen</a></li><li><a href="/over-matchcheck/">Over Matchcheck en hoe we geld verdienen</a></li><li><a href="/#sites">Onze acht vergelijkingssites</a></li></ul></div>
 </div></section>
-<section class="mid" data-pos="cta"><div class="wrap"><h2>Een advertorial plaatsen?</h2><p class="intro">€ 295 voor 12 maanden, exclusief btw.</p><div class="acties"><a class="btn" href="/adverteren-en-samenwerken/?pakket=artikel#bestellen">Bestel direct</a></div></div></section>
+<section class="mid" data-pos="cta"><div class="wrap">{beeld("offerte", True, "slotb")}<h2>Een advertorial plaatsen?</h2><p class="intro">€ 295 voor 12 maanden, exclusief btw.</p><div class="acties"><a class="btn" href="/adverteren-en-samenwerken/?pakket=artikel#bestellen">Bestel direct</a></div></div></section>
 """ + foot()
     write(b["pad"], html)
 
@@ -577,8 +583,8 @@ blog_idx = head("Blog over adverteren en vergelijken | Matchcheck", "Artikelen v
 <div class="paginakop"><div class="wrap">
   <h1>Blog.</h1>
   <p class="intro">Uitleg over adverteren, advertorials en vergelijken, voor bedrijven die gevonden en gekozen willen worden.</p>
-</div></div>
-<section class="vlak"><div class="wrap narrow"><ul class="wensen blogs">""" + "".join(f'<li><a href="{b["pad"]}">{ding("ai", "116px")}<div><strong>{b["h1"]}</strong><span>{b["kort"]}</span></div></a></li>' for b in BLOGS) + """</ul></div></section>
+</div>""" + beeld("gidsen", False, "kopb") + """</div>
+<section class="vlak"><div class="wrap narrow"><ul class="wensen blogs">""" + "".join(f'<li><a href="{b["pad"]}">{beeld("blog")}<div><strong>{b["h1"]}</strong><span>{b["kort"]}</span></div></a></li>' for b in BLOGS) + """</ul></div></section>
 """ + foot()
 write("/blog/", blog_idx)
 
@@ -619,7 +625,7 @@ PRIVFORM = """  <h2>Als je het contactformulier invult</h2>
 """
 # ---------- privacy ----------
 priv = head("Privacy | Matchcheck", "Privacyverklaring van matchcheck.nl: statistiekcookies alleen na jouw toestemming, en we gebruiken je gegevens alleen om je vraag te beantwoorden.", "/privacy/", {"@context": "https://schema.org", "@graph": [ORG]}) + """
-<div class="paginakop smalkop"><div class="wrap narrow"><h1>Privacy.</h1><p class="intro">Kort en duidelijk: meetcookies plaatsen we alleen als jij dat goed vindt.</p></div></div>
+<div class="paginakop smalkop"><div class="wrap narrow"><h1>Privacy.</h1><p class="intro">Kort en duidelijk: meetcookies plaatsen we alleen als jij dat goed vindt.</p></div>""" + beeld("privacy", False, "kopb") + """</div>
 <section class="kort"><div class="wrap narrow prose">
   <h2>Welke gegevens verzamelen we?</h2>
   <p>Onze hostingpartij bewaart, zoals elke webserver, tijdelijk technische logbestanden voor beveiliging. Verder verzamelen we alleen wat hieronder staat.</p>
