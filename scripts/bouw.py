@@ -500,18 +500,20 @@ write("/over-matchcheck/", over)
 
 # ---------- blog (onderwerpen op zoekvolume, regel Dave 21-12-2026) ----------
 # 21-12: Ahrefs NL: advertorial >100, advertorial betekenis >100, wat is een advertorial >100 (KD Easy).
+# 1-1-2027: GSC 28 d: "advertorial plaatsen" 17 van de 35 vertoningen (plek 10,9). Prijstabel: elk tarief zelf op de tariefkaart nagekeken op 1-1-2027; jaarlijks in januari herhalen.
 BLOGS = [
- dict(pad="/blog/wat-is-een-advertorial/", datum="2026-12-21", datum_nl="21 december 2026", auteur="Sophie Vermeer",
+ dict(pad="/blog/wat-is-een-advertorial/", datum="2026-12-21", gewijzigd="2027-01-01", gewijzigd_nl="1 januari 2027", auteur="Sophie Vermeer",
   title="Wat is een advertorial? Betekenis, voorbeeld en kosten",
-  desc="Wat is een advertorial? De betekenis, een voorbeeld, de regels voor herkenbare reclame en wat een advertorial plaatsen kost. Helder uitgelegd.",
+  desc="Wat is een advertorial? De betekenis, een voorbeeld en de regels. Plus wat een advertorial plaatsen kost: echte tarieven van € 295 tot € 2.500.",
   h1="Wat is een advertorial? Betekenis, voorbeeld en kosten",
-  kort="De betekenis, een voorbeeld, de regels en wat het kost.",
+  kort="De betekenis, een voorbeeld, de regels en echte tarieven van zeven titels.",
   antwoord="Een advertorial is een betaald artikel dat eruitziet als een gewoon redactioneel stuk, maar herkenbaar is als reclame. Het woord is een samenvoeging van advertisement en editorial. Een adverteerder betaalt een website of krant om een informatief artikel over zijn product te plaatsen, meestal met een link, en het artikel krijgt een label zoals gesponsord of advertorial.",
   faq=[
    ("Wat is de betekenis van advertorial?", "Advertorial is een samenvoeging van advertisement (advertentie) en editorial (redactioneel artikel). Het is een betaald artikel in de stijl van de site of krant waarin het staat, herkenbaar als reclame."),
    ("Wat is het verschil tussen een advertorial en een advertentie?", "Een advertentie is een banner of opvallend reclamevlak. Een advertorial is een volledig artikel met uitleg en voorbeelden, geschreven in de toon van het medium, en gelabeld als reclame."),
    ("Moet een advertorial als reclame herkenbaar zijn?", "Ja. Volgens de Nederlandse Reclame Code moet reclame als reclame herkenbaar zijn. Daarom krijgt een advertorial een duidelijk label, zoals gesponsord of advertorial."),
-   ("Wat kost een advertorial plaatsen?", "Dat hangt af van het bereik en de doelgroep van de site. Op de sites van Matchcheck kost een advertorial € 295 excl. btw, 12 maanden online met 1 link naar je productpagina."),
+   ("Wat kost een advertorial plaatsen?", "Op een nichesite betaal je een paar honderd euro, bij een regionale krant of vakblad € 1.250 tot € 2.500 (excl. btw). Op de sites van Matchcheck kost een advertorial € 295 excl. btw, 12 maanden online met 1 link naar je productpagina."),
+   ("Hoe snel staat een advertorial online?", "Op de sites van Matchcheck binnen 5 werkdagen nadat je tekst en betaling binnen zijn. Bij een gedrukt blad ben je gebonden aan de verschijningsdatum."),
    ("Helpt een advertorial voor SEO?", "Een advertorial kan verkeer en bekendheid opleveren. Google vraagt betaalde links te markeren met rel=sponsored, dus koop een advertorial voor de lezers en de klikken, niet om je positie in Google te kopen."),
   ],
   body="""
@@ -532,7 +534,31 @@ BLOGS = [
   <p>Volgens de Nederlandse Reclame Code moet reclame als reclame herkenbaar zijn (zie <a href="https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-reclame/" rel="noopener" target="_blank">Ondernemersplein, regels voor reclame</a>). Een advertorial krijgt daarom een duidelijk label. Klachten over reclame kunnen naar de Reclame Code Commissie.</p>
   <p>Google vraagt betaalde links te markeren met <code>rel="sponsored"</code> (zie <a href="https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links?hl=nl" rel="noopener" target="_blank">Google Search Central</a>). Een advertorial koop je dus voor lezers en klikken, niet om hoger in Google te komen.</p>
   <h2>Wat kost een advertorial plaatsen?</h2>
-  <p>De prijs hangt af van het bereik en de doelgroep van de site, en van wie de tekst schrijft. Op de sites van Matchcheck geldt een vaste prijs: <strong>€ 295 excl. btw</strong> per advertorial, 12 maanden online, met 1 link naar je productpagina en het label gesponsord. Wij redigeren je tekst in goed Nederlands en jij keurt het artikel goed voordat het live gaat.</p>
+  <p>De prijs hangt vooral af van het bereik, de doelgroep en wie de tekst schrijft. Een plek op een nichesite kost een paar honderd euro, een artikel bij een regionale krant of vakblad al snel €&nbsp;1.250 tot €&nbsp;2.500. Dit zijn tarieven die de media zelf publiceren, exclusief btw, bekeken op 1 januari 2027:</p>
+  <div class="tabel"><table><thead><tr><th>Waar</th><th>Prijs</th><th>Soort</th><th>Wat je krijgt</th></tr></thead><tbody>
+  <tr><td><a href="/adverteren-en-samenwerken/?pakket=artikel#bestellen">Matchcheck</a></td><td>€&nbsp;295</td><td>Vergelijkingssite</td><td>12 maanden online, 1 link, wij redigeren je tekst</td></tr>
+  <tr><td><a href="https://www.duurzaamnieuws.nl/advertising-rates/" rel="noopener nofollow" target="_blank">DuurzaamNieuws</a></td><td>€&nbsp;395 of €&nbsp;695</td><td>Nieuwssite</td><td>Blog of advertorial, schrijven kost €&nbsp;75 extra</td></tr>
+  <tr><td><a href="https://irp.cdn-website.com/fb1a018d/files/uploaded/RON_Tarievenkaart+januari+2026+02-06-26+digitaal.pdf" rel="noopener nofollow" target="_blank">Rondom Valkenswaard</a></td><td>€&nbsp;595 of €&nbsp;795</td><td>Lokaal blad</td><td>Halve of hele pagina met interview, foto’s en vormgeving</td></tr>
+  <tr><td><a href="https://www.mediahuis.nl/files/_nederland/files/rate-card-online-direct-2027-v1.02.pdf" rel="noopener nofollow" target="_blank">De Limburger</a></td><td>€&nbsp;1.250 of €&nbsp;1.990</td><td>Regionale krant, online</td><td>Artikel, plus 150.000 of 250.000 vertoningen van de aankondiging</td></tr>
+  <tr><td><a href="https://solarmagazine.nl/u/files/SSTM-mediakit2027.pdf" rel="noopener nofollow" target="_blank">Solar &amp; Storage Magazine</a></td><td>€&nbsp;1.890</td><td>Vakblad, gedrukt</td><td>Hele pagina met ongeveer 450 woorden</td></tr>
+  <tr><td><a href="https://www.mediahuis.nl/files/_nederland/files/rate-card-online-direct-2027-v1.02.pdf" rel="noopener nofollow" target="_blank">Dagblad van het Noorden, Leeuwarder Courant</a></td><td>€&nbsp;2.000 tot €&nbsp;2.500</td><td>Regionale krant, online</td><td>Schrijven en plaatsen, plus 200.000 tot 339.000 vertoningen van de aankondiging</td></tr>
+  </tbody></table></div>
+  <p>Er zijn ook goedkopere plekken, bijvoorbeeld via linkplatforms. Kijk daarom niet alleen naar het bedrag, maar vraag vooraf na:</p>
+  <ul>
+    <li><strong>Wie leest de site?</strong> Een installateur heeft meer aan lezers die een warmtepomp zoeken dan aan willekeurige bezoekers.</li>
+    <li><strong>Hoe lang blijft het artikel online?</strong> Een paar weken, een jaar of langer.</li>
+    <li><strong>Wie schrijft de tekst?</strong> Schrijven kost vaak extra.</li>
+    <li><strong>Hoeveel links krijg je, en krijgen ze het juiste label?</strong> Een betaalde link hoort <code>rel="sponsored"</code> te hebben.</li>
+    <li><strong>Is de prijs met of zonder btw?</strong></li>
+  </ul>
+  <h2>Een advertorial plaatsen in 4 stappen</h2>
+  <p>Zo gaat het op de sites van Matchcheck:</p>
+  <ol>
+    <li><strong>Kies de site die bij je product past</strong> en <a href="/adverteren-en-samenwerken/?pakket=artikel#bestellen">bestel via het formulier</a>. Wil je eerst cijfers zien, dan <a href="/adverteren-en-samenwerken/?pakket=cijfers#bestellen">vraag je die aan</a>.</li>
+    <li><strong>Je krijgt de factuur met betaallink</strong>, uiterlijk de volgende werkdag.</li>
+    <li><strong>Je stuurt je tekst en beeld.</strong> Wij redigeren het artikel en jij keurt het goed.</li>
+    <li><strong>Het artikel gaat online</strong>, binnen 5 werkdagen nadat je tekst en betaling binnen zijn. Het staat er 12 maanden, met het label gesponsord.</li>
+  </ol>
   <h2>Een goede advertorial schrijven: 5 tips</h2>
   <ul>
     <li><strong>Begin bij de vraag van de lezer</strong>, niet bij je product.</li>
@@ -547,7 +573,7 @@ BLOGS = [
 def blog_pagina(b):
     url = BASE + b["pad"]
     schema = {"@context": "https://schema.org", "@graph": [ORG,
-      {"@type": "Article", "headline": b["h1"], "description": b["desc"], "datePublished": b["datum"], "dateModified": b["datum"],
+      {"@type": "Article", "headline": b["h1"], "description": b["desc"], "datePublished": b["datum"], "dateModified": b["gewijzigd"],
        "author": {"@type": "Person", "name": b["auteur"]}, "publisher": {"@id": BASE + "/#org"}, "image": BASE + "/og.png",
        "mainEntityOfPage": url, "inLanguage": "nl-NL"},
       faq_schema(b["faq"]),
@@ -561,8 +587,8 @@ def blog_pagina(b):
   <p class="kruimel"><a href="/blog/">Blog</a></p>
   <h1>{b["h1"]}</h1>
   <p class="intro">{b["antwoord"]}</p>
-  <p class="byline">Door {b["auteur"]}, bijgewerkt <time datetime="{b["datum"]}">{b["datum_nl"]}</time></p>
-  <div class="acties"><a class="btn" href="/adverteren-en-samenwerken/#bestellen">Advertorial plaatsen vanaf € 295</a></div>
+  <p class="byline">Door {b["auteur"]}, bijgewerkt <time datetime="{b["gewijzigd"]}">{b["gewijzigd_nl"]}</time></p>
+  <div class="acties"><a class="btn" href="/adverteren-en-samenwerken/#bestellen">Advertorial plaatsen voor € 295</a></div>
 </div>{beeld("blog", False, "kopb")}</div>
 <section class="kort"><div class="wrap narrow prose">
 {b["body"]}
